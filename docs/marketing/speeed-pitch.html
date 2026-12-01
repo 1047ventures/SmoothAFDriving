@@ -80,21 +80,19 @@ h2{font-size:clamp(40px,6.5vw,76px);margin-top:12px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 <style>
-/* vision map */
-.map{margin-top:28px;display:grid;gap:16px}
-.core{background:var(--tang);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,28px);display:grid;gap:6px}
-.core .eyebrow{color:var(--ink)}
-.core h3{font-size:clamp(30px,4vw,44px)}
-.core p{color:rgba(11,11,12,.85)}
-.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
-@media (max-width:860px){.branches{grid-template-columns:1fr}}
-.branch{background:var(--ink-3);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
-.branch h3{font-size:30px}
-.branch ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.branch li b{display:block;color:var(--paper)}
-.branch li span{color:var(--dim);font-size:15px}
-.vtag{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);vertical-align:2px;margin-left:4px}
-.ltag{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;color:var(--ink);background:var(--tang);vertical-align:2px;margin-left:4px}
+/* phased evolution */
+.phases{list-style:none;margin:28px 0 20px;padding:0;display:grid;gap:12px}
+.ph{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px 28px;align-items:start;padding:20px 22px;border-radius:18px;background:var(--ink-3);border:1px solid var(--line);border-left:4px solid var(--gold)}
+.ph.now{border-left-color:var(--tang)}
+.ph.sparks{background:transparent;border:1px dashed var(--line);border-left:4px dashed var(--faint)}
+@media (max-width:720px){.ph{grid-template-columns:1fr}}
+.ph-name{font:800 34px/.9 var(--display);text-transform:uppercase;color:var(--gold)}
+.ph.now .ph-name{color:var(--tang)}
+.ph.sparks .ph-name{color:var(--dim)}
+.ph-why{margin-top:8px;color:var(--dim);font-size:15px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.chips li{padding:8px 12px;border-radius:12px;background:var(--ink-2);border:1px solid var(--line);font-size:15px;color:var(--paper)}
+.ph.sparks .chips li{background:transparent;border-style:dashed;color:var(--dim)}
 .datanote{margin-top:4px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--dim);font-size:15px}
 .datanote b{color:var(--paper)}
 .branch li .vtag{color:var(--gold);font-size:11px}
@@ -153,40 +151,26 @@ h2{font-size:clamp(40px,6.5vw,76px);margin-top:12px}
 <section>
   <p class="eyebrow">Where this goes</p>
   <h2>There are a thousand ways <span class="o">this gets big.</span></h2>
-  <p class="lede">Every drive scored is data about how people drive and what the roads are actually like. Here's how I see it all fitting together. Everything in gold is the vision, not built yet.</p>
-  <div class="map">
-    <div class="core">
-      <p class="eyebrow">The core · built</p>
-      <h3>Every drive, scored.</h3>
-      <p>The app, the score, the map of every hard moment. Everything below grows out of this.</p>
-    </div>
-    <div class="branches">
-      <div class="branch">
-        <h3>For drivers</h3>
-        <ul>
-          <li><b>Smooth Ranks <span class="vtag">Vision</span></b><span>Climb the ranks and win swag along the way. Being a smooth driver becomes a flex.</span></li>
-          <li><b>Side quests <span class="vtag">Vision</span></b><span>Exploration built into driving, the way Pokémon Go got people out walking.</span></li>
-          <li><b>Car meetups <span class="vtag">Vision</span></b><span>Car-specific meetups we host and organize, from the community the app builds.</span></li>
-          <li><b>The national driving school <span class="vtag">Vision</span></b><span>Real skill, not a checkbox. Schools are licensed state by state, so we build toward it the right way.</span></li>
-        </ul>
-      </div>
-      <div class="branch">
-        <h3>For getting places</h3>
-        <ul>
-          <li><b>Smooth-route navigation <span class="vtag">Vision</span></b><span>A truly modern maps app that gets you where you're going as smoothly as possible. Picture powering a comeback for a legacy maps brand like MapQuest. Speeed has the clout to open that kind of door.</span></li>
-          <li><b>RV and bus mode <span class="vtag">Vision</span></b><span>Routes that steer big rigs away from tight, narrow roads and low bridges.</span></li>
-        </ul>
-      </div>
-      <div class="branch">
-        <h3>For the roads</h3>
-        <ul>
-          <li><b>Road-quality data <span class="vtag">Vision</span></b><span>Every drive already feels the road. Add it up and you've got a live picture of where roads are falling apart.</span></li>
-          <li><b>A dashboard for transportation departments <span class="vtag">Vision</span></b><span>Give them a backend to see the data and get out there and fix shit before it becomes a problem.</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="datanote"><b>Driver-first on data.</b> Your drives are yours. Anything used for public good or road work is anonymized and added up across lots of drivers. We don't sell anyone's personal data.</p>
-  </div>
+  <p class="lede">Every drive scored is data about how people drive and what the roads are actually like. But it doesn't all land at once. Each step earns the next, and some of this is just ideas to get us riffing.</p>
+  <ol class="phases">
+    <li class="ph now">
+      <div class="ph-head"><p class="ph-name">Now</p><p class="ph-why">What's real today. Everything else is built on it.</p></div>
+      <ul class="chips"><li>The drive score</li><li>Plain-words coaching</li><li>The car plug</li><li>Leaderboard</li></ul>
+    </li>
+    <li class="ph">
+      <div class="ph-head"><p class="ph-name">Next</p><p class="ph-why">Once people are scoring drives, give them something to climb and somewhere to show up.</p></div>
+      <ul class="chips"><li>Smooth Ranks, with swag to win</li><li>Car meetups</li><li>Driving-school foundations</li></ul>
+    </li>
+    <li class="ph">
+      <div class="ph-head"><p class="ph-name">Later</p><p class="ph-why">With enough drivers and an audience, the data gets big enough to matter beyond the app.</p></div>
+      <ul class="chips"><li>Smooth-route navigation, think a MapQuest comeback</li><li>Road data and a dashboard for transportation departments to fix roads early</li></ul>
+    </li>
+    <li class="ph sparks">
+      <div class="ph-head"><p class="ph-name">Sparks</p><p class="ph-why">Not commitments. Ideas to riff on together, and I want yours.</p></div>
+      <ul class="chips"><li>Side quests, Pokémon Go-style exploration</li><li>An RV and bus mode that skips narrow roads and low bridges</li><li>Your idea here</li></ul>
+    </li>
+  </ol>
+  <p class="datanote"><b>Driver-first on data.</b> Your drives are yours. Anything used for public good or road work is anonymized and added up across lots of drivers. We don't sell anyone's personal data.</p>
 </section>
 
 <section>
@@ -213,7 +197,7 @@ h2{font-size:clamp(40px,6.5vw,76px);margin-top:12px}
   <p class="eyebrow">Cold note draft · for Skelly to send</p>
   <div class="dm">
 <pre id="dm">Hey James and the Speeed crew, Skelly here. First off: Speeed is fucking dope. The anti-hype car videos, the Carhartt deep dive, the 30-day health trends, all of it.
-I'm building Smooth AF Driving. It scores every drive out of 100, and I see a thousand ways it gets big: smooth-route navigation, Smooth Ranks with swag, road data that helps cities fix shit, a real national driving school.
+I'm building Smooth AF Driving. It scores every drive out of 100, and step by step it grows into a lot more, a real national driving school included.
 I'm the vision guy. You're operators who ship with real quality. I don't want a sponsorship; I want you as founding partners who own a real piece of it. You're the only ones I've reached out to.
 It's tiny and early, and US roads killed about 100 people a day last year. Let's do something about it.
 Up for one call? If James wants to take one drive with the app first, even better.</pre>
