@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smooth AF Learn Game</title>
+<meta name="claude:search" content="A clickable design mockup of a driving app's learning game, drawn as nine dark phone screens side by side. It walks through a parked-only lesson, a three-drive drill, the proof screen, a rank ladder, a habits grid, a ghost comparison of a commute, a head-to-head with a rival, a merge puzzle and streaks. Think of it as a driving school crossed with a fitness app's badges and streaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* VOICE everyday: a game that teaches, casual, a little cheeky, never preachy
+   IDEA a shipped iOS app, nine screens pinned up on a dark studio wall like a design review
+   PICTURE the phones themselves; each draws its own road, badge, ladder, map or merge
+   COLOUR brand ink ground, paper text, tangerine for action, gold for earned things, one green for pass
+   TYPE Barlow Condensed 800 display + DM Sans
+   LAYOUT laptop: phones wrap in rows of two or three under a modest title; phone: one column */
+:root{--ink:#0B0B0C;--ink2:#141416;--ink3:#1D1D20;--ink4:#26262a;--line:#2A2A2E;--paper:#F2F1EE;--dim:#B8B7B2;--faint:#8f8e89;--tang:#FF6A3D;--gold:#FFB23D;--ok:#4FD18B;--d:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--b:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font:16px/1.5 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.head{max-width:1300px;margin:0 auto;padding:36px max(16px,4vw) 8px}
+.head h1{font:800 clamp(36px,5vw,52px)/1 var(--d);text-transform:uppercase;margin:0;letter-spacing:.005em}
+.head h1 b{color:var(--tang);font-weight:800}
+.head p{color:var(--dim);max-width:62ch;margin:10px 0 0}
+.rule{display:inline-block;margin-top:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ink2);font-size:14px;color:var(--dim)}
+.rule strong{color:var(--paper)}
+.wall{max-width:1300px;margin:0 auto;padding:24px max(16px,2vw) 64px;display:flex;flex-wrap:wrap;gap:40px 24px;justify-content:center}
+.slot{width:min(390px,100%);display:flex;flex-direction:column;gap:12px}
+.cap{display:flex;gap:10px;align-items:baseline}
+.cap .n{font:800 22px/1 var(--d);color:var(--tang);flex:none}
+.cap p{margin:0;font-size:15px;color:var(--dim)}
+.cap p strong{color:var(--paper);font-weight:700}
+.phone{flex:1;display:flex;flex-direction:column;position:relative;border-radius:46px;padding:10px;background:linear-gradient(145deg,#3a3a3f,#141416 40%,#2b2b30);box-shadow:0 0 0 1px #000,0 24px 50px -20px #000}
+.scr{flex:1;position:relative;border-radius:37px;background:var(--ink);overflow:hidden;min-height:760px;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font:600 15px/1 var(--b)}
+.sb .isl{width:104px;height:30px;border-radius:20px;background:#000}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.sb .bat{width:24px;height:12px;border:1.5px solid var(--paper);border-radius:4px;position:relative}
+.sb .bat::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:var(--paper);border-radius:1px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 4px;font-size:15px;color:var(--dim)}
+.nav .bk{font-size:22px;line-height:1;color:var(--paper)}
+.body{padding:8px 18px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.h{font:800 38px/1 var(--d);text-transform:uppercase;margin:0;letter-spacing:.005em}
+.h2{font:800 24px/1.05 var(--d);text-transform:uppercase;margin:0}
+.sub{color:var(--dim);font-size:15px;margin:0}
+.card{background:var(--ink3);border:1px solid var(--line);border-radius:18px;padding:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font:700 13px/1 var(--b);background:var(--ink3);border:1px solid var(--line);white-space:nowrap}
+.chip.g{color:var(--gold);border-color:#5a4520;background:#2a2113}
+.chip.t{color:var(--tang);border-color:#5c2a1b;background:#2a160f}
+.chip.k{color:var(--ok);border-color:#1f4d33;background:#10241a}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--tang);color:#1a0b05;font:800 20px/1 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--paper)}
+.fine{font-size:13px;color:var(--faint);margin:0}
+.tab{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--ink2);padding:8px 6px 22px}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--faint)}
+.tab span i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor;display:block}
+.tab span.on{color:var(--tang)}
+.svgbox svg{display:block;width:100%;height:auto}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;align-items:start}
+.pts b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink4);font:800 16px/1 var(--d);color:var(--gold)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stp{border-radius:14px;padding:12px 10px;background:var(--ink3);border:1px solid var(--line);display:grid;gap:4px}
+.stp .l{font:700 13px/1 var(--b);color:var(--faint)}
+.stp .v{font:800 22px/1 var(--d);text-transform:uppercase}
+.stp.pass{border-color:#1f4d33;background:#10241a}.stp.pass .v{color:var(--ok)}
+.stp.now{border-color:var(--tang)}.stp.now .v{color:var(--tang)}
+.bar{height:10px;border-radius:99px;background:var(--ink4);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.row .num{font:800 22px/1 var(--d);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;color:var(--faint);font-size:13px;text-align:left;padding:0 0 6px}
+td{padding:9px 0;border-top:1px solid var(--line)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:800 clamp(56px,16vw,72px)/.9 var(--d)}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--ink3);border:1px solid var(--line)}
+.rung .pl{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 var(--d);background:var(--ink4);color:var(--faint)}
+.rung .nm{font:800 22px/1 var(--d);text-transform:uppercase}
+.rung .ds{font-size:13px;color:var(--faint)}
+.rung.done .pl{background:#10241a;color:var(--ok)}
+.rung.cur{border-color:var(--gold);background:#1e1a12}.rung.cur .pl{background:var(--gold);color:var(--ink)}
+.rung.lock{opacity:.55}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden}
+.split i{display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hab{text-align:left;border-radius:18px;padding:12px;background:var(--ink3);border:1px solid var(--line);display:grid;gap:8px;min-height:132px;align-content:start}
+.hab .ico{width:40px;height:40px}
+.hab .t{font:800 19px/1.05 var(--d);text-transform:uppercase}
+.hab .s{font-size:13px;color:var(--faint)}
+.hab.earned{border-color:#5a4520;background:#1e1a12}.hab.earned .s{color:var(--gold)}
+.hab.prog .s{color:var(--tang)}
+.hab.locked{opacity:.6}
+.hab[aria-pressed=true]{outline:2px solid var(--paper);outline-offset:-2px}
+.sheet{border-radius:18px;padding:14px;background:var(--ink2);border:1px solid var(--line);font-size:15px}
+.sheet .h2{font-size:20px;margin-bottom:4px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.vs .who{font:700 14px/1 var(--b);color:var(--dim)}
+.vs .sc{font:800 64px/.9 var(--d)}
+.vs .x{font:800 20px/1 var(--d);color:var(--faint)}
+.win{border-radius:16px;padding:12px 14px;background:linear-gradient(120deg,#2a2113,#1e1a12);border:1px solid #5a4520;display:flex;gap:12px;align-items:center}
+.win .h2{color:var(--gold)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--ink3);border:1px solid var(--line);font-size:15px;min-height:52px}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--ink4);font:800 18px/1 var(--d)}
+.opt[aria-pressed=true]{border-color:var(--paper)}
+.opt.good[aria-pressed=true]{border-color:var(--ok);background:#10241a}.opt.good[aria-pressed=true] b{background:var(--ok);color:var(--ink)}
+.opt.bad[aria-pressed=true]{border-color:var(--tang);background:#2a160f}.opt.bad[aria-pressed=true] b{background:var(--tang);color:var(--ink)}
+.res{border-radius:16px;padding:12px 14px;background:var(--ink2);border:1px solid var(--line);font-size:15px;display:grid;gap:6px}
+.res .flow{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--faint)}
+.res .flow .bar{flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal span{aspect-ratio:1;border-radius:8px;background:var(--ink4);display:grid;place-items:center;font-size:13px;color:var(--faint)}
+.cal span.s{background:var(--tang);color:#1a0b05;font-weight:700}
+.cal span.l{box-shadow:inset 0 0 0 2px var(--gold)}
+.cal span.today{outline:2px solid var(--paper);outline-offset:1px}
+.streaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.streaks .card{display:grid;gap:2px}
+.focus{border-radius:18px;padding:14px;background:var(--tang);color:#1a0b05;display:grid;gap:6px}
+.focus .h2{font-size:28px}
+.focus p{margin:0;font-size:15px}
+.focus .btn{background:#1a0b05;color:var(--paper);min-height:46px;font-size:18px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.note{max-width:1300px;margin:0 auto;padding:0 max(16px,4vw) 40px;color:var(--faint);font-size:13px;text-align:center}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+.badge{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.badge{animation:none}}
+@media(max-width:420px){.wall{padding-inline:10px}.phone{border-radius:40px;padding:7px}.scr{border-radius:34px}}
+</style>
+</head>
+<body>
+<header class="head">
+  <h1>Learn to drive <b>smooth AF</b></h1>
+  <p>Nine screens of the learning game, tap through them. Lessons happen parked, drills happen on real drives, and drives are the only thing that proves a skill.</p>
+  <div class="rule"><strong>The one rule:</strong> learning never touches your 0–100 drive score. It feeds your Smooth Rank.</div>
+</header>
+
+<main class="wall">
+
+<!-- 1 Lesson -->
+<section class="slot" id="s1">
+  <div class="cap"><span class="n">1</span><p><strong>Lesson card.</strong> A 2-minute lesson you can only open while parked.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>9:41</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="nav"><span class="bk">‹</span><span>Lesson 4 of 6</span><span class="chip">2 min</span></div>
+    <div class="body">
+      <span class="chip k" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10V4h2.5a1.8 1.8 0 010 3.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Only while parked</span>
+      <h2 class="h">Coast, don't brake.</h2>
+      <p class="sub">Most braking is just being late. See it coming, lift early, and let the car slow itself.</p>
+      <div class="card svgbox" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 352 210" role="img" aria-label="Top-down road: your car three seconds behind the car ahead, with a lift-off point marked well before a red light">
+          <defs><linearGradient id="rd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d1d20"/><stop offset="1" stop-color="#26262a"/></linearGradient>
+          <g id="car"><rect x="-13" y="-24" width="26" height="48" rx="8"/><rect x="-10" y="-12" width="20" height="10" rx="3" fill="#0B0B0C" opacity=".55"/><rect x="-10" y="8" width="20" height="7" rx="3" fill="#0B0B0C" opacity=".4"/></g></defs>
+          <rect width="352" height="210" fill="url(#rd)"/>
+          <rect x="120" y="0" width="112" height="210" fill="#141416"/>
+          <g stroke="#B8B7B2" stroke-width="3" stroke-dasharray="14 14" opacity=".5"><line x1="176" y1="0" x2="176" y2="210"/></g>
+          <line x1="120" y1="0" x2="120" y2="210" stroke="#2A2A2E" stroke-width="2"/><line x1="232" y1="0" x2="232" y2="210" stroke="#2A2A2E" stroke-width="2"/>
+          <rect x="120" y="18" width="112" height="5" fill="#F2F1EE" opacity=".8"/>
+          <g transform="translate(262 14)"><rect width="22" height="54" rx="6" fill="#0B0B0C" stroke="#2A2A2E"/><circle cx="11" cy="13" r="7" fill="#FF6A3D"/><circle cx="11" cy="27" r="7" fill="#3a3a3f"/><circle cx="11" cy="41" r="7" fill="#3a3a3f"/></g>
+          <use href="#car" transform="translate(148 54)" fill="#8f8e89"/>
+          <use href="#car" transform="translate(148 168)" fill="#FF6A3D"/>
+          <line x1="104" y1="80" x2="104" y2="142" stroke="#FFB23D" stroke-width="2"/><path d="M98 86l6-8 6 8M98 136l6 8 6-8" fill="none" stroke="#FFB23D" stroke-width="2"/>
+          <text x="96" y="108" text-anchor="end" fill="#FFB23D" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20">3 SEC</text>
+          <text x="96" y="126" text-anchor="end" fill="#B8B7B2" font-family="DM Sans,sans-serif" font-size="13">gap</text>
+          <rect x="190" y="118" width="38" height="4" rx="2" fill="#4FD18B"/>
+          <text x="244" y="124" fill="#4FD18B" font-family="DM Sans,sans-serif" font-weight="700" font-size="13">Lift here</text>
+          <text x="244" y="141" fill="#B8B7B2" font-family="DM Sans,sans-serif" font-size="13">not at the line</text>
+        </svg>
+      </div>
+      <ul class="pts">
+        <li><b>1</b><span>Keep a 3-second gap. Count it off a sign.</span></li>
+        <li><b>2</b><span>Red light ahead? Lift now, coast it in.</span></li>
+        <li><b>3</b><span>Brake light up ahead? Same deal. You've got room.</span></li>
+      </ul>
+      <button class="btn" data-go="s2">Start the drill</button>
+      <p class="fine" style="text-align:center">Lessons lock the moment the car moves.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 2 Drill -->
+<section class="slot" id="s2">
+  <div class="cap"><span class="n">2</span><p><strong>Drill in progress.</strong> Your next 3 drives practise braking; this tracks them.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>8:12</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="nav"><span class="bk">‹</span><span>Drill</span><span class="chip t">Active</span></div>
+    <div class="body">
+      <h2 class="h">Coast, don't brake</h2>
+      <p class="sub">Just drive like normal. We'll watch the brakes.</p>
+      <div class="track">
+        <div class="stp pass"><span class="l">Drive 1</span><span class="v">Passed</span><span class="fine">Braking 84</span></div>
+        <div class="stp now"><span class="l">Drive 2</span><span class="v">Next</span><span class="fine">Any drive</span></div>
+        <div class="stp"><span class="l">Drive 3</span><span class="v">—</span><span class="fine">Waiting</span></div>
+      </div>
+      <div class="row"><span class="fine">1 of 3 passed</span><span class="fine">Drill ends Sunday</span></div>
+      <div class="bar"><i style="width:33%;background:var(--ok)"></i></div>
+      <div class="card" style="display:grid;gap:10px">
+        <span class="h2" style="color:var(--gold)">Pass target</span>
+        <div class="row"><span>Hard brakes</span><span class="num">0</span></div>
+        <div class="row"><span>Braking score</span><span class="num">80+</span></div>
+        <p class="fine">Miss one? No sweat, the next drive counts instead.</p>
+      </div>
+      <div class="card" style="display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#26262a"/><path d="M12 17h5l6-5v16l-6-5h-5z" fill="#FFB23D"/><path d="M26 15a7 7 0 010 10" stroke="#FFB23D" stroke-width="2" fill="none"/></svg>
+        <div><strong style="font-size:15px">Voice cues while driving</strong><p class="fine" style="margin-top:2px">"Light's red. Lift now." That's it. The screen stays dark; nothing to tap.</p></div>
+      </div>
+      <p class="fine">Your 0–100 drive score works exactly the same during a drill.</p>
+    </div>
+    <nav class="tab"><span><i></i>Drive</span><span class="on"><i></i>Learn</span><span><i></i>Rank</span><span><i></i>Crew</span></nav>
+  </div></div>
+</section>
+
+<!-- 3 Proof -->
+<section class="slot" id="s3">
+  <div class="cap"><span class="n">3</span><p><strong>Drill passed.</strong> The badge, the rank points, and the drives that proved it.</p></div>
+  <div class="phone"><div class="scr" style="background:radial-gradient(120% 60% at 50% 0%,#2a2113,#0B0B0C 70%)">
+    <div class="sb"><span>18:27</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="body" style="padding-top:20px;text-align:center;align-items:center">
+      <svg class="badge" width="150" height="160" viewBox="0 0 150 160" aria-label="Coast, don't brake skill badge">
+        <polygon points="75,6 139,42 139,118 75,154 11,118 11,42" fill="#FFB23D"/>
+        <polygon points="75,6 139,42 75,80" fill="#ffc96b"/>
+        <polygon points="75,20 126,49 126,111 75,140 24,111 24,49" fill="#1e1a12"/>
+        <path d="M45 98c14-2 22-10 30-24s18-22 32-24" stroke="#FFB23D" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle cx="45" cy="98" r="9" fill="#FF6A3D"/>
+      </svg>
+      <span class="chip g">Skill earned</span>
+      <h2 class="h" style="font-size:42px">Coast, don't brake</h2>
+      <p class="sub">Three drives, zero hard brakes. Damn smooth.</p>
+      <div class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left">
+        <div><div class="fine">Smooth Rank</div><div class="h2">+40 points</div></div>
+        <div class="big" style="font-size:44px;color:var(--gold)">640</div>
+      </div>
+      <div class="card" style="width:100%;text-align:left">
+        <table>
+          <thead><tr><th>The proof</th><th class="r">Braking</th><th class="r">Hard brakes</th><th class="r">Score</th></tr></thead>
+          <tbody>
+            <tr><td>Mon, commute</td><td class="r">84</td><td class="r">0</td><td class="r">86</td></tr>
+            <tr><td>Wed, errands</td><td class="r">88</td><td class="r">0</td><td class="r">83</td></tr>
+            <tr><td>Thu, commute</td><td class="r" style="color:var(--ok)">91</td><td class="r">0</td><td class="r">89</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Those drive scores are untouched. The badge just shows you earned it.</p>
+      <button class="btn" data-go="s4">See my rank</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4 Rank -->
+<section class="slot" id="s4">
+  <div class="cap"><span class="n">4</span><p><strong>Smooth Rank.</strong> Where you stand and exactly what the next rank takes.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>18:28</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="body" style="padding-top:16px">
+      <div class="row"><h2 class="h">Smooth Rank</h2><span class="chip g">640 pts</span></div>
+      <p class="sub">Earned on the road. No shortcuts, no buying your way up.</p>
+      <div class="ladder">
+        <div class="rung lock"><span class="pl">AF</span><div><div class="nm">Smooth AF</div><div class="ds">All 6 skills, 90+ over 300 mi</div></div><span class="fine">Locked</span></div>
+        <div class="rung"><span class="pl" style="color:var(--paper)">S</span><div><div class="nm">Smooth</div><div class="ds">Next up</div></div><span class="fine">1,000</span></div>
+        <div class="rung cur"><span class="pl">L</span><div><div class="nm">Licensed</div><div class="ds" style="color:var(--gold)">You're here</div></div><span class="fine">400</span></div>
+        <div class="rung done"><span class="pl">✓</span><div><div class="nm">Learner</div><div class="ds">Done</div></div><span class="fine">0</span></div>
+      </div>
+      <div class="card" style="display:grid;gap:12px">
+        <span class="h2">To make Smooth</span>
+        <div><div class="row"><span>Skills earned</span><span class="num">3 of 5</span></div><div class="bar" style="margin-top:6px"><i style="width:60%"></i></div></div>
+        <div><div class="row"><span>Prove it: average 85+ over 100 mi</span></div><div class="bar" style="margin-top:6px"><i style="width:62%;background:var(--tang)"></i></div><div class="row" style="margin-top:4px"><span class="fine">62 of 100 mi</span><span class="fine">averaging 86</span></div></div>
+      </div>
+      <div style="display:grid;gap:6px">
+        <div class="split" aria-label="Rank points: at least 80 percent from driving, at most 20 percent from learning"><i style="width:80%;background:var(--tang)"></i><i style="width:20%;background:var(--gold)"></i></div>
+        <div class="legend"><span><i style="background:var(--tang)"></i>Driving, 80%+</span><span><i style="background:var(--gold)"></i>Learning, 20% max</span></div>
+        <p class="fine">Learning can only make up a small share of your rank. Driving has to prove the rest.</p>
+      </div>
+    </div>
+    <nav class="tab"><span><i></i>Drive</span><span><i></i>Learn</span><span class="on"><i></i>Rank</span><span><i></i>Crew</span></nav>
+  </div></div>
+</section>
+
+<!-- 5 Habits -->
+<section class="slot" id="s5">
+  <div class="cap"><span class="n">5</span><p><strong>Habits.</strong> The six skills, what you've nailed and what's next. Tap one.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>12:03</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="body" style="padding-top:16px">
+      <div class="row"><h2 class="h">Habits</h2><span class="chip g">3 of 6</span></div>
+      <div class="grid2" id="habs"></div>
+      <div class="sheet" id="habSheet" aria-live="polite"></div>
+    </div>
+    <nav class="tab"><span><i></i>Drive</span><span class="on"><i></i>Learn</span><span><i></i>Rank</span><span><i></i>Crew</span></nav>
+  </div></div>
+</section>
+
+<!-- 6 Ghost -->
+<section class="slot" id="s6">
+  <div class="cap"><span class="n">6</span><p><strong>Route record.</strong> Race your best self on a route you drive a lot, after the drive.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>8:47</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="nav"><span class="bk">‹</span><span>Route record</span><span></span></div>
+    <div class="body">
+      <h2 class="h">Your commute</h2>
+      <div class="grid2">
+        <div class="card"><div class="fine">Best smoothness</div><div class="big" style="font-size:52px;color:var(--gold)">91</div></div>
+        <div class="card"><div class="fine">Today</div><div class="big" style="font-size:52px">88</div></div>
+      </div>
+      <div class="card svgbox" style="padding:10px">
+        <svg viewBox="0 0 330 170" role="img" aria-label="Smoothness along the route: today's line against the ghost's best, with today dipping at the lights">
+          <g stroke="#2A2A2E"><line x1="20" y1="30" x2="320" y2="30"/><line x1="20" y1="80" x2="320" y2="80"/><line x1="20" y1="130" x2="320" y2="130"/></g>
+          <text x="16" y="34" text-anchor="end" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">100</text>
+          <text x="16" y="134" text-anchor="end" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">70</text>
+          <rect x="128" y="22" width="56" height="116" fill="#FF6A3D" opacity=".08"/>
+          <path d="M20 52 C60 48,90 46,130 50 S170 56,190 52 S250 44,280 46 S310 48,320 47" fill="none" stroke="#FFB23D" stroke-width="3" stroke-dasharray="6 6"/>
+          <path d="M20 56 C60 50,90 52,130 66 S165 98,190 70 S250 42,280 44 S310 46,320 46" fill="none" stroke="#F2F1EE" stroke-width="3.5"/>
+          <circle cx="320" cy="47" r="5" fill="#FFB23D"/><circle cx="320" cy="46" r="5" fill="#F2F1EE" opacity=".0"/>
+          <text x="156" y="156" text-anchor="middle" fill="#FF6A3D" font-size="13" font-family="DM Sans,sans-serif" font-weight="700">Main St lights</text>
+          <text x="20" y="156" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">Home</text>
+          <text x="320" y="156" text-anchor="end" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">Work</text>
+        </svg>
+        <div class="legend" style="padding:4px 6px 0"><span><i style="background:var(--paper)"></i>Today</span><span><i style="background:var(--gold)"></i>Ghost (your best)</span></div>
+      </div>
+      <div class="card" style="display:grid;gap:8px">
+        <div class="row"><span>Main St lights</span><span class="chip t">Ghost +6</span></div>
+        <div class="row"><span>On-ramp</span><span class="chip k">You +2</span></div>
+        <div class="row"><span>Office lot</span><span class="chip">Tie</span></div>
+      </div>
+      <p class="fine">The ghost races smoothness, never time. You see it once you've parked.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 7 Head-to-head -->
+<section class="slot" id="s7">
+  <div class="cap"><span class="n">7</span><p><strong>Head-to-head.</strong> Two drivers, same route, one week. Smoothest wins.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>17:55</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="nav"><span class="bk">‹</span><span>School run, this week</span><span class="chip g">Loser buys lunch</span></div>
+    <div class="body">
+      <div class="vs">
+        <div><div class="who">You</div><div class="sc" style="color:var(--gold)">87</div></div>
+        <div class="x">VS</div>
+        <div><div class="who">Rival</div><div class="sc" style="color:var(--dim)">82</div></div>
+      </div>
+      <div class="card svgbox" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 352 180" role="img" aria-label="Map of the shared route with hard-brake spots: one for you, four for your rival">
+          <rect width="352" height="180" fill="#141416"/>
+          <g stroke="#1D1D20" stroke-width="10"><path d="M0 40H352M0 120H352M90 0V180M250 0V180"/></g>
+          <path d="M24 150 C70 150,90 130,90 110 S120 70,170 70 S250 60,250 40 S290 26,330 26" fill="none" stroke="#3a3a3f" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="24" cy="150" r="6" fill="#F2F1EE"/><circle cx="330" cy="26" r="6" fill="#F2F1EE"/>
+          <g fill="#FF6A3D" stroke="#141416" stroke-width="2"><circle cx="90" cy="112" r="8"/><circle cx="170" cy="70" r="8"/><circle cx="250" cy="44" r="8"/><circle cx="300" cy="28" r="8"/></g>
+          <circle cx="178" cy="69" r="8" fill="#FFB23D" stroke="#141416" stroke-width="2"/>
+          <text x="20" y="172" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">Home</text>
+          <text x="332" y="54" text-anchor="end" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">School</text>
+        </svg>
+        <div class="legend" style="padding:8px 12px 10px"><span><i style="background:var(--gold)"></i>Your hard brakes</span><span><i style="background:var(--tang)"></i>Rival's</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Best drive</th><th class="r">You</th><th class="r">Rival</th></tr></thead>
+        <tbody>
+          <tr><td>Hard brakes</td><td class="r">1</td><td class="r">4</td></tr>
+          <tr><td>Braking</td><td class="r">90</td><td class="r">76</td></tr>
+          <tr><td>Momentum</td><td class="r">84</td><td class="r">86</td></tr>
+        </tbody>
+      </table>
+      <div class="win">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6h20v8a10 10 0 01-20 0z" fill="#FFB23D"/><path d="M10 9H5a5 5 0 005 6M30 9h5a5 5 0 01-5 6" stroke="#FFB23D" stroke-width="2.5" fill="none"/><rect x="17" y="24" width="6" height="6" fill="#FFB23D"/><rect x="12" y="30" width="16" height="5" rx="2" fill="#FFB23D"/></svg>
+        <div><div class="h2">You win</div><p class="fine" style="color:var(--dim)">Rival's buying. Same route, rematch Monday?</p></div>
+      </div>
+      <button class="btn ghost">Rematch</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- 8 Puzzle -->
+<section class="slot" id="s8">
+  <div class="cap"><span class="n">8</span><p><strong>Read the road.</strong> A parked puzzle: pick a move, see what it does to everyone.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>12:30</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="nav"><span class="bk">‹</span><span>Puzzle 7</span><span class="chip k">Parked</span></div>
+    <div class="body">
+      <h2 class="h" style="font-size:32px">Your lane ends in 300 ft. What's the move?</h2>
+      <div class="card svgbox" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 352 190" role="img" aria-label="Top-down merge: your lane on the right ends, a line of cars in the left lane">
+          <defs><g id="c2"><rect x="-11" y="-20" width="22" height="40" rx="7"/><rect x="-8" y="-10" width="16" height="8" rx="3" fill="#0B0B0C" opacity=".5"/></g></defs>
+          <rect width="352" height="190" fill="#1D1D20"/>
+          <path d="M110 0H250V70L190 150V190H110Z" fill="#141416"/>
+          <path d="M180 0V70" stroke="#B8B7B2" stroke-width="3" stroke-dasharray="12 12" opacity=".5"/>
+          <path d="M250 70L190 150" stroke="#FFB23D" stroke-width="2" stroke-dasharray="6 6"/>
+          <g fill="#8f8e89"><use href="#c2" transform="translate(145 30)"/><use href="#c2" transform="translate(145 82)"/><use href="#c2" transform="translate(145 134)"/><use href="#c2" transform="translate(145 186)"/></g>
+          <use href="#c2" transform="translate(216 44)" fill="#FF6A3D"/>
+          <g id="pzA" opacity="0"><path d="M216 20 C214 0,180 -4,165 8" stroke="#FF6A3D" stroke-width="3" fill="none" stroke-dasharray="4 5"/></g>
+          <g id="pzB" opacity="0"><path d="M216 66 C216 96,205 108,160 108" stroke="#4FD18B" stroke-width="3" fill="none" stroke-dasharray="4 5"/><path d="M164 102l-8 6 8 6" stroke="#4FD18B" stroke-width="3" fill="none"/></g>
+          <g id="pzC" opacity="0"><rect x="202" y="68" width="28" height="6" rx="3" fill="#FF6A3D"/></g>
+          <text x="262" y="78" fill="#FFB23D" font-size="13" font-family="DM Sans,sans-serif" font-weight="700">Merge point</text>
+          <text x="262" y="48" fill="#FF6A3D" font-size="13" font-family="DM Sans,sans-serif" font-weight="700">You</text>
+          <text x="16" y="24" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">Steady line,</text>
+          <text x="16" y="40" fill="#8f8e89" font-size="13" font-family="DM Sans,sans-serif">30 mph</text>
+        </svg>
+      </div>
+      <div class="opts" id="opts">
+        <button class="opt bad" data-k="A" aria-pressed="false"><b>A</b>Gun it and cut in now</button>
+        <button class="opt good" data-k="B" aria-pressed="true"><b>B</b>Ride to the merge point, take your turn</button>
+        <button class="opt bad" data-k="C" aria-pressed="false"><b>C</b>Stop at the end of the lane and wait</button>
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9 Streaks -->
+<section class="slot" id="s9">
+  <div class="cap"><span class="n">9</span><p><strong>Streaks and focus.</strong> Keep the run going, and one habit to work on this week.</p></div>
+  <div class="phone"><div class="scr">
+    <div class="sb"><span>7:58</span><span class="isl"></span><span class="ic">5G <span class="bat"></span></span></div>
+    <div class="body" style="padding-top:16px">
+      <h2 class="h">This week</h2>
+      <div class="streaks">
+        <div class="card"><span class="fine">Smooth drives in a row</span><span class="big" style="font-size:52px;color:var(--tang)">6</span><span class="fine">Each one 80+</span></div>
+        <div class="card"><span class="fine">Lesson streak</span><span class="big" style="font-size:52px;color:var(--gold)">4</span><span class="fine">Days running, all parked</span></div>
+      </div>
+      <div class="card" style="display:grid;gap:10px">
+        <div class="row"><span class="h2" style="font-size:20px">Last 2 weeks</span><span class="legend"><span><i style="background:var(--tang)"></i>Smooth</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--gold)"></i>Lesson</span></span></div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="focus">
+        <span class="fine" style="color:#4a1d0c;font-weight:700">This week's focus</span>
+        <span class="h2">Look 12 seconds ahead</span>
+        <p>It's your weakest habit. Most of your late brakes were at lights you could've seen coming. Eyes up, way up.</p>
+        <button class="btn">Open the lesson when parked</button>
+      </div>
+      <p class="fine">Miss a day? The streak pauses for one day before it resets. Life happens.</p>
+    </div>
+    <nav class="tab"><span><i></i>Drive</span><span class="on"><i></i>Learn</span><span><i></i>Rank</span><span><i></i>Crew</span></nav>
+  </div></div>
+</section>
+
+</main>
+<p class="note">Design mockup with sample data. "Rival" is a placeholder; nothing here is built yet.</p>
+
+<script>
+{
+const ic={
+ earned:'<svg class="ico" viewBox="0 0 40 40"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#FFB23D"/><path d="M12 20l6 6 10-12" stroke="#1e1a12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ prog:'<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="#26262a" stroke-width="5" fill="none"/><circle cx="20" cy="20" r="16" stroke="#FF6A3D" stroke-width="5" fill="none" stroke-dasharray="67 101" transform="rotate(-90 20 20)" stroke-linecap="round"/></svg>',
+ locked:'<svg class="ico" viewBox="0 0 40 40"><rect x="9" y="18" width="22" height="16" rx="4" fill="#3a3a3f"/><path d="M14 18v-4a6 6 0 0112 0v4" stroke="#3a3a3f" stroke-width="4" fill="none"/></svg>'};
+const habs=[
+ {t:"Coast, don't brake",st:'earned',s:'Earned Thu',d:'Proved over 3 drives, zero hard brakes. Your braking average went from 74 to 88.'},
+ {t:'Smooth launches',st:'earned',s:'Earned Oct 12',d:'Gentle off the line, 3 drives straight. Passengers stopped grabbing the handle.'},
+ {t:'Ease off for yellows',st:'earned',s:'Earned Nov 3',d:'Stale green? Lift early. You proved it with no hard stops at lights.'},
+ {t:'Look 12 seconds ahead',st:'prog',s:'Drill: 2 of 3',d:'One more drive with no late brakes and it\'s yours. Lesson takes 2 minutes, parked.'},
+ {t:'Zipper the merge',st:'locked',s:'Unlocks at Smooth',d:'Use the whole lane, take turns at the end. Unlocks when you reach Smooth rank.'},
+ {t:'Keep left lane clear',st:'locked',s:'Unlocks at Smooth',d:'Pass, then move back over. Unlocks when you reach Smooth rank.'}];
+const box=document.getElementById('habs'),sh=document.getElementById('habSheet');
+box.innerHTML=habs.map((h,i)=>`<button class="hab ${h.st}" data-i="${i}" aria-pressed="${i===3}">${ic[h.st]}<span class="t">${h.t}</span><span class="s">${h.s}</span></button>`).join('');
+const showHab=i=>{const h=habs[i];sh.innerHTML=`<div class="h2">${h.t}</div><p class="fine" style="color:var(--dim)">${h.d}</p>`;box.querySelectorAll('.hab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+box.addEventListener('click',e=>{const b=e.target.closest('.hab');if(b)showHab(b.dataset.i)});
+showHab(3);
+
+const res={
+ A:{h:'Hurts the flow',c:'var(--tang)',f:38,t:'You squeezed in early, the car behind you braked, and so did the six behind them. You gained one car length. The line lost about 20 seconds.'},
+ B:{h:'Smooth AF',c:'var(--ok)',f:92,t:'Both lanes stay full to the end, then take turns. Nobody brakes hard, the line keeps rolling, and you get in the same time as everyone else.'},
+ C:{h:'Hurts the flow',c:'var(--tang)',f:24,t:'Stopping dead means you need a huge gap to get back in, and everyone behind you in your lane stops too. Both lanes slow down.'}};
+const opts=document.getElementById('opts'),rb=document.getElementById('res');
+const pick=k=>{const r=res[k];opts.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o.dataset.k===k));['A','B','C'].forEach(x=>document.getElementById('pz'+x).setAttribute('opacity',x===k?1:0));
+ rb.innerHTML=`<span class="h2" style="color:${r.c}">${r.h}</span><span>${r.t}</span><span class="flow">Whole-road flow<span class="bar"><i style="width:${r.f}%;background:${r.c}"></i></span>${r.f}%</span>`};
+opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.k)});
+pick('B');
+
+const cal=document.getElementById('cal'),days=['M','T','W','T','F','S','S'];
+const sm=[1,1,0,1,0,0,1,1,1,1,1,1,1,0],ls=[0,0,1,0,1,0,0,0,0,1,1,1,1,0];
+cal.innerHTML=sm.map((s,i)=>`<span class="${s?'s':''} ${ls[i]?'l':''} ${i===13?'today':''}">${days[i%7]}</span>`).join('');
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})));
+}
+</script>
+</body>
+</html>
