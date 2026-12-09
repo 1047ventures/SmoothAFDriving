@@ -377,6 +377,7 @@
       <!-- Narrative recap — a tight, qualitative read of the drive -->
       <p class="rv-narrative" id="rv-narrative"></p>
       <p class="rv-progress" id="rv-progress"></p>
+      <p class="rv-drill" id="rv-drill"></p>
 
       <!-- Numbers extracted from the story -->
       <div class="rv-facts" id="rv-facts"></div>
@@ -752,6 +753,8 @@
 
     <!-- Scrollable body -->
     <div class="rw-body">
+      <div class="rw-section-label rw-habits-head"><span>Habits</span><span id="rw-habits-count"></span></div>
+      <div class="rw-habits" id="rw-habits"></div>
       <div class="rw-section-label">Recent Drives</div>
       <div class="rw-activity-list" id="rw-activity-list"></div>
     </div>
@@ -759,6 +762,9 @@
     <button class="rw-cta" id="btn-rw-explore">
       <div class="rw-cta-main">Invite a driver &#8594;</div>
           </button>
+
+    <!-- Lesson → Drill → Proof: one habit, opened from the Habits grid -->
+    <div class="rw-lesson hidden" id="rw-lesson" role="dialog" aria-modal="true" aria-labelledby="rw-lesson-title"></div>
 
   </section>
 

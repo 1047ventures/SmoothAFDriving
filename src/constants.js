@@ -50,6 +50,9 @@ export const FIRST_CTA_KEY      = 'smoothaf.first_cta';
 // Driver?" — a lightweight first/last capture for people who skipped full
 // sign-up, so the leaderboard and operator view show a name, not a number.
 export const NAME_PROMPTED_KEY  = 'smoothaf.name_prompted';
+// Learning drills (Lesson → Drill → Proof): the active drill, earned habit
+// badges and their bonus points. Never feeds the 0–100 drive score.
+export const DRILLS_KEY         = 'smoothaf.drills';
 
 // ── Supabase ──────────────────────────────────────────────────────────────────
 // The anon key is public by design — it is the browser-facing key and carries no
@@ -258,6 +261,20 @@ export const SCORE_MAX        = 100 + CLOCK_MAX_SWING; // drives can break 100 (
 // only for drives at/above the smoothness gate — rough-but-fast earns nothing.
 // The same gate stops the clock from lifting a rough drive's score.
 export const POINTS_PER_SMOOTH_MILE = 10;
+
+// ── Drills ────────────────────────────────────────────────────────────────────
+// Tuned on the owner's last ~30 real drives (Dec 2026): with these numbers a
+// smooth driver passes ~45–55% of drives per habit, so 2 of 3 is earned, not given.
+export const DRILL_DRIVES      = 3;     // drives per drill
+export const DRILL_PASS_NEEDED = 2;     // passes needed to earn the habit
+export const DRILL_MIN_MILES   = 2;     // a drive this short can't prove a habit
+export const DRILL_BASELINE_N  = 10;    // recent drives the target is set from
+export const DRILL_BASELINE_MIN = 3;    // fewer than this → default target
+export const DRILL_MARGIN      = 0.3;   // beat your usual rate by 30%…
+export const DRILL_FLOOR       = 1.0;   // …or get under 1 per 10 mi, whichever is easier
+export const DRILL_BRAKE_DIM_CAP = 90;  // braking score target: your usual, capped at 90
+export const DRILL_BRAKE_DIM_DEFAULT = 85;
+export const DRILL_BONUS       = 200;   // points for earning a habit (= 20 smooth miles)
 export const POINTS_EVENT_WINDOW_MS = 8000;  // road within ±8s of a harsh event isn't "smooth"
 export const POINTS_SMOOTH_GATE     = 80;    // efficiency needed to earn any clock reward
 export const POINTS_PACE_BONUS_MAX  = 0;     // off, see CLOCK_MAX_SWING

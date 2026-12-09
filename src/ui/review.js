@@ -3,6 +3,8 @@ import { showScreen } from './router.js';
 import { improvementVerdict } from '../services/improvement.js';
 import { applyAnalysis, creditForcedStops } from '../services/drive.js';
 import { openTrends } from './trends.js';
+import { renderRewards, openLesson } from './rewards.js';
+import { settleDrills, drillRecapLine } from '../services/drills.js';
 import { analyzeDrive, drivingStyleVerdict, driveCoaching, destinationTier, momentumSeries, driveNarrative, driveFacts } from '../services/scoring.js';
 import { mpsToMph, metersToMiles, fmtDuration, clamp, haversine } from '../utils/math.js';
 import { forceSegmentColor, dimColor, scoreColor } from '../utils/color.js';
@@ -210,6 +212,15 @@ export function renderReview(drive){
         : '';
       progEl.className = 'rv-progress' + (slip ? ' rv-progress--slip' : '') + (show && v.trend ? ' rv-progress--tap' : '');
       progEl.onclick = show && v.trend ? () => openTrends(v.trend) : null;
+    }
+    // One line when a drill is running (or this drive just settled one).
+    // Learning stays out of the score — this only reports drill progress.
+    const drillEl = document.getElementById('rv-drill');
+    if (drillEl){
+      const all = loadDrives().filter(d => d.score != null);
+      const line = drillRecapLine(settleDrills(all), drive, all[0]?.startTime === drive.startTime);
+      drillEl.innerHTML = line ? `<b>Drill · ${escapeHtml(line.title)}:</b> ${escapeHtml(line.text)}` : '';
+      drillEl.onclick = line ? () => { showScreen('rewards'); renderRewards(); openLesson(line.habit); } : null;
     }
     // Numbers pulled out of the prose into a compact facts row.
     renderFacts(drive, analysis);

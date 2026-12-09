@@ -33,28 +33,35 @@ export const EVENT_ERA_START = Date.parse('2026-10-16T00:24:18Z');
 // engine and walked for smooth miles. Track-less drives (cloud-restored, or
 // stripped under storage quota) hold numbers from older engines or estimates —
 // mixing them in would measure the app, not the driver.
-const hasTrack = d => Array.isArray(d.samples) && d.samples.length >= 2;
+export const hasTrack = d => Array.isArray(d.samples) && d.samples.length >= 2;
 const mean  = a => a.reduce((x, y) => x + y, 0) / a.length;
 const f1    = x => x.toFixed(1);
 
 // Events are only trustworthy when the drive still carries them. A cloud-restored
 // drive has eventCount but an empty events array — counting it as zero brakes
 // would invent a perfect drive.
-const hasEvents = d => (d.startTime || 0) >= EVENT_ERA_START
+export const hasEvents = d => (d.startTime || 0) >= EVENT_ERA_START
   && Array.isArray(d.events) && (d.events.length > 0 || !(d.eventCount > 0));
 
-function eventRate(type){
+const MIN_RATE_MILES = 10;   // miles needed on each side before a rate means anything
+
+// Events of one type in one drive. Tier 1 is a mild nudge, not a hard event —
+// by default only tier 2+ counts (the drills can ask for the mild ones too).
+export function countEvents(d, type, minTier = 2){
+  return (d.events || []).filter(e => e?.type === type && (e.tier ?? 2) >= minTier).length;
+}
+
+// Pooled events per 10 miles over a set of drives — reads better than 0.3/mi.
+export function eventRate(type, { minTier = 2, minDrives = MIN_EACH, minMiles = MIN_RATE_MILES } = {}){
   return drives => {
     const ok = drives.filter(hasEvents);
     const mi = ok.reduce((s, d) => s + miles(d), 0);
-    if (ok.length < MIN_EACH || mi < MIN_RATE_MILES) return null;
-    // Tier 1 is a mild nudge, not a hard event — only tier 2+ counts.
-    const n = ok.reduce((s, d) => s + d.events.filter(e => e?.type === type && (e.tier ?? 2) >= 2).length, 0);
-    return { rate: (n / mi) * 10, n };   // per 10 miles — reads better than 0.3/mi
+    if (ok.length < minDrives || !(mi > 0) || mi < minMiles) return null;
+    const n = ok.reduce((s, d) => s + countEvents(d, type, minTier), 0);
+    return { rate: (n / mi) * 10, n };
   };
 }
 
-const MIN_RATE_MILES = 10;   // miles needed on each side before a rate means anything
 const MIN_BASE_EVENTS = 3;   // a baseline of 1 brake can only ever go "down 100%"
 
 function dimMean(key){

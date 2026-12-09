@@ -14,6 +14,7 @@ import {
   OSM_CACHE_MAX,
   SOCIAL_HANDLES_KEY,
   CORRIDORS_KEY,
+  DRILLS_KEY,
 } from '../constants.js';
 import { slugifyCorridorId } from './corridors.js';
 
@@ -333,4 +334,16 @@ export function upsertCorridorDrive({ name, city, centerLat, centerLon, osmWayId
     all[idx].drives.push(drive);
   }
   saveCorridors(all);
+}
+
+// ── Drills ────────────────────────────────────────────────────────────────────
+export function loadDrills(){
+  try {
+    const v = JSON.parse(localStorage.getItem(DRILLS_KEY) || 'null');
+    return v && typeof v === 'object' ? { active: v.active || null, earned: v.earned || {}, last: v.last || null }
+                                     : { active: null, earned: {}, last: null };
+  } catch { return { active: null, earned: {}, last: null }; }
+}
+export function saveDrills(d){
+  try { localStorage.setItem(DRILLS_KEY, JSON.stringify(d)); } catch {}
 }
