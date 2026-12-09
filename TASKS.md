@@ -4,7 +4,7 @@ Every shipped task, numbered chronologically (T1 = first commit, 2026-04-30).
 Numbers are stable and never re-assigned; new tasks append at the next number.
 Derived from git history (no-merge, de-noised) — the roadmap is the glance; this is the full count. Regenerate with `python3 scripts/build-task-ledger.py`.
 
-**459 tasks shipped** as of 2026-11-28.
+**465 tasks shipped** as of 2026-12-09.
 
 
 ## 2026-04
@@ -481,3 +481,11 @@ Derived from git history (no-merge, de-noised) — the roadmap is the glance; th
 - **T457** · Marketing: Speeed partnership pitch draft (docs/marketing/speeed-pitch.html, private, not sent)  _( 2026-11-24 )_
 - **T458** · Marketing: Speeed pitch reframed as a founding partnership (docs/marketing/speeed-pitch.html)  _( 2026-11-24 )_
 - **T459** · Scoring: nothing scores 100 — above 95 each point counts half, hard cap 99; rescore (v9)  _( 2026-11-28 )_
+- **T460** · Marketing: Speeed pitch adds the full vision map, rewritten in Skelly's voice  _( 2026-11-30 )_
+- **T461** · Marketing: Speeed pitch vision as phases (Now / Next / Later / Sparks)  _( 2026-11-30 )_
+- **T462** · Marketing: systems thinking, Germany license comparison, Smooth insurance (pitch only)  _( 2026-11-30 )_
+- **T463** · Marketing: Speeed pitch insurance note rewritten as a casual 'think about it' dream  _( 2026-11-30 )_
+
+## 2026-12
+- **T464** · Mockups: learn-to-drive game layer (lesson/drill/proof, ranks, ghost, head-to-head, puzzle)  _( 2026-12-08 )_
+- **T465** · Learn: Lesson → Drill → Proof habits on Rewards (v1)  _( 2026-12-09 )_
