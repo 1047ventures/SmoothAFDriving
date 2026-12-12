@@ -4,7 +4,7 @@ Every shipped task, numbered chronologically (T1 = first commit, 2026-04-30).
 Numbers are stable and never re-assigned; new tasks append at the next number.
 Derived from git history (no-merge, de-noised) — the roadmap is the glance; this is the full count. Regenerate with `python3 scripts/build-task-ledger.py`.
 
-**466 tasks shipped** as of 2026-12-12.
+**467 tasks shipped** as of 2026-12-12.
 
 
 ## 2026-04
@@ -490,3 +490,4 @@ Derived from git history (no-merge, de-noised) — the roadmap is the glance; th
 - **T464** · Mockups: learn-to-drive game layer (lesson/drill/proof, ranks, ghost, head-to-head, puzzle)  _( 2026-12-08 )_
 - **T465** · Learn: Lesson → Drill → Proof habits on Rewards (v1)  _( 2026-12-09 )_
 - **T466** · Bosses: the spot that keeps making you brake hard, beaten in 3 clean drives  _( 2026-12-12 )_
+- **T467** · Ghost: race your own smoothest run of a trip you repeat  _( 2026-12-12 )_
