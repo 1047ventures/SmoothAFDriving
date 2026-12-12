@@ -188,17 +188,17 @@ export function drillRecapLine(st, drive, isNewest){
   const passes = r => r.filter(x => x.pass).length;
   if (a && pick(a)){
     const g = pick(a), p = passes(a.results);
-    return { habit: a.habit, title: habitByKey(a.habit)?.title || a.habit,
+    return { game: 'drill', kind: g.pass ? 'passed' : 'missed', habit: a.habit, title: habitByKey(a.habit)?.title || a.habit,
              text: `${g.pass ? 'passed' : 'missed'} · ${p} of ${DRILL_PASS_NEEDED} passes so far` };
   }
   if (last && pick(last)){
     const title = habitByKey(last.habit)?.title || last.habit;
     return last.outcome === 'earned'
-      ? { habit: last.habit, title, text: `habit earned · +${DRILL_BONUS} points` }
-      : { habit: last.habit, title, text: `missed this round · go again` };
+      ? { game: 'drill', kind: 'earned', habit: last.habit, title, text: `habit earned · +${DRILL_BONUS} points` }
+      : { game: 'drill', kind: 'missedRound', habit: last.habit, title, text: `missed this round · go again` };
   }
   if (a && isNewest && (t || 0) > a.startedAt){
-    return { habit: a.habit, title: habitByKey(a.habit)?.title || a.habit,
+    return { game: 'drill', kind: 'skipped', habit: a.habit, title: habitByKey(a.habit)?.title || a.habit,
              text: `this one didn’t count${miles(drive) < DRILL_MIN_MILES ? ` (under ${DRILL_MIN_MILES} mi)` : ''} · ${passes(a.results)} of ${DRILL_PASS_NEEDED} passes so far` };
   }
   return null;

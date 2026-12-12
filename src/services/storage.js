@@ -15,6 +15,8 @@ import {
   SOCIAL_HANDLES_KEY,
   CORRIDORS_KEY,
   DRILLS_KEY,
+  BOSSES_KEY,
+  RUNS_KEY,
 } from '../constants.js';
 import { slugifyCorridorId } from './corridors.js';
 
@@ -108,6 +110,23 @@ export function saveDrives(all){
       localStorage.setItem(STORAGE_KEY, JSON.stringify(shed));
       return true;
     } catch {}
+  }
+  return false;
+}
+/**
+ * Save something small that must not be lost (game progress, earned points).
+ * Drives are kept right up to the storage limit, so a small write can be the one
+ * that fails: make room by dropping the oldest drive's GPS track and try again.
+ */
+function setWithRoom(key, value){
+  const put = () => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
+  if (put()) return true;
+  const all = loadDrives();
+  for (let i = all.length - 1; i > 0; i--){          // never the newest drive
+    if (!all[i].samples?.length) continue;
+    all[i] = { ...all[i], samples: [], samplesDropped: true };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); } catch { continue; }
+    if (put()) return true;
   }
   return false;
 }
@@ -345,5 +364,42 @@ export function loadDrills(){
   } catch { return { active: null, earned: {}, last: null }; }
 }
 export function saveDrills(d){
-  try { localStorage.setItem(DRILLS_KEY, JSON.stringify(d)); } catch {}
+  return setWithRoom(DRILLS_KEY, JSON.stringify(d));
+}
+
+// ── Bosses ────────────────────────────────────────────────────────────────────
+export function loadBosses(){
+  let v = null;
+  try { v = JSON.parse(localStorage.getItem(BOSSES_KEY) || 'null'); } catch {}
+  const list = x => Array.isArray(x) ? x : [];
+  const a = v?.active;
+  return {
+    seen: list(v?.seen), spots: list(v?.spots), beaten: list(v?.beaten), log: list(v?.log),
+    active: a && Number.isFinite(a.lat) && Number.isFinite(a.lon) && Number.isFinite(a.h) && Array.isArray(a.passes) ? a : null,
+  };
+}
+export function saveBosses(b){
+  return setWithRoom(BOSSES_KEY, JSON.stringify(b));
+}
+
+// ── Ghost runs ────────────────────────────────────────────────────────────────
+// Paths are packed as whole 1e-5° steps from the point before: about a third of
+// the size, on a phone where this shares ~5 MB with the drives themselves.
+const packPath = p => p.flatMap((x, i) => [x.lat, x.lon].map((v, k) =>
+  Math.round(v * 1e5) - (i ? Math.round((k ? p[i - 1].lon : p[i - 1].lat) * 1e5) : 0)));
+function unpackPath(a){
+  const out = []; let la = 0, lo = 0;
+  for (let i = 0; i + 1 < a.length; i += 2){ la += a[i]; lo += a[i + 1]; out.push({ lat: la / 1e5, lon: lo / 1e5 }); }
+  return out;
+}
+export function loadRuns(){
+  try {
+    const v = JSON.parse(localStorage.getItem(RUNS_KEY) || '[]');
+    return (Array.isArray(v) ? v : [])
+      .filter(r => r && Number.isFinite(r.t) && Number.isFinite(r.sm) && Array.isArray(r.p) && r.p.length >= 4 && Array.isArray(r.st) && Array.isArray(r.cuts))
+      .map(({ p, ...r }) => ({ ...r, path: unpackPath(p) }));
+  } catch { return []; }
+}
+export function saveRuns(runs){
+  return setWithRoom(RUNS_KEY, JSON.stringify(runs.map(({ path, ...r }) => ({ ...r, p: packPath(path) }))));
 }

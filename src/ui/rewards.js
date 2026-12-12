@@ -2,6 +2,9 @@ import { loadDrives } from '../services/storage.js';
 import { drivePoints } from '../services/points.js';
 import { state } from '../state.js';
 import { escapeHtml } from '../utils/dom.js';
+import { renderBossCard } from './boss.js';
+import { openSheet, closeSheet } from './rewardsSheet.js';
+import { settleBosses, bossPoints } from '../services/bosses.js';
 import {
   HABITS, habitByKey, habitStatus, settleDrills, startDrill, drillPoints,
   DRILL_DRIVES, DRILL_PASS_NEEDED, DRILL_MIN_MILES, DRILL_BONUS,
@@ -21,12 +24,13 @@ const MILESTONES = [
 const fmtMi = mi => mi >= 100 ? Math.round(mi).toLocaleString() : mi.toFixed(1);
 
 export function renderRewards(){
-  closeLesson();
+  closeSheet();
   const drives = loadDrives().filter(d => d.score != null);
   const drills = settleDrills(drives);
+  const bosses = settleBosses(drives);
   const per = drives.map(d => d.points ?? drivePoints(d));
-  // Drill points sit beside drive points in the total — never inside a drive.
-  const points   = per.reduce((s, p) => s + p.total, 0) + drillPoints(drills);
+  // Drill and boss points sit beside drive points in the total — never inside a drive.
+  const points   = per.reduce((s, p) => s + p.total, 0) + drillPoints(drills) + bossPoints(bosses);
   const smoothMi = per.reduce((s, p) => s + p.smoothMi, 0);
   const totalMi  = per.reduce((s, p) => s + p.totalMi, 0);
   const smoothPct = totalMi > 0 ? Math.round(smoothMi / totalMi * 100) : 0;
@@ -52,22 +56,26 @@ export function renderRewards(){
     if (fillEl) fillEl.style.width = '100%';
   }
 
+  renderBossCard(bosses);
   renderHabits(drills);
 
-  // Recent drives — what each one banked, with earned drills mixed in by date
+  // Recent drives — what each one banked, with earned drills and beaten bosses mixed in by date
   const actList = document.getElementById('rw-activity-list');
   if (actList){
-    const drillRows = Object.entries(drills.earned).map(([k, e]) => ({ drill: k, at: e.at, bonus: e.bonus }));
-    const recent = [...drives.map((d, i) => ({ d, i, at: d.startTime })), ...drillRows]
+    const gameRows = [
+      ...Object.entries(drills.earned).map(([k, e]) => ({ at: e.at, bonus: e.bonus, won: `Drill · ${habitByKey(k)?.title || k}`, why: 'habit earned · drill points' })),
+      ...bosses.beaten.map(b => ({ at: b.at, bonus: b.bonus, won: `Boss · ${b.name || 'Your repeat spot'}`, why: 'boss beaten · boss points' })),
+    ];
+    const recent = [...drives.map((d, i) => ({ d, i, at: d.startTime })), ...gameRows]
       .sort((a, b) => b.at - a.at).slice(0, 8);
-    actList.innerHTML = recent.length ? recent.map(({ d, i, drill, at, bonus: drillBonus }) => {
-      if (drill){
+    actList.innerHTML = recent.length ? recent.map(({ d, i, won, why, at, bonus: gameBonus }) => {
+      if (won){
         return `<div class="rw-activity-row">
         <div>
-          <div class="rw-activity-main">Drill · ${escapeHtml(habitByKey(drill)?.title || drill)}</div>
-          <div class="rw-activity-sub">${new Date(at).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'})} · habit earned · drill points</div>
+          <div class="rw-activity-main">${escapeHtml(won)}</div>
+          <div class="rw-activity-sub">${new Date(at).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'})} · ${why}</div>
         </div>
-        <div class="rw-activity-pts rw-drill-pts">+${drillBonus}</div>
+        <div class="rw-activity-pts rw-drill-pts">+${gameBonus}</div>
       </div>`;
       }
       const p = per[i];
@@ -195,8 +203,8 @@ function proofTable(h, results){
 }
 
 export function openLesson(key){
-  const h = habitByKey(key), L = LESSONS[key], el = document.getElementById('rw-lesson');
-  if (!h || !L || !el) return;
+  const h = habitByKey(key), L = LESSONS[key];
+  if (!h || !L) return;
   const st = settleDrills(loadDrives());
   const status = habitStatus(st, key);
   const driving = !!state.recording;
@@ -234,22 +242,13 @@ export function openLesson(key){
               : `Your next ${DRILL_DRIVES} drives over ${DRILL_MIN_MILES} mi count. Pass ${DRILL_PASS_NEEDED} to earn it, plus ${DRILL_BONUS} points.`}</p>`}`;
   }
 
-  el.innerHTML = `
-    <div class="rw-topbar">
-      <button class="rw-back" id="rw-l-back" aria-label="Back to Rewards">&#8249;</button>
-      <span class="rw-title">${status === 'active' ? 'Drill' : status === 'earned' ? 'Habit' : 'Lesson'}</span>
-    </div>
-    <div class="rw-l-body">
+  openSheet(status === 'active' ? 'Drill' : status === 'earned' ? 'Habit' : 'Lesson', `
       ${status === 'earned' ? '' : '<span class="rw-l-chip rw-l-chip--ok">Only while parked</span>'}
       <h2 class="rw-l-title" id="rw-lesson-title">${escapeHtml(h.title)}</h2>
       ${status === 'active' ? '' : `<p class="rw-l-sub">${L.why}</p>
       <div class="rw-l-art">${L.art}</div>
       <ol class="rw-l-pts">${L.how.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join('')}</ol>`}
-      ${body}
-    </div>`;
-  el.classList.remove('hidden');
-  el.scrollTop = 0;
-  document.getElementById('rw-l-back').onclick = closeLesson;
+      ${body}`);
   const start = document.getElementById('rw-l-start');
   if (start) start.onclick = () => {
     if (state.recording) return;
@@ -257,8 +256,4 @@ export function openLesson(key){
     renderRewards();
     openLesson(key);
   };
-}
-
-export function closeLesson(){
-  document.getElementById('rw-lesson')?.classList.add('hidden');
 }

@@ -17,6 +17,7 @@ import { showScreen } from './ui/router.js';
 import { confirmEndDrive } from './ui/confirmEnd.js';
 import { wireStartButton, stopRecording, startSimulatedDrive, currentSpeedMps } from './ui/record.js';
 import { renderRewards } from './ui/rewards.js';
+import { sheetOpen, closeSheet } from './ui/rewardsSheet.js';
 import { openLeaderboard, openSignupModal } from './ui/leaderboard.js';
 import { enterMapFilter, clearMapFilter, renderReview, fitRouteToMap, reviewDrive, reviewAnalysis } from './ui/review.js';
 import { shareCurrentDrive } from './ui/share.js';
@@ -226,6 +227,8 @@ function boot(){
     if (swipeStartX > 30 || dx < 60 || dy > dx * 0.8) return;
     const active = document.querySelector('.screen.active');
     if (!active || active.id === 'screen-home' || active.id === 'screen-record') return;
+    // An open lesson or boss page goes back to Rewards, not past it.
+    if (active.id === 'screen-rewards' && sheetOpen()){ closeSheet(); return; }
     const backBtnId = {
       'screen-review':      'btn-back',
       'screen-corridors':   'btn-corridors-back',

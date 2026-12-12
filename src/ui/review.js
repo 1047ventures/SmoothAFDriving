@@ -4,7 +4,10 @@ import { improvementVerdict } from '../services/improvement.js';
 import { applyAnalysis, creditForcedStops } from '../services/drive.js';
 import { openTrends } from './trends.js';
 import { renderRewards, openLesson } from './rewards.js';
+import { openBoss } from './boss.js';
 import { settleDrills, drillRecapLine } from '../services/drills.js';
+import { settleBosses, bossRecapLine, nameBoss } from '../services/bosses.js';
+import { pickGameLine } from '../services/gameLine.js';
 import { analyzeDrive, drivingStyleVerdict, driveCoaching, destinationTier, momentumSeries, driveNarrative, driveFacts } from '../services/scoring.js';
 import { mpsToMph, metersToMiles, fmtDuration, clamp, haversine } from '../utils/math.js';
 import { forceSegmentColor, dimColor, scoreColor } from '../utils/color.js';
@@ -170,6 +173,29 @@ function renderFacts(drive, analysis){
   ).join('');
 }
 
+// The recap's one game line: whichever game has the most interesting thing to
+// say about this drive. Games stay out of the score; this only reports them.
+const GAME_LABEL = { drill: 'Drill', boss: 'Boss' };
+function renderGameLine(drive){
+  const el = document.getElementById('rv-game');
+  if (!el) return;
+  const all = loadDrives().filter(d => d.score != null);
+  const bosses = settleBosses(all);
+  const line = drive.simulated ? null : pickGameLine([
+    bossRecapLine(bosses, drive),
+    drillRecapLine(settleDrills(all), drive, all[0]?.startTime === drive.startTime),
+  ]);
+  el.innerHTML = line ? `<b>${GAME_LABEL[line.game]} · ${escapeHtml(line.title)}:</b> ${escapeHtml(line.text)}` : '';
+  el.onclick = !line ? null : () => {
+    renderRewards(); showScreen('rewards');
+    if (line.game === 'boss') openBoss(); else openLesson(line.habit);
+  };
+  // A new boss gets its street name a moment later.
+  if (line?.game === 'boss' && bosses.active && !bosses.active.name){
+    nameBoss().then(n => { if (n && reviewDrive === drive) renderGameLine(drive); });
+  }
+}
+
 export function renderReview(drive){
   showScreen('review');
   reviewDrive = drive;
@@ -213,15 +239,7 @@ export function renderReview(drive){
       progEl.className = 'rv-progress' + (slip ? ' rv-progress--slip' : '') + (show && v.trend ? ' rv-progress--tap' : '');
       progEl.onclick = show && v.trend ? () => openTrends(v.trend) : null;
     }
-    // One line when a drill is running (or this drive just settled one).
-    // Learning stays out of the score — this only reports drill progress.
-    const drillEl = document.getElementById('rv-drill');
-    if (drillEl){
-      const all = loadDrives().filter(d => d.score != null);
-      const line = drillRecapLine(settleDrills(all), drive, all[0]?.startTime === drive.startTime);
-      drillEl.innerHTML = line ? `<b>Drill · ${escapeHtml(line.title)}:</b> ${escapeHtml(line.text)}` : '';
-      drillEl.onclick = line ? () => { showScreen('rewards'); renderRewards(); openLesson(line.habit); } : null;
-    }
+    renderGameLine(drive);
     // Numbers pulled out of the prose into a compact facts row.
     renderFacts(drive, analysis);
   }

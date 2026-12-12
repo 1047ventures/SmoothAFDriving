@@ -26,6 +26,15 @@
   .rw-activity-pts.rw-earned{color:#3FC46A}
   .rw-activity-pts.rw-spent{color:rgba(242,241,238,.86)}
   .rw-activity-pts.rw-drill-pts{color:var(--gold)}
+  /* Boss card */
+  .rw-boss{appearance:none;display:grid;gap:8px;width:calc(100% - 48px);margin:0 24px;padding:14px 16px;text-align:left;border-radius:14px;background:var(--panel);border:1px solid rgba(255,106,61,.5);color:var(--cream);font-family:var(--sans)}
+  .rw-boss:not(.rw-boss--none){cursor:pointer}.rw-boss--none{border-color:var(--line)}
+  .rw-boss-t{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+  .rw-boss-s{font-size:13px;line-height:1.45;color:var(--cream-dim)}
+  .rw-boss-pips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rw-boss-pips i{height:8px;border-radius:6px;background:rgba(242,241,238,.16)}.rw-boss-pips i.on{background:var(--good)}
+  .rw-boss-more{display:flex;justify-content:space-between;font-size:13px;color:var(--cream-dim)}.rw-boss-more span:last-child{color:var(--tang);font-weight:600}
+  .rw-l-map{height:190px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);z-index:0}
+  .rw-boss-pin{background:none;border:0}.rw-boss-safe b{color:var(--cream)}
   /* Habits grid (Lesson → Drill → Proof) */
   .rw-habits-head{display:flex;justify-content:space-between;align-items:baseline}
   .rw-habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 24px}

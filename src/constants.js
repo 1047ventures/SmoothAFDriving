@@ -53,6 +53,10 @@ export const NAME_PROMPTED_KEY  = 'smoothaf.name_prompted';
 // Learning drills (Lesson → Drill → Proof): the active drill, earned habit
 // badges and their bonus points. Never feeds the 0–100 drive score.
 export const DRILLS_KEY         = 'smoothaf.drills';
+// Bosses: hard-brake spots, the active boss and beaten ones. On this phone only.
+export const BOSSES_KEY         = 'smoothaf.bosses';
+// Ghost: a small outline of each run, so trips can be raced after tracks are shed.
+export const RUNS_KEY           = 'smoothaf.runs';
 
 // ── Supabase ──────────────────────────────────────────────────────────────────
 // The anon key is public by design — it is the browser-facing key and carries no
@@ -275,6 +279,25 @@ export const DRILL_FLOOR       = 1.0;   // …or get under 1 per 10 mi, whicheve
 export const DRILL_BRAKE_DIM_CAP = 90;  // braking score target: your usual, capped at 90
 export const DRILL_BRAKE_DIM_DEFAULT = 85;
 export const DRILL_BONUS       = 200;   // points for earning a habit (= 20 smooth miles)
+
+// ── Ghost ─────────────────────────────────────────────────────────────────────
+export const GHOST_MIN_MILES    = 1;     // shorter than this isn't a trip worth racing
+export const GHOST_END_M        = 300;   // starts (and ends) this close match: parking varies
+export const GHOST_PATH_M       = 80;    // this far off the other run's path = another road
+export const GHOST_DETOUR_M     = 250;   // longest stretch off the path before it's a detour
+export const GHOST_LENGTH_TOL   = 0.1;
+export const GHOST_MAX_RUNS     = 60;
+export const GHOST_CLOSE        = 3;     // smaller differences are noise, not skill
+
+// ── Bosses ────────────────────────────────────────────────────────────────────
+export const BOSS_MIN_DRIVES    = 3;    // separate drives with a hard brake there
+export const BOSS_PASSES        = 3;    // separate clean drives through it to beat it
+export const BOSS_RADIUS_M      = 60;   // brakes this close together are one spot
+export const BOSS_MISS_RADIUS_M = 80;   // a hard brake this close means "not this time"
+export const BOSS_MAX_ANGLE     = 45;   // same direction of travel, in degrees
+export const BOSS_WINDOW_DAYS   = 120;  // older habits don't count against you
+export const BOSS_MIN_HISTORY   = 5;    // readable drives before "no boss" means anything
+export const BOSS_BONUS         = 300;  // points for beating one
 export const POINTS_EVENT_WINDOW_MS = 8000;  // road within ±8s of a harsh event isn't "smooth"
 export const POINTS_SMOOTH_GATE     = 80;    // efficiency needed to earn any clock reward
 export const POINTS_PACE_BONUS_MAX  = 0;     // off, see CLOCK_MAX_SWING

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smooth AF Boss and Crew</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap">
+<style>
+/* Sketches for the Boss and Crew screens. Every street, name and number is made up. */
+:root{--bg:#0B0B0C;--panel:#161618;--p2:#1F1F21;--line:#2A2A2E;--cream:#F2F1EE;--dim:#B8B7B2;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--d:'Barlow Condensed','Arial Narrow',sans-serif;--b:'DM Sans',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#050506;color:var(--cream);font:15px/1.5 var(--b)}
+h1{font:800 40px/1 var(--d);text-transform:uppercase;margin:28px 24px 4px}.lead{margin:0 24px;color:var(--dim)}
+.wall{display:flex;flex-wrap:wrap;gap:28px;padding:24px}.slot{width:min(390px,100%)}.cap{color:var(--dim);font-size:14px;margin:0 0 8px}.cap b{color:var(--cream)}
+.scr{background:var(--bg);border:1px solid var(--line);border-radius:34px;min-height:760px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.nav{display:flex;justify-content:space-between;color:var(--dim);font-size:14px}.nav i{font-style:normal;font-size:24px;line-height:1;color:var(--cream)}
+h2{font:800 38px/1 var(--d);text-transform:uppercase;margin:0}p{margin:0}.sub{color:var(--dim)}.fine{color:var(--dim);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.num{font:800 22px/1 var(--d)}
+.lives{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lives div{height:54px;border-radius:12px;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center;font:800 18px/1 var(--d);color:var(--dim)}
+.lives .hit{background:#10241a;border-color:#1f4d33;color:var(--good)}
+.bar{height:10px;border-radius:9px;background:var(--p2);overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.btn{border:0;border-radius:14px;min-height:52px;background:var(--tang);color:#1a0b05;font:800 20px/1 var(--d);text-transform:uppercase;width:100%}.btn.g{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.code{font:800 34px/1 var(--d);letter-spacing:.12em;text-align:center;color:var(--gold);padding:10px 0}
+svg{display:block;width:100%;border-radius:16px}
+</style></head><body>
+<h1>Boss and Crew sketches</h1><p class="lead">Made-up streets and names. Bosses live on Rewards, above Habits. Crews are a tab on the Board.</p>
+<div class="wall">
+<div class="slot"><p class="cap"><b>1 · Boss, on its own page.</b> Three clean passes beat it.</p><div class="scr">
+<div class="nav"><i>‹</i><span>Boss</span><span></span></div>
+<h2>Maple Street</h2><p class="sub">Heading north. You’ve braked hard here on 4 drives.</p>
+<svg viewBox="0 0 342 170"><rect width="342" height="170" fill="#161618"/><path d="M171 170V0M0 96H342" stroke="#2A2A2E" stroke-width="34"/><circle cx="171" cy="98" r="26" fill="#FF6A3D" opacity=".2"/><circle cx="171" cy="98" r="9" fill="#FF6A3D"/><path d="M171 160v-34m-8 10 8-10 8 10" stroke="#F2F1EE" stroke-width="4" fill="none"/></svg>
+<div class="lives"><div class="hit">Clean</div><div>2</div><div>3</div></div>
+<div class="row"><span class="fine">1 of 3 clean passes</span><span class="fine">+300 points</span></div>
+<div class="card"><b>How to beat it</b><span class="sub">Drive it like normal and lift early. Three separate drives through here with no hard brake and it’s done.</span></div>
+<p class="fine">Need to brake? Brake. A hard stop here costs you nothing.</p></div></div>
+<div class="slot"><p class="cap"><b>2 · Nothing to fight.</b> Say it plainly, no fake boss.</p><div class="scr">
+<div class="nav"><i>‹</i><span>Rewards</span><span></span></div>
+<div class="card"><div class="fine">Boss</div><h2 style="font-size:26px">No boss right now</h2><span class="sub">A boss is a spot where you’ve braked hard on 3 separate drives. You don’t have one. That’s a damn good sign.</span></div>
+<div class="card"><div class="fine">Beaten</div><div class="row"><b>Maple Street</b><span class="num" style="color:var(--gold)">+300</span></div></div></div></div>
+<div class="slot"><p class="cap"><b>3 · No crew yet.</b> Two ways in.</p><div class="scr">
+<div class="nav"><i>×</i><span>Board · Crew</span><span></span></div><h2>Drive with your people</h2>
+<p class="sub">Up to 8 of you, one weekly goal. Invite only.</p><button class="btn">Start a crew</button><button class="btn g">I have a code</button>
+<div class="card"><b>What your crew sees</b><span class="sub">Your name, your smooth miles this week, and whether you’re getting smoother. Never where or when you drive.</span></div></div></div>
+<div class="slot"><p class="cap"><b>4 · Crew week.</b> Goal first, people second.</p><div class="scr">
+<div class="nav"><i>×</i><span>Board · Crew</span><span></span></div><h2>The Glass Cups</h2>
+<div class="card"><div class="row"><span>This week</span><span class="num">84 of 120 smooth mi</span></div><div class="bar"><i style="width:70%"></i></div><span class="fine">Resets Monday. Each person counts for up to 50 mi.</span></div>
+<div class="card" style="border-color:#5a4520;background:#1e1a12"><div class="fine" style="color:var(--gold)">Most improved</div><div class="row"><b>Robin</b><span class="num" style="color:var(--gold)">+9%</span></div></div>
+<div class="card"><div class="row"><b>You</b><span class="num">38 mi</span></div><div class="row"><b>Robin</b><span class="num">26 mi</span></div><div class="row"><b>Sam</b><span class="num">20 mi</span></div></div>
+<div class="card"><div class="fine">Invite code</div><div class="code">K7MQ-2XWD-9T</div></div></div></div>
+</div></body></html>

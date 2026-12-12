@@ -17,10 +17,15 @@ export const apiUrl = path =>
  * used to upload as a phantom anonymous driver and inflate the real numbers
  * (Oct 2026: two devices, ~95 fake drives). So in dev, nothing is written to
  * the cloud. Reads still work. Vitest runs in mode "test" and the shipped app
- * in "production", so neither is affected. Note `npm run preview` serves a
- * production build — don't seed test data there either.
+ * in "production", so neither is affected. `npm run preview` serves a production
+ * build, so it is recognised by its localhost address instead (see below).
  */
-export const CLOUD_WRITES = import.meta.env?.MODE !== 'development';
+// A production build opened from this computer (`npm run preview`) is a test too.
+// The iOS app also runs on "localhost", so only a plain web page counts as local.
+const localPreview = import.meta.env?.MODE === 'production'
+  && !Capacitor.isNativePlatform()
+  && ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname);
+export const CLOUD_WRITES = import.meta.env?.MODE !== 'development' && !localPreview;
 
 /**
  * Remove a drive's cloud row so the server-derived leaderboard and the operator
