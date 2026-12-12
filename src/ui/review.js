@@ -5,8 +5,10 @@ import { applyAnalysis, creditForcedStops } from '../services/drive.js';
 import { openTrends } from './trends.js';
 import { renderRewards, openLesson } from './rewards.js';
 import { openBoss } from './boss.js';
+import { openGhost } from './ghost.js';
 import { settleDrills, drillRecapLine } from '../services/drills.js';
 import { settleBosses, bossRecapLine, nameBoss } from '../services/bosses.js';
+import { settleRuns, ghostRecapLine } from '../services/ghost.js';
 import { pickGameLine } from '../services/gameLine.js';
 import { analyzeDrive, drivingStyleVerdict, driveCoaching, destinationTier, momentumSeries, driveNarrative, driveFacts } from '../services/scoring.js';
 import { mpsToMph, metersToMiles, fmtDuration, clamp, haversine } from '../utils/math.js';
@@ -175,18 +177,20 @@ function renderFacts(drive, analysis){
 
 // The recap's one game line: whichever game has the most interesting thing to
 // say about this drive. Games stay out of the score; this only reports them.
-const GAME_LABEL = { drill: 'Drill', boss: 'Boss' };
+const GAME_LABEL = { drill: 'Drill', boss: 'Boss', ghost: 'Ghost' };
 function renderGameLine(drive){
   const el = document.getElementById('rv-game');
   if (!el) return;
-  const all = loadDrives().filter(d => d.score != null);
-  const bosses = settleBosses(all);
+  const stored = loadDrives(), all = stored.filter(d => d.score != null);
+  const bosses = settleBosses(stored);
   const line = drive.simulated ? null : pickGameLine([
     bossRecapLine(bosses, drive),
+    ghostRecapLine(settleRuns(stored), drive),
     drillRecapLine(settleDrills(all), drive, all[0]?.startTime === drive.startTime),
   ]);
   el.innerHTML = line ? `<b>${GAME_LABEL[line.game]} · ${escapeHtml(line.title)}:</b> ${escapeHtml(line.text)}` : '';
   el.onclick = !line ? null : () => {
+    if (line.game === 'ghost'){ openGhost(line.route); return; }
     renderRewards(); showScreen('rewards');
     if (line.game === 'boss') openBoss(); else openLesson(line.habit);
   };

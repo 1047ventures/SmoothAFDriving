@@ -35,6 +35,20 @@
 }
 .cor-empty-sub { font-size: 13px; color: rgba(242,241,238,.86); line-height: 1.6; }
 
+/* ── Ghost: trips you repeat, and one trip's race ────────────────────────── */
+.gh-label{margin:10px 2px 2px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,241,238,.86)}
+.gh-label + .cor-empty{padding-top:28px}
+.gh-card{appearance:none;width:100%;text-align:left;color:inherit;font-family:var(--sans);border-color:#5a4520}
+.gh-card span{display:block}.gh-card .cor-card-right{display:flex}.gh-card .cor-card-score{color:var(--gold)}
+.gh-none{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13px;line-height:1.55;color:var(--cream-dim)}.gh-none b{color:var(--cream)}
+#screen-ghost{flex-direction:column;overflow-y:auto;background:var(--bg);min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 76px) 20px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.gh-body{display:flex;flex-direction:column;gap:14px}.gh-body .rw-l-sub b{color:var(--cream)}
+.gh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gh-big{font:800 52px/1 var(--serif);color:var(--cream)}.gh-gold{color:var(--gold)}
+.gh-chart{display:block;width:100%;height:auto}.gh-chart text{fill:var(--cream-dim);font:12px var(--sans)}
+.gh-legend{display:flex;gap:18px;font-size:13px;color:var(--cream-dim)}.gh-legend i{display:inline-block;width:18px;vertical-align:middle;margin-right:7px;border-top:3px solid var(--cream)}.gh-legend .gh-gh{border-top-style:dashed;border-color:var(--gold)}
+.gh-body .rw-l-row small{display:block;font-size:12px;color:var(--cream-dim)}.gh-up{color:var(--good)}.gh-down{color:var(--gold)}
+
 /* ── Corridor detail screen ──────────────────────────────────────────────── */
 #screen-corridor {
   flex-direction: column;

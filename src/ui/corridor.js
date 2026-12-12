@@ -2,6 +2,7 @@ import { escapeHtml } from '../utils/dom.js';
 import { loadCorridors } from '../services/storage.js';
 import { showScreen } from './router.js';
 import { metersToMiles } from '../utils/math.js';
+import { tripsHtml, wireTrips } from './ghost.js';
 
 export function renderCorridorsList(){
   showScreen('corridors');
@@ -9,13 +10,15 @@ export function renderCorridorsList(){
   if (!body) return;
 
   const all = loadCorridors();
+  const roads = '<div class="gh-label">Roads you drive</div>';
   if (!all.length){
-    body.innerHTML = `
+    body.innerHTML = `${tripsHtml()}${roads}
       <div class="cor-empty">
         <div class="cor-empty-icon">⊙</div>
-        <div class="cor-empty-title">No routes yet</div>
-        <div class="cor-empty-sub">Drive the same roads a few times and we'll automatically detect your corridors.</div>
+        <div class="cor-empty-title">No roads yet</div>
+        <div class="cor-empty-sub">Roads you drive show up here on their own, with how you do on each.</div>
       </div>`;
+    wireTrips(body);
     return;
   }
 
@@ -25,7 +28,7 @@ export function renderCorridorsList(){
     return lastB - lastA;
   });
 
-  body.innerHTML = sorted.map(c => {
+  body.innerHTML = tripsHtml() + roads + sorted.map(c => {
     const avg  = Math.round(c.drives.reduce((s, d) => s + d.score, 0) / c.drives.length);
     return `
       <div class="cor-card" data-id="${escapeHtml(c.corridorId)}">
@@ -40,7 +43,8 @@ export function renderCorridorsList(){
       </div>`;
   }).join('');
 
-  body.querySelectorAll('.cor-card').forEach(card => {
+  wireTrips(body);
+  body.querySelectorAll('.cor-card[data-id]').forEach(card => {
     card.addEventListener('click', () => renderCorridor(card.dataset.id));
   });
 }

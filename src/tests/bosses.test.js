@@ -105,7 +105,8 @@ describe('fighting it', () => {
 describe('winning', () => {
   it('says beaten even when the same drive turns up a new boss', () => {
     let st = found();
-    for (const d of [5, 6, 7]) st = advanceBosses(st, [drive(d, { brakeAt: 800 })], T0 + d * DAY + 1);
+    const all = [];
+    for (const d of [5, 6, 7]){ all.push(drive(d, { brakeAt: 800 })); st = advanceBosses(st, all, T0 + d * DAY + 1); }
     expect(st.beaten).toHaveLength(1);
     expect(st.active.drives).toBe(3);
     expect(bossRecapLine(st, { startTime: T0 + 7 * DAY }).kind).toBe('beaten');
@@ -136,8 +137,10 @@ describe('storage and naming', () => {
   });
   it('keeps going when the street lookup is down', async () => {
     saveBosses(found());
-    expect(await nameBoss({ fetchImpl: vi.fn().mockRejectedValue(new Error('offline')) })).toBe(null);
+    expect(await nameBoss({ lookup: () => Promise.reject(new Error('offline')) })).toBe(null);
     expect(loadBosses().active).not.toBe(null);
+    expect(await nameBoss({ lookup: async () => 'Test Street' })).toBe('Test Street');
+    expect(loadBosses().active.name).toBe('Test Street');
   });
 });
 

@@ -204,6 +204,9 @@ function boot(){
   // Corridors list back
   document.getElementById('btn-corridors-back')?.addEventListener('click', () => { showScreen('home'); renderDriveList(); });
 
+  // Ghost back
+  document.getElementById('btn-ghost-back')?.addEventListener('click', () => renderCorridorsList());
+
   // Corridor detail back
   document.getElementById('btn-corridor-back')?.addEventListener('click', () => renderCorridorsList());
 
@@ -233,6 +236,7 @@ function boot(){
       'screen-review':      'btn-back',
       'screen-corridors':   'btn-corridors-back',
       'screen-corridor':    'btn-corridor-back',
+      'screen-ghost':       'btn-ghost-back',
       'screen-leaderboard': 'btn-lb-back',
       'screen-rewards':     'btn-rw-back',
       'screen-trends':      'btn-trends-back',

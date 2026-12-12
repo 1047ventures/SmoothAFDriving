@@ -27,7 +27,7 @@ export function renderRewards(){
   closeSheet();
   const drives = loadDrives().filter(d => d.score != null);
   const drills = settleDrills(drives);
-  const bosses = settleBosses(drives);
+  const bosses = settleBosses(loadDrives());
   const per = drives.map(d => d.points ?? drivePoints(d));
   // Drill and boss points sit beside drive points in the total — never inside a drive.
   const points   = per.reduce((s, p) => s + p.total, 0) + drillPoints(drills) + bossPoints(bosses);

@@ -396,7 +396,7 @@ export function loadRuns(){
   try {
     const v = JSON.parse(localStorage.getItem(RUNS_KEY) || '[]');
     return (Array.isArray(v) ? v : [])
-      .filter(r => r && Number.isFinite(r.t) && Number.isFinite(r.sm) && Array.isArray(r.p) && r.p.length >= 4 && Array.isArray(r.st) && Array.isArray(r.cuts))
+      .filter(r => r && Number.isFinite(r.t) && Number.isFinite(r.sm) && Array.isArray(r.p) && r.p.length >= 4 && Array.isArray(r.s4) && Array.isArray(r.s6))
       .map(({ p, ...r }) => ({ ...r, path: unpackPath(p) }));
   } catch { return []; }
 }

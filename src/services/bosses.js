@@ -14,12 +14,12 @@
  */
 import {
   BOSS_MIN_DRIVES, BOSS_PASSES, BOSS_RADIUS_M, BOSS_MISS_RADIUS_M, BOSS_MAX_ANGLE,
-  BOSS_WINDOW_DAYS, BOSS_BONUS, BOSS_MIN_HISTORY,
+  BOSS_WINDOW_DAYS, BOSS_BONUS, BOSS_MIN_HISTORY, MAX_STORED_DRIVES,
 } from '../constants.js';
 import { eligibleDrives, hasEvents, hasTrack } from './improvement.js';
 import { loadBosses, saveBosses } from './storage.js';
-import { angleDiff, cleanTrack, headingInto, metersBetween, passesThrough } from './track.js';
-import { resolveEventStreets, eventKey } from './streets.js';
+import { angleDiff, cleanTrack, headingInto, indexAway, metersBetween, passesThrough } from './track.js';
+import { streetAt } from './routing.js';
 
 const DAY = 86400000;
 const readable = d => hasTrack(d) && hasEvents(d) && cleanTrack(d.samples).length >= 20;
@@ -73,10 +73,14 @@ function snippet(drive, et){
     .map(s => ({ lat: s.lat, lon: s.lon, t: s.t }));
 }
 
-/** Drop what came from drives the driver has since deleted. */
+/**
+ * Drop what came from drives the driver has since deleted. `drives` must be the
+ * whole stored list: once it's full, the oldest fall off it without being
+ * deleted, so anything older than the list is kept then.
+ */
 export function pruneDeleted(items, drives){
-  if (!drives.length) return items;
-  const kept = new Set(drives.map(d => d.startTime)), oldest = Math.min(...kept);
+  const kept = new Set(drives.map(d => d.startTime));
+  const oldest = drives.length >= MAX_STORED_DRIVES ? Math.min(...kept) : -Infinity;
   return items.filter(x => x.t < oldest || kept.has(x.t));
 }
 
@@ -124,12 +128,14 @@ export function settleBosses(drives, now = Date.now()){
 }
 
 /** Look up the boss's street once. Resolves to the name, or null when offline. */
-export async function nameBoss(opts){
+export async function nameBoss({ lookup = streetAt } = {}){
   const b = loadBosses().active;
   if (!b || b.name) return b?.name || null;
-  const ev = { type: 'brake', lat: b.lat, lon: b.lon, t: b.et };
-  const places = await resolveEventStreets(`boss-${b.foundAt}`, b.track || [], [ev], opts).catch(() => null);
-  const name = places?.[eventKey(ev)]?.street || null;
+  // Ask about the road just before the brake: at a corner the nearest street
+  // could be the one crossing it.
+  const track = b.track || [], i = track.findIndex(p => p.t >= b.et), k = i > 0 ? indexAway(track, i, 35, -1) : -1;
+  const at = k >= 0 ? track[k] : b;
+  const name = await lookup(at.lat, at.lon).catch(() => null);
   if (!name) return null;
   const st = loadBosses();                      // re-read: the lookup took a while
   if (st.active?.foundAt !== b.foundAt) return null;

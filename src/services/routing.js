@@ -197,6 +197,16 @@ async function mapboxReverse(lat, lng){
   }
 }
 
+/** Just the street's name at a point, or null. Commercial lookup only. */
+export async function streetAt(lat, lon){
+  if (!MAPBOX_TOKEN) return null;
+  try {
+    const res = await fetch(`${MAPBOX_BASE}/search/geocode/v6/reverse?longitude=${lon.toFixed(5)}&latitude=${lat.toFixed(5)}&types=street&access_token=${MAPBOX_TOKEN}`);
+    if (!res.ok) return null;
+    return (await res.json())?.features?.[0]?.properties?.name || null;
+  } catch { return null; }
+}
+
 async function mapboxRoute(from, to){
   try {
     const coords = `${from.lng},${from.lat};${to.lng},${to.lat}`;
