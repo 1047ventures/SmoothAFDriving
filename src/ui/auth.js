@@ -125,6 +125,7 @@ export function refreshAccountButton(){
 async function afterSignIn(){
   renderSheet();
   refreshAccountButton();
+  window.dispatchEvent(new Event('smoothaf:auth'));
   // Copy the account's identity into the users label table so the operator
   // dashboard shows this driver by name/email instead of "anonymous". Best-
   // effort and fire-and-forget — it must never block the drive sync below.
@@ -255,6 +256,7 @@ export function initAuthUI(){
     // Local drives stay put on purpose — signing out shouldn't wipe the phone.
     renderSheet();
     refreshAccountButton();
+    window.dispatchEvent(new Event('smoothaf:auth'));
   });
 }
 

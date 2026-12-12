@@ -19,6 +19,7 @@ import { wireStartButton, stopRecording, startSimulatedDrive, currentSpeedMps } 
 import { renderRewards } from './ui/rewards.js';
 import { sheetOpen, closeSheet } from './ui/rewardsSheet.js';
 import { openLeaderboard, openSignupModal } from './ui/leaderboard.js';
+import { openCrew, refreshCrew } from './ui/crew.js';
 import { enterMapFilter, clearMapFilter, renderReview, fitRouteToMap, reviewDrive, reviewAnalysis } from './ui/review.js';
 import { shareCurrentDrive } from './ui/share.js';
 import { wireDestination } from './ui/destination.js';
@@ -174,6 +175,9 @@ function boot(){
   document.getElementById('btn-corridors')?.addEventListener('click', () => renderCorridorsList());
 
   // Leaderboard
+  document.getElementById('btn-crew')?.addEventListener('click', openCrew);
+  document.getElementById('btn-crew-back')?.addEventListener('click', () => { showScreen('home'); renderDriveList(); });
+  window.addEventListener('smoothaf:auth', refreshCrew);
   document.getElementById('btn-leaderboard')?.addEventListener('click', () => openLeaderboard('overall'));
   document.getElementById('btn-lb-back')?.addEventListener('click', () => { showScreen('home'); renderDriveList(); });
   document.getElementById('btn-set-driver-name')?.addEventListener('click', () => openSignupModal(() => openLeaderboard()));
@@ -239,6 +243,7 @@ function boot(){
       'screen-ghost':       'btn-ghost-back',
       'screen-leaderboard': 'btn-lb-back',
       'screen-rewards':     'btn-rw-back',
+      'screen-crew':        'btn-crew-back',
       'screen-trends':      'btn-trends-back',
     }[active.id];
     const btn = backBtnId ? document.getElementById(backBtnId) : null;

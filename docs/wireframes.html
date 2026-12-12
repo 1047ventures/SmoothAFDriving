@@ -121,7 +121,7 @@
       <li><a href="#audit">Audit</a></li><li><a href="#journey">First-run journey</a></li><li><a href="#map">Navigation map</a></li>
       <li><a href="#s-splash">Ad splash</a></li><li><a href="#s-intro">Intro</a></li><li><a href="#s-home">Home</a></li><li><a href="#s-drive">Drive</a></li>
       <li><a href="#s-recap">Recap</a></li><li><a href="#s-breakdown">Score breakdown</a></li><li><a href="#s-prompts">Prompts</a></li><li><a href="#s-lifetime">Lifetime</a></li>
-      <li><a href="#s-trends">Trends</a></li><li><a href="#s-routes">Routes</a></li><li><a href="#s-ghost">Ghost</a></li><li><a href="#s-rewards">Rewards</a></li><li><a href="#s-board">Leaderboard</a></li>
+      <li><a href="#s-trends">Trends</a></li><li><a href="#s-routes">Routes</a></li><li><a href="#s-ghost">Ghost</a></li><li><a href="#s-rewards">Rewards</a></li><li><a href="#s-crew">Crew</a></li><li><a href="#s-board">Leaderboard</a></li>
       <li><a href="#s-garage">Garage</a></li><li><a href="#s-dest">Destination</a></li><li><a href="#s-account">Account</a></li>
     </ul>
     <div class="legend" aria-label="Flag legend">
@@ -210,6 +210,9 @@ flowchart LR
   HOME -->|Routes| RL[My Routes]
   RL -->|route card| RD[Route detail]
   HOME -->|Rewards| RW[Rewards]
+  HOME -->|Crew| CRW[Crew]
+  RL -->|repeat trip| GH[Ghost]
+  RECAP -.->|game line| GH
   HOME -->|Board| LB[Leaderboard]
   LB -->|Set name / Join| NAME([Name modal])
   DRIVE -->|Sensors| SENS([Sensors drawer: OBD, Spotify])
@@ -292,11 +295,15 @@ const SCREENS = [
 
  { id:'s-ghost', name:'Ghost', how:'Routes → a trip you repeat, or the recap\'s game line', purpose:'Race your own smoothest run of the same trip, and see where you won or lost it.',
    shots:[{img:'ghost', pins:[[1,28,33],[2,20,170],[3,20,284],[4,20,467],[5,20,606],[6,20,751]]}],
-   rows:[[1,'Back','Returns to where you came from','‹ Routes or recap',''],[2,'Verdict','New smoothest run, ghost wins, or neck and neck','—',''],[3,'Two scores','Latest run and ghost, smoothness only','—','No times or speeds anywhere on the page.'],[4,'Chart','Smoothness across six equal stretches, start to finish','—',''],[5,'Where it changed','The stretches that moved most, by street name','—','Says so when it was even the whole way.'],[6,'Every run','Date and smoothness of each run','—','']] },
+   rows:[[1,'Back','Back to Routes','‹ Routes',''],[2,'Verdict','New smoothest run, ghost wins, or neck and neck','—',''],[3,'Two scores','Latest run and ghost, smoothness only','—','No times or speeds anywhere on the page.'],[4,'Chart','Smoothness across six equal stretches, start to finish','—',''],[5,'Where it changed','The stretches that moved most, by street name','—','Says so when it was even the whole way.'],[6,'Every run','Date and smoothness of each run','—','']] },
 
  { id:'s-rewards', name:'Rewards', how:'Home → Rewards', purpose:'Points, smooth miles, the next badge, the current boss, and habits to learn.',
    shots:[{img:'rewards', pins:[[1,30,39],[2,24,130],[3,24,236],[4,24,345],[5,24,772]]}],
    rows:[[1,'Back','Back to Home','‹ Home',F.incons+'Tap target is 7×22 px, far under the 44 px minimum.'],[2,'Wallet','Points (10 per smooth mile), smooth miles, smooth rate','—',''],[3,'Next badge','Smooth-mile milestone (10 → 1,000) with progress bar','—',''],[4,'Boss','The one spot that keeps making you brake hard (3+ separate drives, same direction): name, why, clean passes so far. Says so when there isn\'t one, or not enough drives yet','Boss page: map, direction, 3 passes, how to beat it, "Need to brake? Brake." Locked while driving','Beating it adds +300 to Points, never to the drive score. Not in this shot.'],[4,'Habits','Three habit tiles (Coast, don\'t brake · Smooth launches · Slow before the corner): earned, drill in progress, missed, or start lesson. Parked only','Lesson → Drill → Proof overlay: what/why/how, Start the drill, 3-drive progress + pass target, or the earned badge with its proof drives','Drill bonus (+200) adds to Points, never to the drive score.'],[5,'Recent drives','Last 8 drives: smooth miles and points earned; an earned drill shows as a gold +200 row','—',F.dead+'Rows can\'t be tapped.'],[6,'Invite','Opens the share sheet with the install link','Share sheet','"Redeemable rewards are on the way."']] },
+
+ { id:'s-crew', name:'Crew', how:'Home → Crew', purpose:'Up to 8 people you know, one weekly goal in smooth miles. A reason to keep it smooth next month, not just today.',
+   shots:[{img:'crew', pins:[[1,32,39],[2,20,100],[3,20,155],[4,20,298],[5,20,444],[6,20,770]]}],
+   rows:[[1,'Back','Back to Home','‹ Home',''],[2,'Crew name','Or, with no crew: Start a crew / I have a code. Signed out: Sign in to start','Start or join form · Account sheet','Locked while driving.'],[3,'This week','Team smooth miles against 20 per person. Each person counts for up to 40. Starts over Monday','—','No points, no prizes.'],[4,'Most improved','Biggest gain in the share of miles driven smoothly, against the last four weeks. Hidden when nobody gained','—','Nobody is ever shown as getting worse.'],[5,'People','Name and smooth miles this week, nothing else','Edit name (yours) · Remove someone (creator only, asks first, changes the code)','Yours is live; everyone else\'s updates once a day so nobody can tell when you\'re driving. The database enforces all of it.'],[6,'Invite code','10 characters; hidden at 8 people','Send the code → share sheet','Below the fold: what your crew sees, Leave crew (asks first).']] },
 
  { id:'s-board', name:'Leaderboard', how:'Home → Board', purpose:'Where you stand against other drivers, built on the server from real drives.',
    shots:[{img:'board', pins:[[1,39,36],[2,20,68],[3,20,126],[4,20,254]]}],
