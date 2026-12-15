@@ -8,57 +8,230 @@
 <meta name="description" content="Read the cars, see the chain, catch the rhythm, be efficiently courteous.">
 <link rel="icon" href="/icon-192.png">
 <style>
-  :root{--bg:#0B0B0C;--panel:#161618;--line:#2a2a2d;--cream:#F2F1EE;--dim:#A5A4A0;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--turn:#5AB4F0;--danger:#E5484D}
+  :root{--bg:#0B0B0C;--panel:#161618;--cream:#F2F1EE;--dim:#A5A4A0;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--danger:#E5484D}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 16px 48px}
   main{max-width:520px;margin:0 auto}
   a.back{display:inline-block;margin:18px 0 6px;color:var(--dim);text-decoration:none;font-size:14px}
-  h1{font:800 34px/1.05 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:6px 0 8px}
+  h1{font:800 34px/1.05 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:6px 0 8px}
   h1 em{color:var(--tang);font-style:normal}
   .lede{color:var(--dim);margin:0 0 22px}
   .panel{background:var(--panel);border:2px solid var(--cream);border-radius:6px;margin:0 0 18px;overflow:hidden;box-shadow:4px 4px 0 var(--tang)}
-  .panel svg{display:block;width:100%;height:auto;background:#101012}
+  .panel svg{display:block;width:100%;height:auto;background:#0f0f11}
   .cap{padding:12px 14px 14px;border-top:2px solid var(--cream)}
   .cap b{display:block;font:800 13px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tang);margin-bottom:6px}
   .cap p{margin:0;font-size:15px}
   h2{font:800 22px/1.1 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:28px 0 12px}
-  ol{padding-left:20px;color:var(--dim)} ol b{color:var(--cream)}
-  .fine{color:var(--dim);font-size:13px;margin-top:22px}
-  text{font-family:-apple-system,Arial,sans-serif}
-  .lbl{fill:var(--dim);font-size:11px}
-  .big{fill:var(--cream);font:800 13px "Arial Narrow",Arial,sans-serif;letter-spacing:.1em}
-
-  
-  .van{animation:van 7s ease-in-out infinite} @keyframes van{0%,15%{transform:translateX(0)}35%{transform:translateX(70px)}50%{transform:translateX(56px)}58%,100%{transform:translateX(52px)}}
-  .mecar{animation:mec 7s ease-in-out infinite} @keyframes mec{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(52px)}}
-  .vtrace{stroke-dasharray:700;stroke-dashoffset:700;animation:vt 7s linear infinite} @keyframes vt{0%{stroke-dashoffset:700}80%,100%{stroke-dashoffset:0}}
-
   h2.lh{margin-top:34px;color:var(--tang)} .lh small{display:block;color:var(--dim);font:400 14px/1.4 -apple-system,Arial,sans-serif;text-transform:none;margin-top:4px}
-  .road{fill:#1c1c1f} .lane{stroke:#3a3a3e;stroke-width:2;stroke-dasharray:10 10}
-  .me{animation:drift 6s ease-in-out infinite} @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+  ol{padding-left:20px;color:var(--dim)} ol b{color:var(--cream)}
+  .fine{color:var(--dim);font-size:13px;margin-top:22px} .fine a,.lede a{color:var(--tang)}
+  text{font-family:-apple-system,Arial,sans-serif}
+  .lbl{fill:#A5A4A0;font-size:10.5px}
+  .big{fill:#F2F1EE;font:800 13px "Arial Narrow",Arial,sans-serif;letter-spacing:.1em}
+  .road-dash{stroke:#d8d6cf;stroke-width:2;stroke-dasharray:14 16;opacity:.55}
+  .scroll{animation:scroll 1.1s linear infinite} @keyframes scroll{to{transform:translateX(-30px)}}
+  .tl{fill:#6b1b1b} .tl.on{animation:tlon 8s infinite}
+  @keyframes tlon{0%,100%{fill:#6b1b1b;filter:none}}
+
+  .sweep{transform-origin:60px 112px;animation:sweep 6s ease-in-out infinite;opacity:.22}
+  @keyframes sweep{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
   .tag{animation:pop 6s ease-in-out infinite;opacity:0} .tag.t2{animation-delay:1.4s}.tag.t3{animation-delay:2.8s}
-  @keyframes pop{0%{opacity:0}12%,70%{opacity:1}90%,100%{opacity:0}}
-  .pk{animation:pk 6s ease-in-out infinite} @keyframes pk{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
-  .bl{fill:#4a1a1a;animation:blight 6s steps(1) infinite}
-  .bl.b1{animation-delay:.2s}.bl.b2{animation-delay:.9s}.bl.b3{animation-delay:1.6s}
-  @keyframes blight{0%{fill:#4a1a1a}8%,60%{fill:#E5484D}70%,100%{fill:#4a1a1a}}
-  .eye{animation:eye 6s ease-in-out infinite} @keyframes eye{0%,100%{opacity:.2}30%,60%{opacity:.9}}
-  .wave{animation:wv 6s linear infinite} @keyframes wv{from{transform:translateX(0)}to{transform:translateX(-120px)}}
-  .dotgo{animation:go 6s linear infinite} @keyframes go{from{cx:20}to{cx:290}}
-  .fast{animation:fl 6s ease-in-out infinite} @keyframes fl{0%{transform:translate(0,0)}60%{transform:translate(150px,0)}78%,100%{transform:translate(200px,24px)}}
-  .qline{animation:ql 6s linear infinite} @keyframes ql{from{transform:translateX(0)}to{transform:translateX(8px)}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}.tag{opacity:1}.bl{fill:#E5484D}}
-</style></head><body>
-<main><a class="back" href="/">← Back to Smooth AF</a>
-<h1>Read the road <em>like a local</em></h1><p class="lede">Four lessons. Pedal feel lives <a href="/pedal-feel.html" style="color:var(--tang)">here</a>. Practice these only when it’s safe. Eyes up.</p>
-<h2 class="lh">1 · Read the cars around you<small>Build a quick theory of each driver nearby.</small></h2>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="Cars tagged with habits like launches late and follows close."><text class="big" x="14" y="22">THEORY</text><rect class="road" x="0" y="40" width="320" height="110"/><line class="lane" x1="0" y1="95" x2="320" y2="95"/><rect class="" x="40" y="62" width="30" height="16" rx="4" fill="#5AB4F0" stroke="#F2F1EE" stroke-width="1.5"/><rect class="" x="210" y="62" width="30" height="16" rx="4" fill="#7D8F6F" stroke="#F2F1EE" stroke-width="1.5"/><rect class="me" x="120" y="108" width="30" height="16" rx="4" fill="#FF6A3D" stroke="#F2F1EE" stroke-width="1.5"/><g class="tag"><rect x="22" y="34" width="92" height="20" rx="4" fill="#161618" stroke="#5AB4F0"/><text x="68" y="48" text-anchor="middle" class="lbl" style="fill:#5AB4F0">launches late</text></g><g class="tag t2"><rect x="196" y="34" width="100" height="20" rx="4" fill="#161618" stroke="#7D8F6F"/><text x="246" y="48" text-anchor="middle" class="lbl" style="fill:#7D8F6F">follows close</text></g><g class="tag t3"><rect x="104" y="128" width="112" height="20" rx="4" fill="#161618" stroke="#FFB23D"/><text x="160" y="142" text-anchor="middle" class="lbl" style="fill:#FFB23D">my theory so far…</text></g><text class="lbl" x="14" y="170">Tiny observations pile up on their own. Then you decide.</text></svg><div class="cap"><b>Panel 1</b><p>How fast does each one launch? How close do they follow? Let your subconscious collect the tiny stuff. Your conscious mind turns it into a plan.</p></div></div>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="My dot sits in the middle of the traffic flow band."><text class="big" x="14" y="22">STRATEGY</text><rect x="30" y="44" width="260" height="76" rx="6" fill="#1f1f21"/><rect x="30" y="70" width="260" height="26" fill="#3FC46A" opacity=".18"/><text class="lbl" x="36" y="60" style="fill:#E5484D">fastest ✕</text><text class="lbl" x="36" y="114" style="fill:#E5484D">slowest ✕</text><text class="lbl" x="232" y="87" style="fill:#3FC46A">the flow</text><g class="pk"><circle cx="110" cy="83" r="9" fill="#FF6A3D"/></g><text class="lbl" x="14" y="144">Not the fastest. Never the slowest. Fewest inputs,</text><text class="lbl" x="14" y="160">straight line, steady speed. Read the light ahead: gas or coast?</text></svg><div class="cap"><b>Panel 2</b><p>Flow with traffic without being a burden or getting burdened. Hold the band, read lights and stop signs early, and keep the inputs few.</p></div></div>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="A white van lunges and brakes while my car closes the gap gently and never brakes."><text class="big" x="14" y="22">REAL EXAMPLE</text><rect class="road" x="0" y="30" width="320" height="52"/><line x1="0" y1="56" x2="320" y2="56" stroke="#3a3a3e" stroke-width="1" stroke-dasharray="2 12"/><rect class="" x="250" y="44" width="30" height="16" rx="4" fill="#5AB4F0" stroke="#F2F1EE" stroke-width="1.5"/><g class="van"><rect x="60" y="43" width="34" height="18" rx="3" fill="#F2F1EE" stroke="#8a8986" stroke-width="1.5"/></g><g class="mecar"><rect x="10" y="44" width="30" height="16" rx="4" fill="#FF6A3D" stroke="#F2F1EE" stroke-width="1.5"/></g><text class="lbl" x="14" y="104">speed</text><line x1="14" y1="108" x2="306" y2="108" stroke="#2a2a2d"/><path class="vtrace" d="M14 140 L70 140 L90 118 L110 150 L130 114 L150 154 L180 130 L220 138 L306 134" fill="none" stroke="#E5484D" stroke-width="2" opacity=".8"/><path d="M14 140 C 90 140, 130 132, 306 132" fill="none" stroke="#3FC46A" stroke-width="3"/><text class="lbl" x="150" y="168" style="fill:#E5484D">van: late, floors it, slams</text><text class="lbl" x="14" y="168" style="fill:#3FC46A">you: one calm line</text></svg><div class="cap"><b>Panel 3</b><p>Highway 93 south into Golden, one lane, early rush hour. The construction van ahead is erratic on gas and brake, so you leave extra room as a buffer. Traffic pulls away. The van waits too long, floors it to catch up, overshoots, then slams the brakes. You read them already, so you don’t match that acceleration, you close the gap gently, and you never touch the brake when they do. Know who’s around you and why they do what they do. Position yourself to stay smooth whatever they do, and the unexpected is already expected.</p></div></div>
-<h2 class="lh">2 · See the whole chain<small>The car in front isn’t the only one that matters.</small></h2>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="Brake lights ripple back from far ahead while my car lifts early."><text class="big" x="14" y="22">THE CHAIN</text><rect x="0" y="118" width="320" height="6" fill="#1c1c1f"/><rect x="20" y="96" width="40" height="22" rx="5" fill="#2b2b2f" stroke="#F2F1EE" stroke-width="1.5"/><rect class="bl b3" x="53" y="104" width="5" height="7"/><rect x="72" y="96" width="40" height="22" rx="5" fill="#2b2b2f" stroke="#F2F1EE" stroke-width="1.5"/><rect class="bl b3" x="105" y="104" width="5" height="7"/><rect x="124" y="96" width="40" height="22" rx="5" fill="#2b2b2f" stroke="#F2F1EE" stroke-width="1.5"/><rect class="bl b2" x="157" y="104" width="5" height="7"/><rect x="176" y="96" width="40" height="22" rx="5" fill="#2b2b2f" stroke="#F2F1EE" stroke-width="1.5"/><rect class="bl b1" x="209" y="104" width="5" height="7"/><rect x="228" y="96" width="40" height="22" rx="5" fill="#2b2b2f" stroke="#F2F1EE" stroke-width="1.5"/><rect class="bl b0" x="261" y="104" width="5" height="7"/><rect x="278" y="96" width="30" height="22" rx="5" fill="#FF6A3D" stroke="#F2F1EE" stroke-width="1.5"/><path class="eye" d="M290 90 Q150 36 30 90" fill="none" stroke="#FFB23D" stroke-width="2" stroke-dasharray="5 5"/><text class="lbl" x="120" y="62" style="fill:#FFB23D">look through, not at</text><text class="lbl" x="14" y="150">Brake lights 10 cars up? Lift now. Take up the slack</text><text class="lbl" x="14" y="166">early and gently instead of slamming at the last second.</text></svg><div class="cap"><b>Panel 4</b><p>Look through and around the cars ahead. When lights come on ten cars up, the slack is coming to you. Take it up smoothly now.</p></div></div>
-<h2 class="lh">3 · Light rhythm<small>Lights repeat. Learn the pattern.</small></h2>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="A car dot rides along a green wave of repeating traffic lights."><text class="big" x="14" y="22">THE WAVE</text><defs><clipPath id="c3"><rect x="14" y="48" width="292" height="30"/></clipPath></defs><g clip-path="url(#c3)"><g class="wave"><rect x="30" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="80" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/><rect x="150" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="200" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/><rect x="270" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="320" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/><rect x="390" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="440" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/><rect x="510" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="560" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/><rect x="630" y="56" width="50" height="14" fill="#3FC46A" opacity=".8"/><rect x="680" y="56" width="70" height="14" fill="#E5484D" opacity=".7"/></g></g><circle class="dotgo" cy="104" r="6" fill="#FF6A3D"/><line x1="14" y1="104" x2="306" y2="104" stroke="#2a2a2d"/><text class="lbl" x="14" y="130">Speer Blvd, Denver: a light every couple hundred yards.</text><text class="lbl" x="14" y="146">Note when each light changed. Predict it on arrival.</text><text class="lbl" x="14" y="164">Time the green wave. No full stops.</text></svg><div class="cap"><b>Panel 5</b><p>Note when a light changed and predict it when you arrive. Time your approach to the wave and you roll straight through.</p></div></div>
-<h2 class="lh">4 · Efficient courtesy<small>Don’t join a 30-car line early.</small></h2>
-<div class="panel"><svg viewBox="0 0 320 180" role="img" aria-label="A car uses the open left lane past a long queue and merges at the end."><text class="big" x="14" y="22">THE ZIPPER</text><rect class="road" x="0" y="36" width="320" height="100"/><line class="lane" x1="0" y1="86" x2="320" y2="86"/><rect class="qline" x="14" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="34" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="54" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="74" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="94" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="114" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="134" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="154" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="174" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="194" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="214" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="234" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="254" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><rect class="qline" x="274" y="104" width="16" height="12" rx="3" fill="#7D8F6F"/><g class="fast"><rect x="14" y="52" width="26" height="14" rx="4" fill="#FF6A3D" stroke="#F2F1EE" stroke-width="1.5"/></g><rect x="262" y="36" width="58" height="48" fill="#0B0B0C" opacity=".9"/><text class="lbl" x="268" y="64" style="fill:#FFB23D">merge</text><text class="lbl" x="14" y="156">Use the open lane up to the merge point, then zipper in.</text><text class="lbl" x="14" y="172">Efficient is how we look out for each other.</text></svg><div class="cap"><b>Panel 6</b><p>If the far-left lane is open, use it to the merge point and zip in. Early merging stacks the queue and slows everyone. Being efficient is how we look out for each other.</p></div></div>
-<p class="fine">These are habits, not rules. Local laws and signs always win.</p></main></body></html>
+  @keyframes pop{0%{opacity:0;transform:translateY(4px)}12%,70%{opacity:1;transform:none}90%,100%{opacity:0}}
+  .launch{animation:la 6s ease-in infinite} @keyframes la{0%,38%{transform:translateX(0)}100%{transform:translateX(70px)}}
+  .follow{animation:fo 6s ease-in-out infinite} @keyframes fo{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
+  .a1{animation:a1 6s ease-in-out infinite}@keyframes a1{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+  .a2{animation:a2 6s ease-in-out infinite}@keyframes a2{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+  .a3{animation:a3 6s ease-in-out infinite}@keyframes a3{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+  .a4{animation:a4 6s ease-in-out infinite}@keyframes a4{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
+  .lead{animation:lead 8s ease-in-out infinite}@keyframes lead{0%,10%{transform:translateX(0)}30%,100%{transform:translateX(52px)}}
+  .vanm{animation:vanm 8s ease-in-out infinite}@keyframes vanm{0%,24%{transform:translateX(0)}44%{transform:translateX(118px)}56%{transform:translateX(108px)}100%{transform:translateX(104px)}}
+  .meme{animation:meme 8s ease-in-out infinite}@keyframes meme{0%,12%{transform:translateX(0)}100%{transform:translateX(94px)}}
+  .vbrake{opacity:0;animation:vb 8s ease-in-out infinite}@keyframes vb{0%,46%{opacity:0}50%,66%{opacity:1}72%,100%{opacity:0}}
+  .vtrace{stroke-dasharray:420;stroke-dashoffset:420;animation:vt 8s linear infinite}@keyframes vt{0%{stroke-dashoffset:420}85%,100%{stroke-dashoffset:0}}
+  .mtrace{stroke-dasharray:420;stroke-dashoffset:420;animation:vt 8s linear infinite}
+  .qb0{opacity:0;animation:qb 6s steps(1) infinite}.qb1{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:.5s}.qb2{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:1s}
+  .qb3{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:1.5s}.qb4{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:2s}
+  @keyframes qb{0%{opacity:0}1%,45%{opacity:1}46%,100%{opacity:0}}
+  .chainme{animation:cm 6s ease-in-out infinite}@keyframes cm{0%,18%{transform:translateX(0)}60%,100%{transform:translateX(-14px)}}
+  .liftag{opacity:0;animation:lt 6s ease-in-out infinite}@keyframes lt{0%,14%{opacity:0}22%,80%{opacity:1}100%{opacity:0}}
+  .eye{animation:eye 6s ease-in-out infinite}@keyframes eye{0%,100%{opacity:.25}30%,60%{opacity:.95}}
+  .me3{animation:me3 6s linear infinite}@keyframes me3{from{transform:translateX(0)}to{transform:translateX(230px)}}
+  .lg{animation:lg 6s linear infinite}
+  .z1{animation:z1 7s ease-in-out infinite}@keyframes z1{0%{transform:translate(0,0)}60%{transform:translate(170px,0)}80%,100%{transform:translate(206px,26px)}}
+  .qcrawl{animation:qc 7s ease-in-out infinite}@keyframes qc{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+  @media (prefers-reduced-motion:reduce){.tag{opacity:1!important}.vbrake{opacity:1!important}.vtrace,.mtrace{stroke-dashoffset:0!important}}
+
+  @keyframes lg{0%,6%{fill:#E5484D}8%,50%{fill:#3FC46A}52%,100%{fill:#E5484D}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main><a class="back" href="/">← Back to Smooth AF</a><h1>Read the road <em>like a local</em></h1><p class="lede">Four lessons. Pedal feel lives <a href="/pedal-feel.html">here</a>. Practice these only when it’s safe. Eyes up.</p><h2 class="lh">1 · Read the cars around you<small>Build a quick theory of each driver nearby.</small></h2><div class="panel"><svg viewBox="0 0 320 188" role="img" aria-label="Cars tagged with habits like launches late and follows close."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">THEORY</text><rect x="0" y="34" width="320" height="112" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="143" x2="320" y2="143" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="90" x2="360" y2="90"/></g><path class="sweep" d="M60 112 L250 70 L250 154Z" fill="#FFB23D"/><g class="launch"><g transform="translate(36 52)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="follow"><g transform="translate(190 52)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/></g></g><g class="follow"><g transform="translate(60 112)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><g class="tag"><rect x="24" y="38" width="96" height="20" rx="10" fill="#101012" stroke="#5AB4F0"/><text x="72.0" y="52" fill="#5AB4F0" font-size="10.5" text-anchor="middle" font-weight="700">launches late</text></g><g class="tag t2"><rect x="190" y="38" width="104" height="20" rx="10" fill="#101012" stroke="#7D8F6F"/><text x="242.0" y="52" fill="#7D8F6F" font-size="10.5" text-anchor="middle" font-weight="700">follows close</text></g><g class="tag t3"><rect x="104" y="150" width="120" height="20" rx="10" fill="#101012" stroke="#FFB23D"/><text x="164.0" y="164" fill="#FFB23D" font-size="10.5" text-anchor="middle" font-weight="700">my theory so far…</text></g><text x="14" y="176" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Tiny observations pile up on their own. Then you decide.</text></svg><div class="cap"><b>Panel 1</b><p>How fast does each one launch? How close do they follow? Let your subconscious collect the tiny stuff. Your conscious mind turns it into a plan.</p></div></div><div class="panel"><svg viewBox="0 0 320 194" role="img" aria-label="My car holds the middle of the flow with fast and slow cars either side."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">STRATEGY</text><rect x="0" y="34" width="320" height="112" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="143" x2="320" y2="143" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="90" x2="360" y2="90"/></g><rect x="0" y="62" width="320" height="48" fill="#3FC46A" opacity=".12"/><text x="250" y="58" fill="#3FC46A" font-size="10.5" text-anchor="start" font-weight="700">the flow</text><g class="a1"><g transform="translate(180 42)"><use href="#car" width="60" height="28" style="color:#E5484D"/></g></g><g class="a2"><g transform="translate(40 72)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/></g></g><g class="a3"><g transform="translate(210 78)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/></g></g><g class="a4"><g transform="translate(110 78)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><g class="a3"><g transform="translate(20 118)"><use href="#car" width="60" height="28" style="color:#8a8986"/></g></g><text x="14" y="167" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Not the fastest. Never the slowest. Fewest inputs,</text><text x="14" y="182" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">straight line, steady speed. Read the light ahead: gas or coast?</text></svg><div class="cap"><b>Panel 2</b><p>Flow with traffic without being a burden or getting burdened. Hold the band, read lights and stop signs early, and keep the inputs few.</p></div></div><div class="panel"><svg viewBox="0 0 320 196" role="img" aria-label="A white van lunges and brakes while my car closes the gap gently and never brakes."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">REAL EXAMPLE</text><rect x="0" y="34" width="320" height="62" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="93" x2="320" y2="93" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="65" x2="360" y2="65"/></g><g class="lead"><g transform="translate(250 52)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/></g></g><g class="vanm"><g transform="translate(130 51)"><use href="#van" width="66" height="30" style="color:#ECEBE6"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl vbrake" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl vbrake" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="20" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl vbrake" x="-1" y="20" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl vbrake" x="-1" y="20" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="meme"><g transform="translate(20 52)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><text x="14" y="118" fill="#A5A4A0" font-size="10" text-anchor="start" font-weight="400">speed</text><line x1="14" y1="122" x2="306" y2="122" stroke="#2a2a2d"/><path class="vtrace" d="M14 160 L70 160 L92 136 L112 166 L134 130 L156 172 L190 146 L226 156 L306 150" fill="none" stroke="#E5484D" stroke-width="2" opacity=".85"/><path class="mtrace" d="M14 160 C 90 160, 130 150, 306 148" fill="none" stroke="#3FC46A" stroke-width="3.5"/><text x="14" y="188" fill="#3FC46A" font-size="10.5" text-anchor="start" font-weight="700">you: one calm line</text><text x="150" y="188" fill="#E5484D" font-size="10.5" text-anchor="start" font-weight="700">van: late, floors it, slams</text></svg><div class="cap"><b>Panel 3</b><p>Highway 93 south into Golden, one lane, early rush hour. The construction van ahead is erratic on gas and brake, so you leave extra room as a buffer. Traffic pulls away. The van waits too long, floors it to catch up, overshoots, then slams the brakes. You read them already, so you don’t match that acceleration, you close the gap gently, and you never touch the brake when they do. Know who’s around you and why they do what they do. Position yourself to stay smooth whatever they do, and the unexpected is already expected.</p></div></div><h2 class="lh">2 · See the whole chain<small>The car in front isn’t the only one that matters.</small></h2><div class="panel"><svg viewBox="0 0 320 192" role="img" aria-label="Brake lights ripple back from far ahead while my car lifts early."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">THE CHAIN</text><rect x="0" y="60" width="320" height="62" fill="url(#asph)"/><line x1="0" y1="63" x2="320" y2="63" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="119" x2="320" y2="119" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="91" x2="360" y2="91"/></g><g class=""><g transform="translate(16 72)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb4" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb4" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb4" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb4" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(70 72)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb3" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb3" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb3" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb3" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(124 72)"><use href="#car" width="60" height="28" style="color:#8a8986"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb2" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb2" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb2" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb2" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(178 72)"><use href="#car" width="60" height="28" style="color:#E5484D"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb1" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb1" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb1" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb1" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(232 72)"><use href="#car" width="60" height="28" style="color:#ECEBE6"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="chainme"><g transform="translate(262 72)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><path class="eye" d="M276 62 Q150 8 36 62" fill="none" stroke="#FFB23D" stroke-width="2" stroke-dasharray="5 5"/><text x="160" y="38" fill="#FFB23D" font-size="10.5" text-anchor="middle" font-weight="700">look through, not at</text><g class="liftag"><rect x="206" y="126" width="94" height="20" rx="10" fill="#101012" stroke="#3FC46A"/><text x="253" y="140" fill="#3FC46A" font-size="10.5" text-anchor="middle" font-weight="700">lift now, gently</text></g><text x="14" y="168" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Brake lights 10 cars up? Lift now. Take up the slack</text><text x="14" y="183" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">early and gently instead of slamming at the last second.</text></svg><div class="cap"><b>Panel 4</b><p>Look through and around the cars ahead. When lights come on ten cars up, the slack is coming to you. Take it up smoothly now.</p></div></div><h2 class="lh">3 · Light rhythm<small>Lights repeat. Learn the pattern.</small></h2><div class="panel"><svg viewBox="0 0 320 196" role="img" aria-label="A car rolls through a series of traffic lights timed as a green wave."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">THE WAVE</text><rect x="0" y="80" width="320" height="56" fill="url(#asph)"/><line x1="0" y1="83" x2="320" y2="83" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="133" x2="320" y2="133" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="108" x2="360" y2="108"/></g><rect x="99" y="40" width="2" height="40" fill="#555"/><rect x="92" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="100" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:-1.4s" class="lamp"/><rect x="179" y="40" width="2" height="40" fill="#555"/><rect x="172" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="180" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:0.4s" class="lamp"/><rect x="255" y="40" width="2" height="40" fill="#555"/><rect x="248" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="256" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:2.2s" class="lamp"/><g class="me3"><g transform="translate(10 96)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><text x="14" y="156" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Speer Blvd, Denver: a light every couple hundred yards.</text><text x="14" y="171" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Note when each light changed. Predict it on arrival.</text><text x="14" y="186" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Time the green wave. No full stops.</text></svg><div class="cap"><b>Panel 5</b><p>Note when a light changed and predict it when you arrive. Time your approach to the wave and you roll straight through.</p></div></div><h2 class="lh">4 · Efficient courtesy<small>Don’t join a 30-car line early.</small></h2><div class="panel"><svg viewBox="0 0 320 184" role="img" aria-label="A car uses the open left lane past a long queue and merges at the end."><defs>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
+  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
+    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
+    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
+    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
+    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
+    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
+    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+  </symbol>
+  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
+    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
+    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
+    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
+    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
+    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
+    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
+    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
+  </symbol>
+</defs><text class="big" x="14" y="22">THE ZIPPER</text><rect x="0" y="36" width="320" height="100" fill="url(#asph)"/><line x1="0" y1="39" x2="320" y2="39" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="133" x2="320" y2="133" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="86" x2="360" y2="86"/></g><g class="qcrawl"><g transform="translate(20 98)"><use href="#car" width="44" height="21" style="color:#8a8986"/></g></g><g class="qcrawl"><g transform="translate(72 98)"><use href="#car" width="44" height="21" style="color:#5AB4F0"/></g></g><g class="qcrawl"><g transform="translate(124 98)"><use href="#car" width="44" height="21" style="color:#7D8F6F"/></g></g><g class="qcrawl"><g transform="translate(176 98)"><use href="#car" width="44" height="21" style="color:#E5484D"/></g></g><g class="qcrawl"><g transform="translate(228 98)"><use href="#car" width="44" height="21" style="color:#ECEBE6"/></g></g><g class="qcrawl"><g transform="translate(280 98)"><use href="#car" width="44" height="21" style="color:#B58BD8"/></g></g><g class="z1"><g transform="translate(10 50)"><use href="#car" width="44" height="21" style="color:#FF6A3D"/></g></g><rect x="262" y="39" width="58" height="46" fill="#0b0b0d" opacity=".92"/><path d="M262 85 L320 39" stroke="#FFB23D" stroke-width="2" stroke-dasharray="4 4"/><text x="268" y="60" fill="#FFB23D" font-size="10.5" text-anchor="start" font-weight="700">merge</text><text x="14" y="160" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Use the open lane up to the merge point, then zipper in.</text><text x="14" y="175" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Efficient is how we look out for each other.</text></svg><div class="cap"><b>Panel 6</b><p>If the far-left lane is open, use it to the merge point and zip in. Early merging stacks the queue and slows everyone. Being efficient is how we look out for each other.</p></div></div><p class="fine">These are habits, not rules. Local laws and signs always win.</p></main></body></html>
