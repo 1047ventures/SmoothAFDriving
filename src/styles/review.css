@@ -183,6 +183,7 @@
   .rv-coaching-card{margin:0 24px 0;padding:12px 14px;background:rgba(255,106,61,.06);border-left:3px solid #FF6A3D;flex-shrink:0}
   .rv-coaching-persona{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--cream);margin-bottom:4px}
   .rv-coaching-tip{font-family:var(--sans);font-size:12px;color:rgba(242,241,238,.86);line-height:1.5}
+  .rv-coaching-more{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--tang);text-decoration:none}
 
   /* ── Route history comparison ── */
   .rv-route-history{padding:14px 24px 0;flex-shrink:0}  .rv-route-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(242,241,238,.07)}
