@@ -4,7 +4,7 @@ Every shipped task, numbered chronologically (T1 = first commit, 2026-04-30).
 Numbers are stable and never re-assigned; new tasks append at the next number.
 Derived from git history (no-merge, de-noised) — the roadmap is the glance; this is the full count. Regenerate with `python3 scripts/build-task-ledger.py`.
 
-**471 tasks shipped** as of 2026-12-15.
+**474 tasks shipped** as of 2026-12-17.
 
 
 ## 2026-04
@@ -495,3 +495,6 @@ Derived from git history (no-merge, de-noised) — the roadmap is the glance; th
 - **T469** · Crews: up to 8 people you know, one weekly goal in smooth miles  _( 2026-12-12 )_
 - **T470** · Pedal feel: animated 4-panel coaching page + link from the recap coaching card  _( 2026-12-15 )_
 - **T471** · Read the road: 4 comic-panel lessons (read cars, see the chain, light rhythm, efficient courtesy)  _( 2026-12-15 )_
+- **T472** · Read the road: add the Highway 93 construction-van example panel  _( 2026-12-15 )_
+- **T473** · Lessons: richer animations (shaded cars, glowing brake lights, scrolling road, shoe + pedal, gauge, sloshing coffee)  _( 2026-12-15 )_
+- **T474** · Pedal feel: rebuild drawings as technical foot-control diagrams  _( 2026-12-17 )_
