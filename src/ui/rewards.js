@@ -4,6 +4,7 @@ import { state } from '../state.js';
 import { escapeHtml } from '../utils/dom.js';
 import { renderBossCard } from './boss.js';
 import { openSheet, closeSheet } from './rewardsSheet.js';
+import { mountLessonArt } from './lessonArt.js';
 import { settleBosses, bossPoints } from '../services/bosses.js';
 import {
   HABITS, habitByKey, habitStatus, settleDrills, startDrill, drillPoints,
@@ -104,44 +105,18 @@ const LESSONS = {
     how: ['Keep a 3-second gap. Count it off a sign.',
           'Red light ahead? Lift now and coast it in.',
           'Brake lights up ahead? Same deal. You’ve got room.'],
-    art: `<svg viewBox="0 0 320 150" role="img" aria-label="Your car well back from a red light, with the lift-off point marked early">
-      <rect width="320" height="150" fill="#1F1F21"/><rect y="52" width="320" height="46" fill="#111113"/>
-      <line x1="0" y1="75" x2="320" y2="75" stroke="#A5A4A0" stroke-width="2" stroke-dasharray="12 12" opacity=".5"/>
-      <rect x="270" y="52" width="5" height="46" fill="#F2F1EE" opacity=".8"/>
-      <g transform="translate(286 16)"><rect width="18" height="44" rx="5" fill="#0B0B0C" stroke="#232325"/><circle cx="9" cy="11" r="6" fill="#FF6A3D"/><circle cx="9" cy="22" r="6" fill="#333"/><circle cx="9" cy="33" r="6" fill="#333"/></g>
-      <rect x="40" y="62" width="44" height="24" rx="7" fill="#FF6A3D"/>
-      <rect x="128" y="104" width="4" height="22" fill="#3FC46A"/><text x="138" y="120" fill="#3FC46A" font-family="DM Sans,sans-serif" font-weight="700" font-size="13">Lift here</text>
-      <text x="230" y="120" fill="#A5A4A0" font-family="DM Sans,sans-serif" font-size="13" text-anchor="middle">not at the line</text>
-    </svg>`,
   },
   launch: {
     why: 'Stomping off the line buys you nothing but a lurch. The car up ahead sets your pace anyway.',
-    how: ['Roll on the gas like there’s a coffee on the dash.',
-          'Take a full second or two to get the car moving.',
-          'Green light? Look first, then squeeze. No drag races.'],
-    art: `<svg viewBox="0 0 320 150" role="img" aria-label="A gentle speed curve rising slowly from a stop, next to a steep spiky one">
-      <rect width="320" height="150" fill="#1F1F21"/>
-      <path d="M24 126 L24 24 M24 126 L300 126" stroke="#232325" stroke-width="2"/>
-      <path d="M28 124 C 60 120, 70 70, 110 40" stroke="#E5484D" stroke-width="3" fill="none" stroke-dasharray="6 6" opacity=".8"/>
-      <path d="M28 124 C 110 122, 170 70, 296 44" stroke="#3FC46A" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <text x="118" y="38" fill="#E5484D" font-family="DM Sans,sans-serif" font-size="13">stomp</text>
-      <text x="230" y="84" fill="#3FC46A" font-family="DM Sans,sans-serif" font-weight="700" font-size="13">squeeze</text>
-      <text x="296" y="144" fill="#A5A4A0" font-family="DM Sans,sans-serif" font-size="12" text-anchor="end">time →</text>
-    </svg>`,
+    how: ['Heel on the floor, press through the ball of your foot: a few degrees of ankle.',
+          'Build to about a fifth of the pedal over two seconds, then hold it there.',
+          'Green light? Look both ways first, then roll on. No drag races.'],
   },
   corner: {
     why: 'Braking mid-turn is what throws your passengers into the door. Do the slowing on the straight.',
     how: ['Brake before the turn, while the wheel is still straight.',
           'Off the brake as you turn in. Hold a steady speed through it.',
           'Squeeze back on the gas once you can see the exit.'],
-    art: `<svg viewBox="0 0 320 150" role="img" aria-label="A road bending right, with the slow-down zone marked on the straight before the corner">
-      <rect width="320" height="150" fill="#1F1F21"/>
-      <path d="M0 110 L170 110 Q 250 110 260 30 L262 0" stroke="#111113" stroke-width="40" fill="none"/>
-      <path d="M0 110 L170 110 Q 250 110 260 30 L262 0" stroke="#A5A4A0" stroke-width="2" stroke-dasharray="10 10" fill="none" opacity=".5"/>
-      <rect x="70" y="132" width="80" height="4" rx="2" fill="#3FC46A"/><text x="110" y="128" fill="#3FC46A" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" text-anchor="middle">slow here</text>
-      <text x="300" y="140" fill="#A5A4A0" font-family="DM Sans,sans-serif" font-size="13" text-anchor="end">not in the turn</text>
-      <rect x="20" y="99" width="40" height="22" rx="7" fill="#FF6A3D"/>
-    </svg>`,
   },
 };
 
@@ -246,9 +221,10 @@ export function openLesson(key){
       ${status === 'earned' ? '' : '<span class="rw-l-chip rw-l-chip--ok">Only while parked</span>'}
       <h2 class="rw-l-title" id="rw-lesson-title">${escapeHtml(h.title)}</h2>
       ${status === 'active' ? '' : `<p class="rw-l-sub">${L.why}</p>
-      <div class="rw-l-art">${L.art}</div>
+      <div class="rw-l-art" id="rw-l-art"></div>
       <ol class="rw-l-pts">${L.how.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join('')}</ol>`}
       ${body}`);
+  mountLessonArt(document.getElementById('rw-l-art'), key);
   const start = document.getElementById('rw-l-start');
   if (start) start.onclick = () => {
     if (state.recording) return;
