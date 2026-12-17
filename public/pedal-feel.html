@@ -5,175 +5,425 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0C">
 <title>Pedal feel — Smooth AF</title>
-<meta name="description" content="Feel the pedal through your foot. Firm but flexible, like young bamboo.">
+<meta name="description" content="Heel down, ankle does the work: how to control gas and brake pressure a few millimetres at a time.">
 <link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B0B0C;--panel:#161618;--cream:#F2F1EE;--dim:#A5A4A0;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--danger:#E5484D}
+  :root{--bg:#0B0B0C;--panel:#161618;--panel-2:#1F1F21;--line:#232325;--cream:#F2F1EE;--cream-dim:#A5A4A0;--muted:#8A8986;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--danger:#E5484D;
+    --serif:'Barlow Condensed','Arial Narrow',-apple-system,sans-serif;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 16px 48px}
-  main{max-width:520px;margin:0 auto}
-  a.back{display:inline-block;margin:18px 0 6px;color:var(--dim);text-decoration:none;font-size:14px}
-  h1{font:800 34px/1.05 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:6px 0 8px}
+  body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 var(--sans);padding:0 14px 48px}
+  main{max-width:560px;margin:0 auto}
+  a.back{display:inline-block;margin:18px 0 6px;color:var(--cream-dim);text-decoration:none;font-size:14px}
+  h1{font:800 36px/1.02 var(--serif);text-transform:uppercase;margin:6px 0 8px}
   h1 em{color:var(--tang);font-style:normal}
-  .lede{color:var(--dim);margin:0 0 22px}
-  .panel{background:var(--panel);border:2px solid var(--cream);border-radius:6px;margin:0 0 18px;overflow:hidden;box-shadow:4px 4px 0 var(--tang)}
-  .panel svg{display:block;width:100%;height:auto;background:#0f0f11}
-  .cap{padding:12px 14px 14px;border-top:2px solid var(--cream)}
-  .cap b{display:block;font:800 13px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tang);margin-bottom:6px}
-  .cap p{margin:0;font-size:15px}
-  h2{font:800 22px/1.1 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:28px 0 12px}
-  h2.lh{margin-top:34px;color:var(--tang)} .lh small{display:block;color:var(--dim);font:400 14px/1.4 -apple-system,Arial,sans-serif;text-transform:none;margin-top:4px}
-  ol{padding-left:20px;color:var(--dim)} ol b{color:var(--cream)}
-  .fine{color:var(--dim);font-size:13px;margin-top:22px} .fine a,.lede a{color:var(--tang)}
-  text{font-family:-apple-system,Arial,sans-serif}
-  .lbl{fill:#A5A4A0;font-size:10.5px}
-  .big{fill:#F2F1EE;font:800 13px "Arial Narrow",Arial,sans-serif;letter-spacing:.1em}
-  .road-dash{stroke:#d8d6cf;stroke-width:2;stroke-dasharray:14 16;opacity:.55}
-  .scroll{animation:scroll 1.1s linear infinite} @keyframes scroll{to{transform:translateX(-30px)}}
-  .tl{fill:#6b1b1b} .tl.on{animation:tlon 8s infinite}
-  @keyframes tlon{0%,100%{fill:#6b1b1b;filter:none}}
-
-  .sway{transform-origin:70px 150px;animation:bend 5s ease-in-out infinite}
-  @keyframes bend{0%,100%{transform:rotate(1deg)}35%,55%{transform:rotate(15deg)}80%{transform:rotate(-2deg)}}
-  .ankle{transform-origin:50px 168px;animation:ank 5s ease-in-out infinite}
-  @keyframes ank{0%,100%{transform:rotate(0)}35%,55%{transform:rotate(-8deg)}80%{transform:rotate(2deg)}}
-  .arm{transform-origin:62px 50px;animation:press 6s ease-in-out infinite}
-  @keyframes press{0%{transform:rotate(0)}30%{transform:rotate(9deg)}42%{transform:rotate(9deg)}52%{transform:rotate(7.6deg)}62%{transform:rotate(12.5deg)}100%{transform:rotate(12.5deg)}}
-  .mark{animation:mk 6s ease-in-out infinite}
-  @keyframes mk{0%{transform:translateY(0)}30%{transform:translateY(30px)}42%{transform:translateY(30px)}52%{transform:translateY(25px)}62%{transform:translateY(44px)}100%{transform:translateY(44px)}}
-  .bite{opacity:0;animation:bite 6s ease-in-out infinite}
-  @keyframes bite{0%,38%{opacity:0}42%,58%{opacity:1}64%,100%{opacity:0}}
-  .dotg{offset-path:path("M0 0 H40 L62 -34 Q72 -32 82 -38 L130 -74 H156");animation:dg 6s ease-in-out infinite}
-  @keyframes dg{0%{offset-distance:0%}30%{offset-distance:30%}42%{offset-distance:42%}52%{offset-distance:47%}62%{offset-distance:62%}100%{offset-distance:100%}}
-  .needle{transform-origin:236px 112px;animation:nd 5s ease-in-out infinite}
-  @keyframes nd{0%{transform:rotate(12deg)}55%{transform:rotate(98deg)}100%{transform:rotate(98deg)}}
-  .rider{offset-path:path("M20 150 C 50 146 62 74 92 70 C 120 66 138 80 166 124");animation:ride 5s ease-in-out infinite}
-  @keyframes ride{0%{offset-distance:0%}55%{offset-distance:44%}100%{offset-distance:44%}}
-  .gpedal{transform-origin:150px 205px;animation:gp 5s ease-in-out infinite}
-  @keyframes gp{0%{transform:rotate(0)}55%,100%{transform:rotate(-13deg)}}
-  .band{animation:glow 5s ease-in-out infinite} @keyframes glow{0%,100%{opacity:.14}55%{opacity:.4}}
-  .slosh1{transform-origin:50px 128px;animation:s1 1.6s ease-in-out infinite}
-  @keyframes s1{0%,100%{transform:rotate(0)}15%{transform:rotate(-22deg)}30%{transform:rotate(14deg)}55%{transform:rotate(-18deg)}75%{transform:rotate(10deg)}}
-  .slosh2{transform-origin:250px 128px;animation:s2 6s ease-in-out infinite}
-  @keyframes s2{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
-  .pass{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 5s ease-out infinite}
-  @keyframes draw{0%{stroke-dashoffset:640}60%,100%{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.pass{stroke-dashoffset:0!important}.bite{opacity:1!important}}
-
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  .lede{color:var(--cream-dim);margin:0 0 22px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+  .panel h2{font:800 22px/1.1 var(--serif);text-transform:uppercase;margin:0;padding:14px 14px 2px}
+  .panel h2 span{color:var(--tang);margin-right:6px}
+  .tag{font:700 13px/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;padding:12px 14px 0}
+  .tag.ok{color:var(--good)} .tag.bad{color:var(--danger)}
+  .panel svg{display:block;width:100%;height:auto}
+  .scrub{display:flex;align-items:center;gap:10px;padding:2px 14px 12px}
+  .scrub button{background:var(--panel-2);color:var(--cream);border:1px solid #333336;border-radius:8px;font:600 13px var(--sans);padding:6px 10px;min-width:64px}
+  .scrub input{flex:1;accent-color:var(--tang)}
+  .scrub small{color:var(--muted);font-size:12px;white-space:nowrap}
+  .cap{padding:12px 14px 14px;border-top:1px solid var(--line)}
+  .cap p{margin:0 0 8px;font-size:15px;color:var(--cream-dim)} .cap p:last-child{margin:0}
+  .cap b{color:var(--cream)}
+  .cap .warn{color:var(--cream);border-left:3px solid var(--danger);padding-left:10px}
+  h3{font:800 22px/1.1 var(--serif);text-transform:uppercase;margin:28px 0 10px}
+  ol{padding-left:20px;color:var(--cream-dim)} ol b{color:var(--cream)}
+  .fine{color:var(--muted);font-size:13px;margin-top:18px} .fine a{color:var(--tang)}
+  svg text{font-family:var(--sans)}
+  .k{fill:#8A8986;font:600 9.5px var(--sans);letter-spacing:.09em}
+  .v{fill:#F2F1EE;font:600 17px var(--mono)}
+  .ang{fill:#FF6A3D;font:600 11px var(--mono)}
+  .co{font:600 10.5px var(--sans)}
+  .cue{fill:#FFB23D;font:600 10.5px var(--sans)}
+  .ph{font:700 10px var(--sans);letter-spacing:.08em}
 </style>
 </head>
 <body>
-<main><a class="back" href="/">← Back to Smooth AF</a><h1>Feel the pedal <em>through your foot</em></h1><p class="lede">Firm but flexible, like young bamboo. Four panels, about a minute.</p><div class="panel"><svg viewBox="0 0 320 220" role="img" aria-label="A bamboo stalk bends and springs back as a relaxed ankle flexes."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">1 · THE FOOT</text><rect x="0" y="168" width="320" height="52" fill="#171719"/><rect x="0" y="168" width="320" height="3" fill="#2a2a2d"/><g class="sway"><rect x="64" y="40" width="12" height="130" rx="5" fill="url(#bamb)"/><rect x="61" y="66" width="18" height="5" rx="2.5" fill="#3d5632"/><rect x="63" y="66" width="14" height="2" fill="#b7d19a" opacity=".5"/><rect x="61" y="100" width="18" height="5" rx="2.5" fill="#3d5632"/><rect x="63" y="100" width="14" height="2" fill="#b7d19a" opacity=".5"/><rect x="61" y="134" width="18" height="5" rx="2.5" fill="#3d5632"/><rect x="63" y="134" width="14" height="2" fill="#b7d19a" opacity=".5"/><path d="M76 50 q30 -14 46 4 q-26 10 -46 -4z" fill="#6f9457"/><path d="M76 50 q22 -4 46 4" stroke="#3d5632" fill="none"/><path d="M66 82 q-30 -10 -44 8 q24 8 44 -8z" fill="#6f9457"/><path d="M76 108 q24 -8 38 6 q-20 8 -38 -6z" fill="#7fa664"/></g><text x="30" y="196" fill="#9ab87d" font-size="11" text-anchor="start" font-weight="700">springs back</text><g transform="translate(150 0)"><g class="ankle"><g transform="translate(50 128)"><g class=""><rect x="6" y="-52" width="22" height="58" rx="10" fill="#2d3748"/><path d="M2 32 L2 14 Q2 8 9 7 L26 6 Q36 0 48 3 L66 12 Q86 16 88 30 Q88 36 82 36 L6 36 Q2 36 2 32Z" fill="url(#shoe)" stroke="#0b0b0d"/><path d="M30 8 Q40 4 50 8" stroke="#fff" stroke-opacity=".45" fill="none" stroke-width="1.6"/><path d="M34 12 H52 M38 16 H56" stroke="#fff" stroke-opacity=".3"/><rect x="0" y="34" width="90" height="6" rx="3" fill="#e8e6e0"/><rect x="0" y="38" width="90" height="3" rx="1.5" fill="#111"/></g></g></g></g><text x="215" y="196" fill="#FFB23D" font-size="11" text-anchor="middle" font-weight="700">firm, but gives</text></svg><div class="cap"><b>Panel 1</b><p>Keep your foot and toes firm enough to press, loose enough to give. Young bamboo bends and springs back. A stiff stick snaps.</p></div></div><div class="panel"><svg viewBox="0 0 320 220" role="img" aria-label="Brake pedal travel with two stages; the foot softens as stage two bites."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">2 · THE BRAKE</text><rect x="0" y="170" width="320" height="2" fill="#2a2a2d"/><g class="arm"><rect x="56" y="50" width="12" height="104" rx="4" fill="url(#metal)" stroke="#0b0b0d"/><rect x="40" y="152" width="44" height="10" rx="3" fill="#2b2b2f" stroke="#d8d6cf"/><g transform="translate(34 128) scale(.55)"><g transform="translate(0 0)"><g class=""><rect x="6" y="-52" width="22" height="58" rx="10" fill="#2d3748"/><path d="M2 32 L2 14 Q2 8 9 7 L26 6 Q36 0 48 3 L66 12 Q86 16 88 30 Q88 36 82 36 L6 36 Q2 36 2 32Z" fill="url(#shoe)" stroke="#0b0b0d"/><path d="M30 8 Q40 4 50 8" stroke="#fff" stroke-opacity=".45" fill="none" stroke-width="1.6"/><path d="M34 12 H52 M38 16 H56" stroke="#fff" stroke-opacity=".3"/><rect x="0" y="34" width="90" height="6" rx="3" fill="#e8e6e0"/><rect x="0" y="38" width="90" height="3" rx="1.5" fill="#111"/></g></g></g></g><rect x="104" y="46" width="14" height="108" rx="7" fill="#1b1b1e" stroke="#2f2f33"/><rect x="104" y="46" width="14" height="52" rx="7" fill="#5AB4F0" opacity=".25"/><rect x="104" y="98" width="14" height="56" rx="7" fill="#FFB23D" opacity=".28"/><text x="111" y="80" fill="#5AB4F0" font-size="11" text-anchor="middle" font-weight="800">1</text><text x="111" y="130" fill="#FFB23D" font-size="11" text-anchor="middle" font-weight="800">2</text><g class="mark"><circle cx="111" cy="52" r="6" fill="#FF6A3D" stroke="#fff"/></g><g transform="translate(150 140)"><rect x="-10" y="-90" width="178" height="108" rx="6" fill="#121214" stroke="#2a2a2d"/><path d="M0 0 H40 L66 -40 L96 -40 L130 -74 H156" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/><path d="M0 0 H40 L62 -34 Q72 -32 82 -38 L130 -74 H156" fill="none" stroke="#3FC46A" stroke-width="3.5" stroke-linecap="round"/><circle class="dotg" r="6" fill="#fff" stroke="#3FC46A" stroke-width="3"/><text x="0" y="-76" fill="#A5A4A0" font-size="10" text-anchor="start" font-weight="400">braking force</text><text x="0" y="12" fill="#A5A4A0" font-size="10" text-anchor="start" font-weight="400">red: lurch  ·  green: blended</text></g><g class="bite"><circle cx="111" cy="98" r="14" fill="none" stroke="#FF6A3D" stroke-width="3"/><text x="14" y="190" fill="#FF6A3D" font-size="14" text-anchor="start" font-weight="800">NEXT STAGE BITES!</text><text x="14" y="206" fill="#F2F1EE" font-size="11.5" text-anchor="start" font-weight="400">soften, ease back a hair</text></g></svg><div class="cap"><b>Panel 2</b><p>Press in smoothly. Right as the next stage starts to bite, soften and ease back a touch to meet it. The handoff stays invisible and nobody’s head nods.</p></div></div><div class="panel"><svg viewBox="0 0 320 240" role="img" aria-label="A pressure dot and gauge needle ride the torque band."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">3 · THE GAS</text><rect class="band" x="64" y="46" width="76" height="106" fill="#3FC46A"/><path d="M20 150 C 50 146 62 74 92 70 C 120 66 138 80 166 124" fill="none" stroke="#F2F1EE" stroke-width="3"/><circle class="rider" r="7" fill="#FF6A3D" stroke="#fff" stroke-width="2"/><line x1="14" y1="154" x2="176" y2="154" stroke="#2a2a2d"/><text x="102" y="168" fill="#3FC46A" font-size="10.5" text-anchor="middle" font-weight="700">torque band</text><text x="16" y="168" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">gentle</text><text x="150" y="168" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">floor it</text><path d="M181.0 112.0 A55 55 0 0 1 291.0 112.0" fill="none" stroke="#26262a" stroke-width="10"/><path d="M217.2 60.3 A55 55 0 0 1 263.5 64.4" fill="none" stroke="#3FC46A" stroke-width="10" opacity=".9"/><line x1="294.0" y1="112.0" x2="288.0" y2="112.0" stroke="#777"/><line x1="286.2" y1="83.0" x2="281.0" y2="86.0" stroke="#777"/><line x1="265.0" y1="61.8" x2="262.0" y2="67.0" stroke="#777"/><line x1="236.0" y1="54.0" x2="236.0" y2="60.0" stroke="#777"/><line x1="207.0" y1="61.8" x2="210.0" y2="67.0" stroke="#777"/><line x1="185.8" y1="83.0" x2="191.0" y2="86.0" stroke="#777"/><line x1="178.0" y1="112.0" x2="184.0" y2="112.0" stroke="#777"/><g class="needle"><line x1="236" y1="112" x2="190" y2="112" stroke="#FF6A3D" stroke-width="3" stroke-linecap="round"/></g><circle cx="236" cy="112" r="6" fill="#d8d6cf"/><text x="236" y="134" fill="#A5A4A0" font-size="10" text-anchor="middle" font-weight="400">engine pull</text><g transform="translate(70 4)"><rect x="30" y="226" width="260" height="2" fill="#2a2a2d"/><g class="gpedal" style="transform-origin:200px 224px"><rect x="196" y="204" width="12" height="22" rx="3" fill="url(#metal)"/><rect x="150" y="198" width="66" height="8" rx="3" fill="#2b2b2f" stroke="#d8d6cf"/></g><g class="gpedal" style="transform-origin:200px 224px"><g transform="translate(142 170) scale(.62)"><g transform="translate(0 0)"><g class=""><rect x="6" y="-52" width="22" height="58" rx="10" fill="#2d3748"/><path d="M2 32 L2 14 Q2 8 9 7 L26 6 Q36 0 48 3 L66 12 Q86 16 88 30 Q88 36 82 36 L6 36 Q2 36 2 32Z" fill="url(#shoe)" stroke="#0b0b0d"/><path d="M30 8 Q40 4 50 8" stroke="#fff" stroke-opacity=".45" fill="none" stroke-width="1.6"/><path d="M34 12 H52 M38 16 H56" stroke="#fff" stroke-opacity=".3"/><rect x="0" y="34" width="90" height="6" rx="3" fill="#e8e6e0"/><rect x="0" y="38" width="90" height="3" rx="1.5" fill="#111"/></g></g></g></g></g></svg><div class="cap"><b>Panel 3</b><p>Every engine has a band where it pulls easily. Roll into it, hold steady, and the car does the work. Stab past it and you just get noise and a jerk.</p></div></div><div class="panel"><svg viewBox="0 0 320 210" role="img" aria-label="A coffee cup sloshes when driving is jerky and stays still when smooth."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">4 · THE RESULT</text><g transform="translate(56 100)"><clipPath id="cl56"><path d="M-22 0 L22 0 L17 56 Q0 62 -17 56Z"/></clipPath><g clip-path="url(#cl56)"><g class="slosh1" style="transform-origin:0px 0px"><rect x="-40" y="22" width="80" height="60" fill="#8b5a2b"/></g></g><path d="M-22 0 L22 0 L17 56 Q0 62 -17 56Z" fill="none" stroke="#F2F1EE" stroke-width="2"/><path d="M22 14 q14 2 12 14 q-2 10 -14 8" fill="none" stroke="#F2F1EE" stroke-width="2"/></g><g transform="translate(260 100)"><clipPath id="cl260"><path d="M-22 0 L22 0 L17 56 Q0 62 -17 56Z"/></clipPath><g clip-path="url(#cl260)"><g class="slosh2" style="transform-origin:0px 0px"><rect x="-40" y="22" width="80" height="60" fill="#8b5a2b"/></g></g><path d="M-22 0 L22 0 L17 56 Q0 62 -17 56Z" fill="none" stroke="#F2F1EE" stroke-width="2"/><path d="M22 14 q14 2 12 14 q-2 10 -14 8" fill="none" stroke="#F2F1EE" stroke-width="2"/></g><path d="M104 150 L120 140 L130 112 L142 146 L154 100 L166 150 L180 122 L196 150" fill="none" stroke="#E5484D" stroke-width="2" opacity=".75"/><path class="pass" d="M104 152 C 130 148 160 120 196 100" fill="none" stroke="#3FC46A" stroke-width="4" stroke-linecap="round"/><text x="56" y="190" fill="#E5484D" font-size="11" text-anchor="middle" font-weight="700">jerky: it sloshes</text><text x="260" y="190" fill="#3FC46A" font-size="11" text-anchor="middle" font-weight="700">smooth: it stays put</text></svg><div class="cap"><b>Panel 4</b><p>Soft hands, soft foot, one continuous line. If your coffee would stay put, you’re doing what the Smooth AF score reads.</p></div></div><h2>Try it, parked</h2><ol><li><b>Engine on, foot on the brake.</b> Press slowly until you feel it firm up, then notice the stage where it changes.</li><li><b>Ease off a hair</b> right at that change, then continue. That’s the move.</li><li><b>Next drive:</b> pick one stop and do it that way. Eyes up. Only practice this on the road when it’s safe.</li></ol><p class="fine">More lessons: <a href="/read-the-road.html">Read the road</a>.</p><p class="fine">Some cars blend friction and regen braking, so where the stage lives varies. Learn yours.</p></main></body></html>
+<main>
+<a class="back" href="/">← Back to Smooth AF</a>
+<h1>Feel the pedal <em>with your ankle</em></h1>
+<p class="lede">Smooth drivers move the pedal a few millimetres at a time. Heel on the floor, ankle doing the work. Drag the slider under any drawing to slow it down.</p>
+
+<section class="panel" id="p1">
+  <h2><span>1</span>Heel down, foot tips</h2>
+  <div class="tag ok">Right · heel is the hinge</div>
+  <svg id="s1a" viewBox="0 0 360 222" role="img" aria-label="Side view: heel planted on the floor, leg still, only the foot tips forward a few degrees to press the gas pedal. The pedal trace is smooth."></svg>
+  <div class="tag bad">Wrong · heel floating, leg stabs</div>
+  <svg id="s1b" viewBox="0 0 360 222" role="img" aria-label="Side view: heel lifted off the floor, the whole leg moves to stab the pedal. The pedal trace jumps around."></svg>
+  <div class="scrub"><button type="button">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Plant your heel on the floor</b>, roughly in line with the brake, and rest the <b>ball of your foot</b> on the pedal. The heel is the hinge. Your knee and thigh stay still; only the foot tips at the ankle.</p>
+    <p>With the heel floating, the leg has to hold the foot up and push it down. Big leg muscles make big, jerky changes, and every bump shakes into the pedal.</p>
+  </div>
+</section>
+
+<section class="panel" id="p2">
+  <h2><span>2</span>Tiny moves, in sync</h2>
+  <svg id="s2" viewBox="0 0 360 300" role="img" aria-label="The ankle tips one degree at a time. Each degree moves the pedal about 3 millimetres, and throttle rises with it."></svg>
+  <div class="scrub"><button type="button">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>One degree at the ankle moves the pedal about 3 mm.</b> That is the whole range you need for most driving: a few degrees, a centimetre or so of pedal.</p>
+    <p>To add, push through the ball of your foot. To take away, relax your toes and let the pedal's spring push your foot back. To hold, keep the ankle still.</p>
+  </div>
+</section>
+
+<section class="panel" id="p3">
+  <h2><span>3</span>Gas: roll on, hold, roll off</h2>
+  <svg id="s3" viewBox="0 0 360 352" role="img" aria-label="Throttle builds over two seconds, holds steady, then eases off as the toes relax. A dashed red line shows a stab-and-lift for comparison."></svg>
+  <div class="scrub"><button type="button">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Roll on:</b> press through the ball of your foot over a second or two. <b>Hold:</b> once you have the speed you want, freeze the ankle. <b>Roll off:</b> relax the toes and let the pedal come back under your foot.</p>
+    <p>The leg never lifts. Lifting the whole foot off the gas is the "lift" half of stab-and-lift, and it rocks the car.</p>
+  </div>
+</section>
+
+<section class="panel" id="p4">
+  <h2><span>4</span>Brake: squeeze, build, trail off</h2>
+  <svg id="s4a" viewBox="0 0 360 224" role="img" aria-label="The heel stays on the floor while the foot swings from the gas to the brake. The foot takes up the pedal's slack, builds pressure, then eases off before the stop."></svg>
+  <svg id="s4b" viewBox="0 0 360 248" role="img" aria-label="Two stops compared. Trailed off: brake force fades to almost nothing at the stop and the car settles flat. Held to the stop: force ends suddenly and the car rocks back, nodding heads."></svg>
+  <div class="scrub"><button type="button">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Swing, don't lift:</b> lift the toes off the gas and swing the foot over on the heel. <b>Squeeze:</b> the first few millimetres of brake pedal do almost nothing; take up that slack gently until you feel it firm. <b>Build</b> from there, then <b>trail off</b> over the last few metres so the pressure is nearly gone just as the car stops.</p>
+    <p>Hold full pressure right to the stop and the nose dives, then springs back the moment the car stops. That rock is the head-nod your passengers feel. Once stopped, keep light pressure so the car stays put.</p>
+    <p class="warn">In an emergency, forget smooth: press the brake hard and fast and keep pressing. Use your whole leg if you need to.</p>
+  </div>
+</section>
+
+<h3>Try it, parked</h3>
+<ol>
+  <li><b>Parked, engine off.</b> Heel on the floor in line with the brake. Swing to the gas and back ten times without the heel leaving the floor.</li>
+  <li><b>Press the brake</b> through the ball of your foot until it firms up. That was the slack. Notice how little your ankle moved.</li>
+  <li><b>Next drive:</b> pick one stop and trail off over the last car length. Eyes up; only practise when it's safe.</li>
+</ol>
+<p class="fine">Numbers are typical. Pedal travel, slack and feel vary from car to car, and some cars blend regen with the brakes. Learn yours.</p>
+<p class="fine">More lessons: <a href="/read-the-road.html">Read the road</a>.</p>
+</main>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg', R = Math.PI / 180;
+const C = { cream:'#F2F1EE', dim:'#A5A4A0', muted:'#8A8986', tang:'#FF6A3D', gold:'#FFB23D', good:'#3FC46A', danger:'#E5484D', panel2:'#1F1F21' };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const el = (p, tag, a = {}, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const f1 = x => x.toFixed(1);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// keys: [[t, v...], ...] — smooth between keyframes
+function segV(t, keys) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) {
+    const k1 = keys[i], k0 = keys[i - 1];
+    if (t <= k1[0]) { const e = ease((t - k0[0]) / ((k1[0] - k0[0]) || 1)); return k1.slice(1).map((v, j) => k0[j + 1] + (v - k0[j + 1]) * e); }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+const seg = (t, keys) => segV(t, keys.map(k => [k[0], k[1]]))[0];
+
+// ---------- leg geometry (side view, car faces right) ----------
+// 1 px = 2.4 mm. Heel-to-ball 78 px ≈ 187 mm. Foot sole at rest 35° up from the floor.
+const MM = 2.4, LB = 78, A0 = 35, FLOOR = 200;
+const H0 = { x: 92, y: FLOOR };
+// Foot outline in foot coords: x along the sole (heel→toes), y up from the sole.
+const FOOT = [[0,0],[LB,0],[93,2],[99,8],[96,14],[82,17],[60,22],[40,30],[28,40],[4,45],[-4,33],[-7,19],[-5,8]];
+const ANK = [16, 30];
+const u0 = [Math.cos(A0 * R), -Math.sin(A0 * R)], n0 = [-Math.sin(A0 * R), -Math.cos(A0 * R)], m = [-n0[0], -n0[1]];
+const wAt = (hx, hy, u, n) => p => [hx + p[0] * u[0] + p[1] * n[0], hy + p[0] * u[1] + p[1] * n[1]];
+const W0 = wAt(H0.x, H0.y, u0, n0);
+const A0w = W0(ANK), B0 = W0([LB, 0]);
+const K = { x: A0w[0] - 220 * Math.SQRT1_2, y: A0w[1] - 220 * Math.SQRT1_2 };
+const P = { x: B0[0] + 40, y: 30 };
+const thFromMm = mm => mm / MM / LB / R;
+
+function geom({ th = 0, dx = 0, dy = 0 }) {
+  const a = (A0 - th) * R, u = [Math.cos(a), -Math.sin(a)], n = [-Math.sin(a), -Math.cos(a)];
+  const hx = H0.x + dx, hy = H0.y + dy, w = wAt(hx, hy, u, n);
+  const A = w(ANK), B = w([LB, 0]), Kx = K.x + dx, Ky = K.y + dy;
+  let vx = Kx - A[0], vy = Ky - A[1]; const L = Math.hypot(vx, vy); vx /= L; vy /= L;
+  const tpx = Math.max(0, (B[0] - B0[0]) * m[0] + (B[1] - B0[1]) * m[1]);
+  const ang = Math.acos(clamp(vx * u[0] + vy * u[1], -1, 1)) / R;
+  return { u, n, w, A, B, H: [hx, hy], Kx, Ky, vx, vy, tpx, mm: tpx * MM, ang };
+}
+
+function legScene(svg, o) {
+  const g = {};
+  el(svg, 'rect', { x: 0, y: FLOOR, width: 236, height: 30, fill: '#131315' });
+  el(svg, 'line', { x1: 0, y1: FLOOR, x2: 236, y2: FLOOR, stroke: '#3a3a3e', 'stroke-width': 1.5 });
+  g.arm = el(svg, 'line', { stroke: '#5d5c59', 'stroke-width': 5, 'stroke-linecap': 'round' });
+  el(svg, 'circle', { cx: P.x, cy: P.y, r: 5, fill: '#0B0B0C', stroke: C.muted, 'stroke-width': 2 });
+  el(svg, 'text', { x: P.x - 10, y: P.y + 4, class: 'k', 'text-anchor': 'end' }, o.pedal + ' PEDAL');
+  g.pad = el(svg, 'line', { stroke: C.dim, 'stroke-width': 6, 'stroke-linecap': 'round' });
+  g.foot = el(svg, 'path', { fill: '#2c2c31', stroke: C.muted, 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+  g.shin = el(svg, 'path', { fill: '#2c2c31' });
+  g.shinE = el(svg, 'path', { fill: 'none', stroke: C.muted, 'stroke-width': 1.2 });
+  g.toe = el(svg, 'path', { fill: 'none', stroke: C.muted, 'stroke-width': 1, 'stroke-dasharray': '3 2' });
+  g.ball = el(svg, 'circle', { r: 3.2, fill: C.gold });
+  g.arc = el(svg, 'path', { fill: 'none', stroke: C.tang, 'stroke-width': 1.5 });
+  g.ray = el(svg, 'path', { fill: 'none', stroke: C.tang, 'stroke-width': 1, 'stroke-dasharray': '2 2', opacity: .8 });
+  g.ank = el(svg, 'circle', { r: 2.6, fill: C.tang });
+  g.angT = el(svg, 'text', { class: 'ang', 'text-anchor': 'middle' });
+  const hc = o.bad ? C.danger : C.tang;
+  g.heelRing = el(svg, 'circle', { r: 7, fill: 'none', stroke: hc, 'stroke-width': 1.5 });
+  g.heel = el(svg, 'circle', { r: 3, fill: hc });
+  g.gap = el(svg, 'path', { fill: 'none', stroke: C.danger, 'stroke-width': 1.5 });
+  return {
+    g,
+    update(st) {
+      const G = geom(st), { u, w, A, B, H, Kx, Ky, vx, vy } = G;
+      set(g.foot, { d: 'M' + FOOT.map(p => w(p).map(f1).join(' ')).join('L') + 'Z' });
+      const px = -vy, py = vx, wa = 16, wk = 26;
+      const a1 = [A[0] + px * wa, A[1] + py * wa], a2 = [A[0] - px * wa, A[1] - py * wa];
+      const k1 = [Kx + px * wk, Ky + py * wk], k2 = [Kx - px * wk, Ky - py * wk];
+      set(g.shin, { d: `M${f1(a1[0])} ${f1(a1[1])}L${f1(k1[0])} ${f1(k1[1])}L${f1(k2[0])} ${f1(k2[1])}L${f1(a2[0])} ${f1(a2[1])}Z` });
+      const s = 12, e1 = [a1[0] + vx * s, a1[1] + vy * s], e2 = [a2[0] + vx * s, a2[1] + vy * s];
+      set(g.shinE, { d: `M${f1(e1[0])} ${f1(e1[1])}L${f1(k1[0])} ${f1(k1[1])}M${f1(e2[0])} ${f1(e2[1])}L${f1(k2[0])} ${f1(k2[1])}` });
+      const t1 = w([LB, 0]), t2 = w([84, 16]);
+      set(g.toe, { d: `M${f1(t1[0])} ${f1(t1[1])}L${f1(t2[0])} ${f1(t2[1])}` });
+      set(g.ball, { cx: f1(B[0]), cy: f1(B[1]) });
+      // pedal follows the ball of the foot
+      const cx = B0[0] + m[0] * (3.6 + G.tpx) + u0[0] * 6, cy = B0[1] + m[1] * (3.6 + G.tpx) + u0[1] * 6;
+      set(g.pad, { x1: f1(cx - u0[0] * 17), y1: f1(cy - u0[1] * 17), x2: f1(cx + u0[0] * 17), y2: f1(cy + u0[1] * 17) });
+      set(g.arm, { x1: P.x, y1: P.y, x2: f1(cx + u0[0] * 4), y2: f1(cy + u0[1] * 4) });
+      // ankle angle between shin and sole
+      const r = 20, s1 = [A[0] + u[0] * r, A[1] + u[1] * r], s2 = [A[0] + vx * r, A[1] + vy * r];
+      set(g.arc, { d: `M${f1(s1[0])} ${f1(s1[1])}A${r} ${r} 0 0 0 ${f1(s2[0])} ${f1(s2[1])}` });
+      set(g.ray, { d: `M${f1(A[0])} ${f1(A[1])}L${f1(A[0] + u[0] * 30)} ${f1(A[1] + u[1] * 30)}M${f1(A[0])} ${f1(A[1])}L${f1(A[0] + vx * 30)} ${f1(A[1] + vy * 30)}` });
+      set(g.ank, { cx: f1(A[0]), cy: f1(A[1]) });
+      let bx = u[0] + vx, by = u[1] + vy; const bl = Math.hypot(bx, by); bx /= bl; by /= bl;
+      set(g.angT, { x: f1(A[0] + bx * 34 + 8), y: f1(A[1] + by * 34 + 4) }); g.angT.textContent = Math.round(G.ang) + '°';
+      set(g.heelRing, { cx: f1(H[0]), cy: f1(H[1]) }); set(g.heel, { cx: f1(H[0]), cy: f1(H[1]) });
+      const lift = FLOOR - H[1];
+      set(g.gap, { d: lift > 2 ? `M${f1(H[0] - 12)} ${FLOOR}L${f1(H[0] - 12)} ${f1(H[1])}M${f1(H[0] - 15)} ${FLOOR}L${f1(H[0] - 9)} ${FLOOR}M${f1(H[0] - 15)} ${f1(H[1])}L${f1(H[0] - 9)} ${f1(H[1])}` : '' });
+      return G;
+    }
+  };
+}
+
+const text = (svg, x, y, s, fill, cls = 'co', anchor = 'start') => el(svg, 'text', { x, y, class: cls, fill, 'text-anchor': anchor }, s);
+function ro(svg, x, y, key) { el(svg, 'text', { x, y, class: 'k' }, key); const v = el(svg, 'text', { x, y: y + 19, class: 'v' }); return s => { v.textContent = s; }; }
+function bar(svg, x, y, w, key, color) {
+  el(svg, 'text', { x, y, class: 'k' }, key);
+  el(svg, 'rect', { x, y: y + 6, width: w, height: 11, rx: 3, fill: '#111113', stroke: '#2a2a2d' });
+  const b = el(svg, 'rect', { x, y: y + 6, height: 11, width: 0, rx: 3, fill: color });
+  const tv = el(svg, 'text', { x: x + w, y, class: 'k', 'text-anchor': 'end', fill: C.cream });
+  return (f, s) => { set(b, { width: f1(w * clamp(f, 0, 1)) }); tv.textContent = s; };
+}
+function strip(svg, x, y, w, h, f, span, max, color, label) {
+  el(svg, 'text', { x, y: y - 6, class: 'k' }, label);
+  el(svg, 'rect', { x, y, width: w, height: h, rx: 4, fill: '#111113', stroke: '#2a2a2d' });
+  const p = el(svg, 'path', { fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+  return t => { let d = ''; for (let i = 0; i <= 80; i++) { const v = clamp(f(t - span + span * i / 80), 0, max); d += (i ? 'L' : 'M') + f1(x + w * i / 80) + ' ' + f1(y + h - 3 - v / max * (h - 6)); } set(p, { d }); };
+}
+const wrap = (t, d) => ((t % d) + d) % d;
+
+// ---------- panel controller ----------
+const panels = [];
+function panel(id, dur, keyT, draw) {
+  const root = document.getElementById(id), btn = root.querySelector('.scrub button'), sl = root.querySelector('.scrub input');
+  const p = { dur, t: RM ? keyT : 0, playing: !RM, vis: true, draw, sl };
+  const sync = () => { btn.textContent = p.playing ? 'Pause' : 'Play'; };
+  btn.onclick = () => { p.playing = !p.playing; sync(); };
+  sl.oninput = () => { p.playing = false; sync(); p.t = sl.value / 1000 * dur; draw(p.t); };
+  new IntersectionObserver(es => { p.vis = es[0].isIntersecting; }).observe(root);
+  sync(); draw(p.t); sl.value = Math.round(p.t / dur * 1000);
+  panels.push(p);
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  for (const p of panels) if (p.playing && p.vis) { p.t = (p.t + dt) % p.dur; p.draw(p.t); p.sl.value = Math.round(p.t / p.dur * 1000); }
+  requestAnimationFrame(loop);
+}
+
+// ---------- 1 · setup, right vs wrong ----------
+{
+  const D = 7;
+  const sa = $('#s1a'), sb = $('#s1b');
+  const A = legScene(sa, { pedal: 'GAS' }), B = legScene(sb, { pedal: 'GAS', bad: true });
+  const right = t => ({ th: seg(wrap(t, D), [[0,0],[1,0],[3,5],[4.2,5],[6,0],[7,0]]) });
+  const WR = [[0,0,0,0],[1,0,0,0],[1.6,-3,-18,-6],[2.0,12,-12,6],[2.35,4,-16,0],[2.7,12,-12,5],[3.0,5,-15,1],[3.4,13,-12,6],[3.8,5,-15,1],[4.4,1,-19,-6],[5.4,0,-16,-5],[6.2,0,0,0],[7,0,0,0]];
+  const wrong = t => { const [dx, dy, th] = segV(wrap(t, D), WR); return { dx, dy, th }; };
+  // callouts
+  text(sa, 104, 214, 'heel stays down', C.tang);
+  text(sa, 30, 58, 'ankle, not knee:', C.tang);
+  text(sa, 30, 72, 'leg stays still', C.tang);
+  text(sa, 112, 194, 'ball of foot', C.gold);
+  const hf = text(sb, 104, 214, 'heel floating', C.danger);
+  const lm = text(sb, 30, 22, 'whole leg moves', C.danger);
+  const rows = [sa, sb].map(s => ({ ank: ro(s, 246, 30, 'ANKLE ANGLE'), mm: ro(s, 246, 76, 'PEDAL TRAVEL') }));
+  const sA = strip(sa, 246, 130, 104, 66, t => geom(right(t)).mm, 4, 30, C.tang, 'PEDAL · LAST 4 s');
+  const sB = strip(sb, 246, 130, 104, 66, t => geom(wrong(t)).mm, 4, 30, C.danger, 'PEDAL · LAST 4 s');
+  panel('p1', D, 3.6, t => {
+    const ga = A.update(right(t)), w = wrong(t), gb = B.update(w);
+    rows[0].ank(Math.round(ga.ang) + '°'); rows[0].mm(ga.mm.toFixed(0) + ' mm');
+    rows[1].ank(Math.round(gb.ang) + '°'); rows[1].mm(gb.mm.toFixed(0) + ' mm');
+    sA(t); sB(t);
+    hf.setAttribute('opacity', -w.dy > 2 ? 1 : 0.5);
+    lm.setAttribute('opacity', Math.hypot(w.dx, w.dy) > 2 ? 1 : 0.5);
+  });
+}
+
+// ---------- 2 · fine control ----------
+{
+  const D = 10, s = $('#s2'), L = legScene(s, { pedal: 'GAS' });
+  const K2 = [[0,0],[.8,0],[1.3,1],[2.1,1],[2.6,2],[3.4,2],[3.9,3],[5.2,3],[5.7,2],[6.5,2],[7,1],[7.8,1],[8.3,0],[10,0]];
+  const th = t => seg(wrap(t, D), K2);
+  text(s, 104, 214, 'heel stays down', C.tang);
+  const ank = ro(s, 246, 30, 'ANKLE ANGLE'), dlt = ro(s, 246, 74, 'CHANGE'), mmv = ro(s, 246, 118, 'PEDAL TRAVEL');
+  const thr = bar(s, 246, 158, 104, 'THROTTLE', C.tang);
+  const cue = text(s, 246, 196, '', C.gold, 'cue');
+  // aligned rulers: 1° of ankle sits directly above the mm it moves
+  const x0 = 56, x1 = 340, maxDeg = 4, maxMm = geom({ th: maxDeg }).mm;
+  const xd = d => x0 + (x1 - x0) * d / maxDeg, xm = mm => x0 + (x1 - x0) * mm / maxMm;
+  el(s, 'text', { x: 4, y: 248, class: 'k' }, 'ANKLE');
+  el(s, 'text', { x: 4, y: 284, class: 'k' }, 'PEDAL');
+  el(s, 'line', { x1: x0, y1: 244, x2: x1, y2: 244, stroke: '#3a3a3e' });
+  el(s, 'line', { x1: x0, y1: 280, x2: x1, y2: 280, stroke: '#3a3a3e' });
+  for (let d = 0; d <= maxDeg; d += .5) { el(s, 'line', { x1: xd(d), y1: 244, x2: xd(d), y2: d % 1 ? 240 : 237, stroke: C.muted }); if (d % 1 === 0) text(s, xd(d), 233, '+' + d + '°', C.dim, 'k', 'middle'); }
+  for (let mm = 0; mm <= maxMm; mm++) { el(s, 'line', { x1: xm(mm), y1: 280, x2: xm(mm), y2: mm % 5 ? 284 : 287, stroke: C.muted }); if (mm % 5 === 0) text(s, xm(mm), 297, mm + ' mm', C.dim, 'k', 'middle'); }
+  const md = el(s, 'path', { fill: C.tang }), mk = el(s, 'path', { fill: C.tang }), link = el(s, 'line', { stroke: C.tang, 'stroke-dasharray': '2 3' });
+  panel('p2', D, 4.5, t => {
+    const a = th(t), G = L.update({ th: a }), dv = th(t + .06) - th(t - .06);
+    ank(Math.round(G.ang) + '°'); dlt('+' + a.toFixed(1) + '°'); mmv(G.mm.toFixed(1) + ' mm');
+    thr(G.mm / 60, Math.round(G.mm / 60 * 100) + '%');
+    cue.textContent = dv > .01 ? 'press through ball' : dv < -.01 ? 'relax the toes' : 'hold ankle still';
+    const X = xd(a), Xm = xm(G.mm);
+    set(md, { d: `M${f1(X)} 246l-5 8h10z` }); set(mk, { d: `M${f1(Xm)} 278l-5 -8h10z` });
+    set(link, { x1: f1(X), y1: 254, x2: f1(Xm), y2: 270 });
+  });
+}
+
+// ---------- 3 · gas ----------
+{
+  const D = 9, s = $('#s3'), L = legScene(s, { pedal: 'GAS' });
+  const GK = [[0,0],[.8,0],[3,15],[5,15],[7.4,0],[9,0]];
+  const ST = [[0,0],[.8,0],[1.0,28],[1.4,12],[1.8,24],[2.3,14],[2.8,22],[3.4,16],[4.2,21],[5,18],[5.15,0],[9,0]];
+  const mmAt = t => seg(wrap(t, D), GK), stab = t => seg(wrap(t, D), ST);
+  text(s, 104, 214, 'heel stays down', C.tang);
+  text(s, 30, 58, 'leg stays put', C.dim);
+  const ank = ro(s, 246, 30, 'ANKLE ANGLE'), mmv = ro(s, 246, 76, 'PEDAL TRAVEL');
+  const thr = bar(s, 246, 122, 104, 'THROTTLE', C.tang);
+  const cue = text(s, 246, 166, '', C.gold, 'cue');
+  // chart
+  const cx0 = 30, cx1 = 344, cy0 = 262, cy1 = 314, maxP = 56;
+  const X = t => cx0 + (cx1 - cx0) * t / D, Y = p => cy1 - (cy1 - cy0) * p / maxP;
+  el(s, 'rect', { x: cx0, y: cy0 - 4, width: cx1 - cx0, height: cy1 - cy0 + 4, rx: 4, fill: '#111113', stroke: '#2a2a2d' });
+  const path = f => { let d = ''; for (let i = 0; i <= 180; i++) { const t = D * i / 180; d += (i ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t) / 60 * 100)); } return d; };
+  el(s, 'path', { d: path(stab), fill: 'none', stroke: C.danger, 'stroke-width': 1.5, 'stroke-dasharray': '4 3', opacity: .8 });
+  el(s, 'path', { d: path(mmAt), fill: 'none', stroke: C.tang, 'stroke-width': 2.5 });
+  const PH = [['ROLL ON', .8, 3], ['HOLD', 3, 5], ['ROLL OFF', 5, 7.4]];
+  const phT = PH.map(([n, a, b]) => text(s, X((a + b) / 2), 252, n, C.muted, 'ph', 'middle'));
+  PH.forEach(([, a]) => el(s, 'line', { x1: X(a), y1: cy0 - 4, x2: X(a), y2: cy1, stroke: '#2a2a2d' }));
+  el(s, 'line', { x1: X(7.4), y1: cy0 - 4, x2: X(7.4), y2: cy1, stroke: '#2a2a2d' });
+  for (let k = 0; k <= D; k++) { el(s, 'line', { x1: X(k), y1: cy1, x2: X(k), y2: cy1 + 4, stroke: C.muted }); if (k % 2 === 0) text(s, X(k), cy1 + 13, k + ' s', C.muted, 'k', 'middle'); }
+  el(s, 'line', { x1: 30, y1: 340, x2: 46, y2: 340, stroke: C.tang, 'stroke-width': 2.5 }); text(s, 50, 343, 'smooth: roll on, hold, roll off', C.dim);
+  el(s, 'line', { x1: 220, y1: 340, x2: 236, y2: 340, stroke: C.danger, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }); text(s, 240, 343, 'stab and lift', C.dim);
+  text(s, 4, 240, 'THROTTLE OVER TIME', C.muted, 'k');
+  const cur = el(s, 'line', { y1: cy0 - 4, y2: cy1, stroke: C.cream, opacity: .5 }), dot = el(s, 'circle', { r: 4, fill: C.tang, stroke: C.cream, 'stroke-width': 1.5 });
+  panel('p3', D, 4, t => {
+    const mm = mmAt(t), G = L.update({ th: thFromMm(mm) });
+    ank(Math.round(G.ang) + '°'); mmv(G.mm.toFixed(0) + ' mm'); thr(G.mm / 60, Math.round(G.mm / 60 * 100) + '%');
+    const ph = PH.findIndex(([, a, b]) => t >= a && t < b);
+    phT.forEach((e, i) => e.setAttribute('fill', i === ph ? C.tang : C.muted));
+    cue.textContent = ['press through ball', 'freeze the ankle', 'relax the toes'][ph] || 'resting on pedal';
+    set(cur, { x1: f1(X(t)), x2: f1(X(t)) }); set(dot, { cx: f1(X(t)), cy: f1(Y(mm / 60 * 100)) });
+  });
+}
+
+// ---------- 4 · brake ----------
+{
+  const D = 11, s = $('#s4a'), s2 = $('#s4b'), L = legScene(s, { pedal: 'BRAKE' });
+  const SLACK = 8, bp = mm => clamp((mm - SLACK) / 22, 0, 1);
+  const TK = [[0,0],[1.5,0],[3,SLACK],[5.5,20],[8,8.8],[9.5,8.8],[10.2,0],[11,0]];
+  const HK = [[0,0],[1.5,0],[3,SLACK],[5.5,20],[9.5,20],[10.2,0],[11,0]];
+  const mmT = t => seg(wrap(t, D), TK), mmH = t => seg(wrap(t, D), HK);
+  const STOP_T = 8, STOP_H = 7;
+  const decT = t => t < STOP_T ? bp(mmT(t)) : 0, decH = t => t < STOP_H ? bp(mmH(t)) : 0;
+  const hoverTh = t => t < 1.5 ? seg(t, [[0,0],[.2,-4],[1.3,-4],[1.5,0]]) : t > 10.2 ? seg(t, [[10.2,0],[10.4,-4],[10.9,-4],[11,0]]) : null;
+  text(s, 104, 214, 'heel stays down', C.tang);
+  // top-view inset: heel pivots from gas to brake
+  el(s, 'rect', { x: 238, y: 6, width: 116, height: 104, rx: 8, fill: C.panel2 });
+  el(s, 'text', { x: 350, y: 104, class: 'k', 'text-anchor': 'end' }, 'TOP VIEW');
+  const brk = el(s, 'rect', { x: 256, y: 28, width: 28, height: 24, rx: 3, fill: '#111113', stroke: C.muted });
+  el(s, 'rect', { x: 312, y: 24, width: 13, height: 34, rx: 3, fill: '#111113', stroke: C.muted });
+  text(s, 270, 21, 'brake', C.muted, 'k', 'middle'); text(s, 318, 19, 'gas', C.muted, 'k', 'middle');
+  const HV = [272, 100], aG = Math.atan2(41 - HV[1], 318.5 - HV[0]), aB = Math.atan2(40 - HV[1], 270 - HV[0]);
+  const FT = [[-5,0],[-3,-6],[10,-7.5],[30,-9],[50,-10.5],[60,-9],[66,-3],[66,3],[60,9],[50,10.5],[30,9],[10,7.5],[-3,6]];
+  const topFoot = el(s, 'path', { fill: '#2c2c31', stroke: C.cream, 'stroke-width': 1, opacity: .9 });
+  el(s, 'circle', { cx: HV[0], cy: HV[1], r: 3, fill: C.tang }); el(s, 'circle', { cx: HV[0], cy: HV[1], r: 6.5, fill: 'none', stroke: C.tang, 'stroke-width': 1.2 });
+  const mmv = ro(s, 246, 132, 'PEDAL TRAVEL'), brkBar = bar(s, 246, 172, 104, 'BRAKE', C.tang);
+  const cue = text(s, 246, 212, '', C.gold, 'cue');
+  // chart + cars
+  const cx0 = 30, cx1 = 344, cy0 = 40, cy1 = 104, maxF = .6;
+  const X = t => cx0 + (cx1 - cx0) * t / D, Y = f => cy1 - (cy1 - cy0) * f / maxF;
+  el(s2, 'text', { x: 4, y: 14, class: 'k' }, 'BRAKE FORCE ON THE CAR');
+  el(s2, 'rect', { x: cx0, y: cy0 - 6, width: cx1 - cx0, height: cy1 - cy0 + 6, rx: 4, fill: '#111113', stroke: '#2a2a2d' });
+  const PH = [['SLACK', 1.5, 3], ['BUILD', 3, 5.5], ['TRAIL OFF', 5.5, 8], ['STOP', 8, 9.5]];
+  const phT = PH.map(([n, a, b]) => text(s2, X((a + b) / 2), 28, n, C.muted, 'ph', 'middle'));
+  PH.forEach(([, a]) => el(s2, 'line', { x1: X(a), y1: cy0 - 6, x2: X(a), y2: cy1, stroke: '#2a2a2d' }));
+  const path = f => { let d = ''; for (let i = 0; i <= 220; i++) { const t = D * i / 220; d += (i ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(f(t))); } return d; };
+  el(s2, 'path', { d: path(decH), fill: 'none', stroke: C.danger, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+  el(s2, 'path', { d: path(decT), fill: 'none', stroke: C.tang, 'stroke-width': 2.5 });
+  el(s2, 'circle', { cx: X(STOP_T), cy: Y(0), r: 3.5, fill: C.tang }); el(s2, 'circle', { cx: X(STOP_H), cy: Y(0), r: 3.5, fill: C.danger });
+  text(s2, X(STOP_H) - 2, cy1 + 13, 'held: stops with force on', C.danger, 'k', 'end');
+  text(s2, X(STOP_T) + 2, cy1 + 13, 'trailed: ~0', C.tang, 'k', 'start');
+  const cur = el(s2, 'line', { y1: cy0 - 6, y2: cy1, stroke: C.cream, opacity: .5 });
+  // car pitch: spring-damper driven by brake force
+  function sim(dec) {
+    const dt = 1 / 240, N = Math.ceil(D / dt), P_ = new Float32Array(N + 1), V_ = new Float32Array(N + 1), w = 2 * Math.PI, z = .3;
+    let p = 0, v = 0;
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i <= N; i++) { const a = w * w * (2.6 * dec(i * dt) - p) - 2 * z * w * v; v += a * dt; p += v * dt; if (pass) { P_[i] = p; V_[i] = v; } }
+    const ix = t => Math.min(N, Math.round(wrap(t, D) / dt));
+    return { p: t => P_[ix(t)], v: t => V_[ix(t)] };
+  }
+  const simT = sim(decT), simH = sim(decH);
+  el(s2, 'line', { x1: 0, y1: 206, x2: 360, y2: 206, stroke: '#3a3a3e' });
+  function car(cx, label, color) {
+    text(s2, cx, 140, label, color, 'ph', 'middle');
+    const body = el(s2, 'g');
+    el(body, 'path', { d: 'M-55,-14 L-55,-27 Q-52,-33 -42,-34 L-24,-35 L-11,-50 L21,-50 L35,-35 L50,-33 Q57,-31 57,-23 L57,-14 Z', fill: '#26262a', stroke: C.dim, 'stroke-width': 1.2 });
+    el(body, 'path', { d: 'M-8,-47 L19,-47 L30,-36 L-19,-36 Z', fill: '#111113' });
+    const head = el(body, 'g');
+    el(head, 'line', { x1: 4, y1: -36, x2: 4, y2: -40, stroke: C.cream, 'stroke-width': 2 });
+    el(head, 'circle', { cx: 4, cy: -43, r: 4.5, fill: C.cream });
+    for (const wx of [-34, 36]) el(s2, 'circle', { cx: cx + wx, cy: 196, r: 10, fill: '#111113', stroke: C.muted, 'stroke-width': 2 });
+    const val = text(s2, cx, 222, '', C.dim, 'k', 'middle');
+    const verdict = text(s2, cx, 236, '', color, 'k', 'middle');
+    return (p, v, msg) => {
+      set(body, { transform: `translate(${cx} 206) rotate(${f1(p * 5)} 0 -20)` });
+      set(head, { transform: `rotate(${f1(clamp(-v * 6, -25, 25))} 4 -36)` });
+      val.textContent = p > .15 ? 'nose dips' : p < -.15 ? 'nose bounces up' : 'level';
+      verdict.textContent = msg || '';
+    };
+  }
+  const carT = car(92, 'TRAILED OFF', C.tang), carH = car(268, 'HELD TO THE STOP', C.danger);
+  text(s2, 180, 178, 'pitch', C.muted, 'k', 'middle'); text(s2, 180, 189, 'drawn 5×', C.muted, 'k', 'middle');
+  panel('p4', D, 6.5, t => {
+    const ho = hoverTh(t), mm = mmT(t), G = L.update({ th: ho == null ? thFromMm(mm) : ho });
+    mmv(G.mm.toFixed(1) + ' mm'); brkBar(bp(G.mm), Math.round(bp(G.mm) * 100) + '%');
+    const sw = seg(t, [[0,0],[.3,0],[1.3,1],[10.2,1],[11,0]]), a = aG + (aB - aG) * sw, ca = Math.cos(a), sa = Math.sin(a);
+    set(topFoot, { d: 'M' + FT.map(([x, y]) => f1(HV[0] + x * ca - y * sa) + ' ' + f1(HV[1] + x * sa + y * ca)).join('L') + 'Z' });
+    set(brk, { stroke: sw > .95 && G.mm > .5 ? C.tang : C.muted });
+    const ph = PH.findIndex(([, a2, b]) => t >= a2 && t < b);
+    phT.forEach((e, i) => e.setAttribute('fill', i === ph ? C.tang : C.muted));
+    cue.textContent = t < 1.5 ? 'swing on the heel' : t >= 10.2 ? 'swing back to gas' : t >= 9.5 ? 'ease off to pull away' :
+      ['take up the slack', 'squeeze, build', 'trail off: relax toes', 'light hold, stopped'][ph];
+    set(cur, { x1: f1(X(t)), x2: f1(X(t)) });
+    carT(simT.p(t), simT.v(t), t > STOP_T + .2 && t < 10.2 ? 'settles flat' : '');
+    carH(simH.p(t), simH.v(t), t > STOP_H + .2 && t < 10.2 ? 'rocks back: heads nod' : '');
+  });
+}
+
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
