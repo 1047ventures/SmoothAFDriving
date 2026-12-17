@@ -5,233 +5,499 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0C">
 <title>Read the road — Smooth AF</title>
-<meta name="description" content="Read the cars, see the chain, catch the rhythm, be efficiently courteous.">
+<meta name="description" content="Where to look, gaps in seconds, the ripple a hard brake sends back, timing lights, and the zipper merge.">
 <link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B0B0C;--panel:#161618;--cream:#F2F1EE;--dim:#A5A4A0;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--danger:#E5484D}
+  :root{--bg:#0B0B0C;--panel:#161618;--panel-2:#1F1F21;--line:#232325;--cream:#F2F1EE;--cream-dim:#A5A4A0;--muted:#8A8986;--tang:#FF6A3D;--gold:#FFB23D;--good:#3FC46A;--danger:#E5484D;
+    --serif:'Barlow Condensed','Arial Narrow',-apple-system,sans-serif;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 16px 48px}
-  main{max-width:520px;margin:0 auto}
-  a.back{display:inline-block;margin:18px 0 6px;color:var(--dim);text-decoration:none;font-size:14px}
-  h1{font:800 34px/1.05 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:6px 0 8px}
+  body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 var(--sans);padding:0 14px 48px}
+  main{max-width:560px;margin:0 auto}
+  a.back{display:inline-block;margin:18px 0 6px;color:var(--cream-dim);text-decoration:none;font-size:14px}
+  h1{font:800 36px/1.02 var(--serif);text-transform:uppercase;margin:6px 0 8px}
   h1 em{color:var(--tang);font-style:normal}
-  .lede{color:var(--dim);margin:0 0 22px}
-  .panel{background:var(--panel);border:2px solid var(--cream);border-radius:6px;margin:0 0 18px;overflow:hidden;box-shadow:4px 4px 0 var(--tang)}
-  .panel svg{display:block;width:100%;height:auto;background:#0f0f11}
-  .cap{padding:12px 14px 14px;border-top:2px solid var(--cream)}
-  .cap b{display:block;font:800 13px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tang);margin-bottom:6px}
-  .cap p{margin:0;font-size:15px}
-  h2{font:800 22px/1.1 "Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:28px 0 12px}
-  h2.lh{margin-top:34px;color:var(--tang)} .lh small{display:block;color:var(--dim);font:400 14px/1.4 -apple-system,Arial,sans-serif;text-transform:none;margin-top:4px}
-  ol{padding-left:20px;color:var(--dim)} ol b{color:var(--cream)}
-  .fine{color:var(--dim);font-size:13px;margin-top:22px} .fine a,.lede a{color:var(--tang)}
-  text{font-family:-apple-system,Arial,sans-serif}
-  .lbl{fill:#A5A4A0;font-size:10.5px}
-  .big{fill:#F2F1EE;font:800 13px "Arial Narrow",Arial,sans-serif;letter-spacing:.1em}
-  .road-dash{stroke:#d8d6cf;stroke-width:2;stroke-dasharray:14 16;opacity:.55}
-  .scroll{animation:scroll 1.1s linear infinite} @keyframes scroll{to{transform:translateX(-30px)}}
-  .tl{fill:#6b1b1b} .tl.on{animation:tlon 8s infinite}
-  @keyframes tlon{0%,100%{fill:#6b1b1b;filter:none}}
-
-  .sweep{transform-origin:60px 112px;animation:sweep 6s ease-in-out infinite;opacity:.22}
-  @keyframes sweep{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
-  .tag{animation:pop 6s ease-in-out infinite;opacity:0} .tag.t2{animation-delay:1.4s}.tag.t3{animation-delay:2.8s}
-  @keyframes pop{0%{opacity:0;transform:translateY(4px)}12%,70%{opacity:1;transform:none}90%,100%{opacity:0}}
-  .launch{animation:la 6s ease-in infinite} @keyframes la{0%,38%{transform:translateX(0)}100%{transform:translateX(70px)}}
-  .follow{animation:fo 6s ease-in-out infinite} @keyframes fo{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
-  .a1{animation:a1 6s ease-in-out infinite}@keyframes a1{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
-  .a2{animation:a2 6s ease-in-out infinite}@keyframes a2{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
-  .a3{animation:a3 6s ease-in-out infinite}@keyframes a3{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
-  .a4{animation:a4 6s ease-in-out infinite}@keyframes a4{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
-  .lead{animation:lead 8s ease-in-out infinite}@keyframes lead{0%,10%{transform:translateX(0)}30%,100%{transform:translateX(52px)}}
-  .vanm{animation:vanm 8s ease-in-out infinite}@keyframes vanm{0%,24%{transform:translateX(0)}44%{transform:translateX(118px)}56%{transform:translateX(108px)}100%{transform:translateX(104px)}}
-  .meme{animation:meme 8s ease-in-out infinite}@keyframes meme{0%,12%{transform:translateX(0)}100%{transform:translateX(94px)}}
-  .vbrake{opacity:0;animation:vb 8s ease-in-out infinite}@keyframes vb{0%,46%{opacity:0}50%,66%{opacity:1}72%,100%{opacity:0}}
-  .vtrace{stroke-dasharray:420;stroke-dashoffset:420;animation:vt 8s linear infinite}@keyframes vt{0%{stroke-dashoffset:420}85%,100%{stroke-dashoffset:0}}
-  .mtrace{stroke-dasharray:420;stroke-dashoffset:420;animation:vt 8s linear infinite}
-  .qb0{opacity:0;animation:qb 6s steps(1) infinite}.qb1{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:.5s}.qb2{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:1s}
-  .qb3{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:1.5s}.qb4{opacity:0;animation:qb 6s steps(1) infinite;animation-delay:2s}
-  @keyframes qb{0%{opacity:0}1%,45%{opacity:1}46%,100%{opacity:0}}
-  .chainme{animation:cm 6s ease-in-out infinite}@keyframes cm{0%,18%{transform:translateX(0)}60%,100%{transform:translateX(-14px)}}
-  .liftag{opacity:0;animation:lt 6s ease-in-out infinite}@keyframes lt{0%,14%{opacity:0}22%,80%{opacity:1}100%{opacity:0}}
-  .eye{animation:eye 6s ease-in-out infinite}@keyframes eye{0%,100%{opacity:.25}30%,60%{opacity:.95}}
-  .me3{animation:me3 6s linear infinite}@keyframes me3{from{transform:translateX(0)}to{transform:translateX(230px)}}
-  .lg{animation:lg 6s linear infinite}
-  .z1{animation:z1 7s ease-in-out infinite}@keyframes z1{0%{transform:translate(0,0)}60%{transform:translate(170px,0)}80%,100%{transform:translate(206px,26px)}}
-  .qcrawl{animation:qc 7s ease-in-out infinite}@keyframes qc{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
-  @media (prefers-reduced-motion:reduce){.tag{opacity:1!important}.vbrake{opacity:1!important}.vtrace,.mtrace{stroke-dashoffset:0!important}}
-
-  @keyframes lg{0%,6%{fill:#E5484D}8%,50%{fill:#3FC46A}52%,100%{fill:#E5484D}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  .lede{color:var(--cream-dim);margin:0 0 22px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+  .panel h2{font:800 22px/1.1 var(--serif);text-transform:uppercase;margin:0;padding:14px 14px 2px}
+  .panel h2 span{color:var(--tang);margin-right:6px}
+  .tag{font:700 13px/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;padding:12px 14px 0}
+  .tag.ok{color:var(--good)} .tag.bad{color:var(--danger)}
+  .panel svg{display:block;width:100%;height:auto}
+  .scrub{display:flex;align-items:center;gap:10px;padding:2px 14px 12px}
+  .scrub button{background:var(--panel-2);color:var(--cream);border:1px solid #333336;border-radius:8px;font:600 13px var(--sans);padding:6px 10px;min-width:64px}
+  .scrub input{flex:1;accent-color:var(--tang)}
+  .scrub small{color:var(--muted);font-size:12px;white-space:nowrap}
+  .cap{padding:12px 14px 14px;border-top:1px solid var(--line)}
+  .cap p{margin:0 0 8px;font-size:15px;color:var(--cream-dim)} .cap p:last-child{margin:0}
+  .cap b{color:var(--cream)}
+  .cap .warn{color:var(--cream);border-left:3px solid var(--danger);padding-left:10px}
+  h3{font:800 22px/1.1 var(--serif);text-transform:uppercase;margin:28px 0 10px}
+  ol{padding-left:20px;color:var(--cream-dim)} ol b{color:var(--cream)}
+  .fine{color:var(--muted);font-size:13px;margin-top:18px} .fine a{color:var(--tang)}
+  svg text{font-family:var(--sans)}
+  .k{fill:#8A8986;font:600 9.5px var(--sans);letter-spacing:.09em}
+  .v{fill:#F2F1EE;font:600 17px var(--mono)}
+  .ang{fill:#FF6A3D;font:600 11px var(--mono)}
+  .co{font:600 10.5px var(--sans)}
+  .cue{fill:#FFB23D;font:600 10.5px var(--sans)}
+  .ph{font:700 10px var(--sans);letter-spacing:.08em}
+  h3.sec{color:var(--tang);margin:30px 0 12px}
+  .scrub .spd{min-width:44px}
 </style>
 </head>
 <body>
-<main><a class="back" href="/">← Back to Smooth AF</a><h1>Read the road <em>like a local</em></h1><p class="lede">Four lessons. Pedal feel lives <a href="/pedal-feel.html">here</a>. Practice these only when it’s safe. Eyes up.</p><h2 class="lh">1 · Read the cars around you<small>Build a quick theory of each driver nearby.</small></h2><div class="panel"><svg viewBox="0 0 320 188" role="img" aria-label="Cars tagged with habits like launches late and follows close."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">THEORY</text><rect x="0" y="34" width="320" height="112" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="143" x2="320" y2="143" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="90" x2="360" y2="90"/></g><path class="sweep" d="M60 112 L250 70 L250 154Z" fill="#FFB23D"/><g class="launch"><g transform="translate(36 52)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="follow"><g transform="translate(190 52)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/></g></g><g class="follow"><g transform="translate(60 112)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><g class="tag"><rect x="24" y="38" width="96" height="20" rx="10" fill="#101012" stroke="#5AB4F0"/><text x="72.0" y="52" fill="#5AB4F0" font-size="10.5" text-anchor="middle" font-weight="700">launches late</text></g><g class="tag t2"><rect x="190" y="38" width="104" height="20" rx="10" fill="#101012" stroke="#7D8F6F"/><text x="242.0" y="52" fill="#7D8F6F" font-size="10.5" text-anchor="middle" font-weight="700">follows close</text></g><g class="tag t3"><rect x="104" y="150" width="120" height="20" rx="10" fill="#101012" stroke="#FFB23D"/><text x="164.0" y="164" fill="#FFB23D" font-size="10.5" text-anchor="middle" font-weight="700">my theory so far…</text></g><text x="14" y="176" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Tiny observations pile up on their own. Then you decide.</text></svg><div class="cap"><b>Panel 1</b><p>How fast does each one launch? How close do they follow? Let your subconscious collect the tiny stuff. Your conscious mind turns it into a plan.</p></div></div><div class="panel"><svg viewBox="0 0 320 194" role="img" aria-label="My car holds the middle of the flow with fast and slow cars either side."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">STRATEGY</text><rect x="0" y="34" width="320" height="112" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="143" x2="320" y2="143" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="90" x2="360" y2="90"/></g><rect x="0" y="62" width="320" height="48" fill="#3FC46A" opacity=".12"/><text x="250" y="58" fill="#3FC46A" font-size="10.5" text-anchor="start" font-weight="700">the flow</text><g class="a1"><g transform="translate(180 42)"><use href="#car" width="60" height="28" style="color:#E5484D"/></g></g><g class="a2"><g transform="translate(40 72)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/></g></g><g class="a3"><g transform="translate(210 78)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/></g></g><g class="a4"><g transform="translate(110 78)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><g class="a3"><g transform="translate(20 118)"><use href="#car" width="60" height="28" style="color:#8a8986"/></g></g><text x="14" y="167" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Not the fastest. Never the slowest. Fewest inputs,</text><text x="14" y="182" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">straight line, steady speed. Read the light ahead: gas or coast?</text></svg><div class="cap"><b>Panel 2</b><p>Flow with traffic without being a burden or getting burdened. Hold the band, read lights and stop signs early, and keep the inputs few.</p></div></div><div class="panel"><svg viewBox="0 0 320 196" role="img" aria-label="A white van lunges and brakes while my car closes the gap gently and never brakes."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">REAL EXAMPLE</text><rect x="0" y="34" width="320" height="62" fill="url(#asph)"/><line x1="0" y1="37" x2="320" y2="37" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="93" x2="320" y2="93" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="65" x2="360" y2="65"/></g><g class="lead"><g transform="translate(250 52)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/></g></g><g class="vanm"><g transform="translate(130 51)"><use href="#van" width="66" height="30" style="color:#ECEBE6"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl vbrake" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl vbrake" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="20" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl vbrake" x="-1" y="20" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl vbrake" x="-1" y="20" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="meme"><g transform="translate(20 52)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><text x="14" y="118" fill="#A5A4A0" font-size="10" text-anchor="start" font-weight="400">speed</text><line x1="14" y1="122" x2="306" y2="122" stroke="#2a2a2d"/><path class="vtrace" d="M14 160 L70 160 L92 136 L112 166 L134 130 L156 172 L190 146 L226 156 L306 150" fill="none" stroke="#E5484D" stroke-width="2" opacity=".85"/><path class="mtrace" d="M14 160 C 90 160, 130 150, 306 148" fill="none" stroke="#3FC46A" stroke-width="3.5"/><text x="14" y="188" fill="#3FC46A" font-size="10.5" text-anchor="start" font-weight="700">you: one calm line</text><text x="150" y="188" fill="#E5484D" font-size="10.5" text-anchor="start" font-weight="700">van: late, floors it, slams</text></svg><div class="cap"><b>Panel 3</b><p>Highway 93 south into Golden, one lane, early rush hour. The construction van ahead is erratic on gas and brake, so you leave extra room as a buffer. Traffic pulls away. The van waits too long, floors it to catch up, overshoots, then slams the brakes. You read them already, so you don’t match that acceleration, you close the gap gently, and you never touch the brake when they do. Know who’s around you and why they do what they do. Position yourself to stay smooth whatever they do, and the unexpected is already expected.</p></div></div><h2 class="lh">2 · See the whole chain<small>The car in front isn’t the only one that matters.</small></h2><div class="panel"><svg viewBox="0 0 320 192" role="img" aria-label="Brake lights ripple back from far ahead while my car lifts early."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">THE CHAIN</text><rect x="0" y="60" width="320" height="62" fill="url(#asph)"/><line x1="0" y1="63" x2="320" y2="63" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="119" x2="320" y2="119" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="91" x2="360" y2="91"/></g><g class=""><g transform="translate(16 72)"><use href="#car" width="60" height="28" style="color:#5AB4F0"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb4" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb4" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb4" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb4" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(70 72)"><use href="#car" width="60" height="28" style="color:#7D8F6F"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb3" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb3" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb3" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb3" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(124 72)"><use href="#car" width="60" height="28" style="color:#8a8986"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb2" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb2" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb2" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb2" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(178 72)"><use href="#car" width="60" height="28" style="color:#E5484D"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb1" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb1" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb1" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb1" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class=""><g transform="translate(232 72)"><use href="#car" width="60" height="28" style="color:#ECEBE6"/><rect x="-1" y="5" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="5" width="3" height="5" rx="1.2" fill="#ff5a4d"/><rect x="-1" y="18" width="3" height="5" rx="1.2" fill="#6b1b1b"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff3b30" filter="url(#glow)"/><rect class="glowtl qb0" x="-1" y="18" width="3" height="5" rx="1.2" fill="#ff5a4d"/></g></g><g class="chainme"><g transform="translate(262 72)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><path class="eye" d="M276 62 Q150 8 36 62" fill="none" stroke="#FFB23D" stroke-width="2" stroke-dasharray="5 5"/><text x="160" y="38" fill="#FFB23D" font-size="10.5" text-anchor="middle" font-weight="700">look through, not at</text><g class="liftag"><rect x="206" y="126" width="94" height="20" rx="10" fill="#101012" stroke="#3FC46A"/><text x="253" y="140" fill="#3FC46A" font-size="10.5" text-anchor="middle" font-weight="700">lift now, gently</text></g><text x="14" y="168" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Brake lights 10 cars up? Lift now. Take up the slack</text><text x="14" y="183" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">early and gently instead of slamming at the last second.</text></svg><div class="cap"><b>Panel 4</b><p>Look through and around the cars ahead. When lights come on ten cars up, the slack is coming to you. Take it up smoothly now.</p></div></div><h2 class="lh">3 · Light rhythm<small>Lights repeat. Learn the pattern.</small></h2><div class="panel"><svg viewBox="0 0 320 196" role="img" aria-label="A car rolls through a series of traffic lights timed as a green wave."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">THE WAVE</text><rect x="0" y="80" width="320" height="56" fill="url(#asph)"/><line x1="0" y1="83" x2="320" y2="83" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="133" x2="320" y2="133" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="108" x2="360" y2="108"/></g><rect x="99" y="40" width="2" height="40" fill="#555"/><rect x="92" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="100" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:-1.4s" class="lamp"/><rect x="179" y="40" width="2" height="40" fill="#555"/><rect x="172" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="180" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:0.4s" class="lamp"/><rect x="255" y="40" width="2" height="40" fill="#555"/><rect x="248" y="30" width="16" height="14" rx="3" fill="#0b0b0d" stroke="#555"/><circle cx="256" cy="37" r="4.5" fill="#E5484D" style="animation:lg 6s linear infinite;animation-delay:2.2s" class="lamp"/><g class="me3"><g transform="translate(10 96)"><use href="#car" width="60" height="28" style="color:#FF6A3D"/></g></g><text x="14" y="156" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Speer Blvd, Denver: a light every couple hundred yards.</text><text x="14" y="171" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Note when each light changed. Predict it on arrival.</text><text x="14" y="186" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Time the green wave. No full stops.</text></svg><div class="cap"><b>Panel 5</b><p>Note when a light changed and predict it when you arrive. Time your approach to the wave and you roll straight through.</p></div></div><h2 class="lh">4 · Efficient courtesy<small>Don’t join a 30-car line early.</small></h2><div class="panel"><svg viewBox="0 0 320 184" role="img" aria-label="A car uses the open left lane past a long queue and merges at the end."><defs>
-  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-  <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232327"/><stop offset="1" stop-color="#18181b"/></linearGradient>
-  <linearGradient id="bamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6b3f"/><stop offset=".45" stop-color="#9ab87d"/><stop offset="1" stop-color="#4c6b3f"/></linearGradient>
-  <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset="1" stop-color="#232a36"/></linearGradient>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55555b"/><stop offset=".5" stop-color="#a5a5ac"/><stop offset="1" stop-color="#55555b"/></linearGradient>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <symbol id="car" viewBox="0 0 60 28" overflow="visible">
-    <ellipse cx="30" cy="17" rx="32" ry="13" fill="#000" opacity=".4"/>
-    <rect x="8" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="8" y="24" width="11" height="5" rx="2" fill="#050505"/><rect x="42" y="24" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="currentColor"/>
-    <path d="M36 6 H45 Q50 14 45 22 H36 Z" fill="#0b1622"/><path d="M14 7 H19 Q17 14 19 21 H14 Q11 14 14 7Z" fill="#0b1622"/>
-    <rect x="19" y="5.5" width="17" height="17" rx="4" fill="currentColor"/><rect x="19" y="5.5" width="17" height="17" rx="4" fill="url(#gloss)" opacity=".7"/>
-    <rect x="0" y="2" width="60" height="24" rx="9" fill="url(#gloss)"/>
-    <rect x="56" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="56" y="18" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-  </symbol>
-  <symbol id="van" viewBox="0 0 66 30" overflow="visible">
-    <ellipse cx="33" cy="18" rx="35" ry="14" fill="#000" opacity=".4"/>
-    <rect x="9" y="-1" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="-1" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="9" y="26" width="11" height="5" rx="2" fill="#050505"/><rect x="46" y="26" width="11" height="5" rx="2" fill="#050505"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="#ECEBE6"/>
-    <path d="M46 5 H56 Q61 15 56 25 H46 Z" fill="#0b1622"/>
-    <rect x="4" y="6" width="38" height="18" rx="3" fill="#fff" opacity=".6"/><line x1="23" y1="6" x2="23" y2="24" stroke="#bdbdb6"/>
-    <rect x="0" y="2" width="66" height="26" rx="5" fill="url(#gloss)"/>
-    <rect x="62" y="5" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/><rect x="62" y="20" width="3.5" height="5" rx="1.5" fill="#FFF3C4"/>
-    <rect x="46" y="1" width="14" height="3" fill="#FF8A00"/>
-  </symbol>
-</defs><text class="big" x="14" y="22">THE ZIPPER</text><rect x="0" y="36" width="320" height="100" fill="url(#asph)"/><line x1="0" y1="39" x2="320" y2="39" stroke="#d8d6cf" opacity=".7"/><line x1="0" y1="133" x2="320" y2="133" stroke="#d8d6cf" opacity=".7"/><g class="scroll"><line class="road-dash" x1="-40" y1="86" x2="360" y2="86"/></g><g class="qcrawl"><g transform="translate(20 98)"><use href="#car" width="44" height="21" style="color:#8a8986"/></g></g><g class="qcrawl"><g transform="translate(72 98)"><use href="#car" width="44" height="21" style="color:#5AB4F0"/></g></g><g class="qcrawl"><g transform="translate(124 98)"><use href="#car" width="44" height="21" style="color:#7D8F6F"/></g></g><g class="qcrawl"><g transform="translate(176 98)"><use href="#car" width="44" height="21" style="color:#E5484D"/></g></g><g class="qcrawl"><g transform="translate(228 98)"><use href="#car" width="44" height="21" style="color:#ECEBE6"/></g></g><g class="qcrawl"><g transform="translate(280 98)"><use href="#car" width="44" height="21" style="color:#B58BD8"/></g></g><g class="z1"><g transform="translate(10 50)"><use href="#car" width="44" height="21" style="color:#FF6A3D"/></g></g><rect x="262" y="39" width="58" height="46" fill="#0b0b0d" opacity=".92"/><path d="M262 85 L320 39" stroke="#FFB23D" stroke-width="2" stroke-dasharray="4 4"/><text x="268" y="60" fill="#FFB23D" font-size="10.5" text-anchor="start" font-weight="700">merge</text><text x="14" y="160" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Use the open lane up to the merge point, then zipper in.</text><text x="14" y="175" fill="#A5A4A0" font-size="10.5" text-anchor="start" font-weight="400">Efficient is how we look out for each other.</text></svg><div class="cap"><b>Panel 6</b><p>If the far-left lane is open, use it to the merge point and zip in. Early merging stacks the queue and slows everyone. Being efficient is how we look out for each other.</p></div></div><p class="fine">These are habits, not rules. Local laws and signs always win.</p></main></body></html>
+<main>
+<a class="back" href="/">← Back to Smooth AF</a>
+<h1>Read the road <em>seconds ahead</em></h1>
+<p class="lede">Smooth driving starts with your eyes. See things early, keep room, and most problems arrive slowly. Drag the slider under any drawing to scrub it, or tap the speed button to slow it down. Foot control is in <a href="/pedal-feel.html">Feel the pedal</a>.</p>
+
+<h3 class="sec">1 · Read the road ahead</h3>
+
+<section class="panel" id="p1">
+  <h2><span>1</span>Look 12–15 seconds ahead</h2>
+  <svg id="s1" viewBox="0 0 360 250" role="img" aria-label="The road measured in seconds. Your car, a 3-second gap to the car ahead, and your eyes aimed 12 to 15 seconds up the road. The metres each second covers grow with speed."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Aim your eyes 12–15 seconds up the road.</b> In town that's about a block; on the highway it's about a quarter mile. Glance back to the car ahead and your mirrors, then look far again.</p>
+    <p><b>Measure gaps in seconds, not car lengths.</b> When the car ahead passes a sign, count. If you reach it before "three", you're too close. Seconds work at any speed; the metres grow on their own.</p>
+  </div>
+</section>
+
+<section class="panel" id="p2">
+  <h2><span>2</span>Read each car</h2>
+  <svg id="s2" viewBox="0 28 360 234" role="img" aria-label="Three lanes from above. A car in the next lane turns its wheels toward your lane and drifts over. You ease off early and keep a two-second gap. A red outline shows where you would be if you had not: under one second."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Cars tell you what they'll do before they do it.</b> Front wheels turning and a drift toward the line mean a lane change, signal or not. A car glued to the one ahead will brake hard. A driver who taps the brakes for nothing will do it again.</p>
+    <p>Spot it, then make room before you need it: a gentle lift is enough. The red outline is the same drive without reading the cars. It ends up under one second behind and has to brake.</p>
+  </div>
+</section>
+
+<section class="panel" id="p3">
+  <h2><span>3</span>Example: the jumpy van</h2>
+  <svg id="s3" viewBox="0 0 360 318" role="img" aria-label="One lane, a work van ahead that waits, floors it, then slams the brakes. Top: a driver one and a half seconds back copies every move and brakes hard. Bottom: you hold four seconds back, let the gap stretch and shrink, and never touch the brake."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p>One lane, rush hour. The van ahead is jumpy on both pedals, so you drop back to <b>four seconds</b>. Traffic pulls away; the van waits, floors it, overshoots and slams the brakes.</p>
+    <p>You don't copy it. Your gap is a spring: let it stretch when the van surges and shrink when it brakes. Gentle gas, then lift and coast. <b>The driver 1.5 seconds back has to match every move</b>, brake included.</p>
+  </div>
+</section>
+
+<h3 class="sec">2 · See the whole chain</h3>
+
+<section class="panel" id="p4">
+  <h2><span>4</span>The ripple</h2>
+  <svg id="s4" viewBox="0 -16 360 314" role="img" aria-label="Two queues of seven cars. The first car slows from 45 to 15 mph. Top: everyone follows one second back and reacts late, each brakes harder, and the last cars stop dead. Bottom: car 3 keeps three seconds and watches two cars ahead, eases off early, and everyone behind stays above 23 mph."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>Each late reaction is a little harder than the one in front of it.</b> The first car only slows to 15 mph, yet with everyone one second back and watching the bumper ahead, the cars at the back stop dead and brake hardest.</p>
+    <p>Look through the windows of the car ahead to the brake lights two, three, ten cars up. Seeing it early, with three seconds of room, you can lift instead of brake, and <b>the wave dies with you</b>: everyone behind you keeps rolling.</p>
+  </div>
+</section>
+
+<h3 class="sec">3 · Light rhythm</h3>
+
+<section class="panel" id="p5">
+  <h2><span>5</span>Ease off early, roll the green</h2>
+  <svg id="s5" viewBox="0 0 360 318" role="img" aria-label="Two cars at 40 mph see a red light 215 metres ahead. Top: lifts off right away and coasts; the light turns green as it arrives and it rolls through at 19 mph without braking. Bottom: holds speed, brakes hard, stops, waits, launches. The early lifter ends up ahead."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>A red you can see 12 seconds out has usually been red a while.</b> Lift right away and let the car coast. Often the light changes while you're still rolling, and you go through without stopping.</p>
+    <p>Rushing up to the line saves nothing: you brake, stop, wait, then launch from zero. The car that lifted early passes the line still moving and ends up ahead. On a road you drive often, notice when each light changes and you'll start predicting it.</p>
+  </div>
+</section>
+
+<h3 class="sec">4 · Efficient courtesy</h3>
+
+<section class="panel" id="p6">
+  <h2><span>6</span>Zipper merge</h2>
+  <svg id="s6" viewBox="0 0 360 296" role="img" aria-label="A lane ends ahead. You stay in the ending lane to the merge point, slow to match the open lane's speed, signal, and slide into the gap. Below, the same twenty cars: merging early makes a queue 150 metres long; the zipper makes it 75."></svg>
+  <div class="scrub"><button type="button">Pause</button><button type="button" class="spd">1×</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub animation"></div>
+  <div class="cap">
+    <p><b>In slow, heavy traffic, use both lanes right up to the merge point, then take turns.</b> Match the open lane's speed before you get there, signal, and slide into the gap beside you. Let one in, go one.</p>
+    <p>Merging early leaves a lane empty and makes the queue about twice as long. State highway departments that tested it measured backups up to 40–50% shorter. In light traffic, merge wherever there's a clear gap.</p>
+  </div>
+</section>
+
+<h3>Try it, next drive</h3>
+<ol>
+  <li><b>Count a gap.</b> Pick a sign the car ahead passes and count "one-thousand-one…". Three or more? Good.</li>
+  <li><b>Look far.</b> At each red light you see, ask: "how long has it been red?" Then lift.</li>
+  <li><b>Look through.</b> Find the brake lights two cars up. React to those, not just the bumper in front.</li>
+</ol>
+<p class="fine">Numbers are typical, for a dry road. Leave more room in rain, snow or at night. These are habits, not rules: local laws and signs always win. Eyes up; practise only when it's safe.</p>
+</main>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const C = { cream:'#F2F1EE', dim:'#A5A4A0', muted:'#8A8986', tang:'#FF6A3D', gold:'#FFB23D', good:'#3FC46A', danger:'#E5484D', road:'#141416', line:'#3a3a3e' };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const el = (p, tag, a = {}, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const f1 = x => x.toFixed(1);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const MPH = 2.23694, G = 9.81;
+const seg = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i-1][1] + (k[i][1] - k[i-1][1]) * ease((t - k[i-1][0]) / (k[i][0] - k[i-1][0])); return k[k.length-1][1]; };
+const lin = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i-1][1] + (k[i][1] - k[i-1][1]) * (t - k[i-1][0]) / (k[i][0] - k[i-1][0]); return k[k.length-1][1]; };
+const text = (svg, x, y, s, fill, cls = 'co', anchor = 'start') => el(svg, 'text', { x, y, class: cls, fill, 'text-anchor': anchor }, s);
+function ro(svg, x, y, key, color, anchor = 'start') { el(svg, 'text', { x, y, class: 'k', 'text-anchor': anchor }, key); const v = el(svg, 'text', { x, y: y + 18, class: 'v', fill: color || C.cream, 'text-anchor': anchor }); return s => { v.textContent = s; }; }
+// precomputed time series: f(t) sampled every dt
+function series(D, dt, step, init) { const out = []; let s = init; for (let i = 0; i * dt <= D + 1e-9; i++) { out.push(s); s = step(s, i * dt, dt); } return t => out[clamp(Math.round(t / dt), 0, out.length - 1)]; }
+
+// top-down car, facing right, origin at its centre
+function car(svg, color, o = {}) {
+  const L = o.L || 20, W = o.W || 10, g = el(svg, 'g');
+  const glow = el(g, 'rect', { x: -L / 2 - 7, y: -W / 2 - 1, width: 8, height: W + 2, rx: 3, fill: '#ff3b30', opacity: 0 });
+  if (o.ghost) el(g, 'rect', { x: -L / 2, y: -W / 2, width: L, height: W, rx: 2.5, fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-dasharray': '3 2' });
+  else {
+    el(g, 'rect', { x: -L / 2, y: -W / 2, width: L, height: W, rx: 2.5, fill: color });
+    el(g, 'rect', { x: L / 2 - 8, y: -W / 2 + 1.5, width: 3, height: W - 3, rx: 1, fill: '#0B0B0C', opacity: .55 });
+  }
+  const bl = [el(g, 'rect', { x: -L / 2 - .8, y: -W / 2 + .8, width: 1.8, height: 2.4, fill: '#5a1a1a' }), el(g, 'rect', { x: -L / 2 - .8, y: W / 2 - 3.2, width: 1.8, height: 2.4, fill: '#5a1a1a' })];
+  const sig = o.signal ? el(g, 'rect', { x: L / 2 - 3, y: W / 2 - .6, width: 3, height: 2, fill: C.gold, opacity: 0 }) : null;
+  const wheels = o.wheels ? [-1, 1].map(s => el(g, 'rect', { x: -2.5, y: -1.2, width: 5, height: 2.4, rx: .8, fill: '#0B0B0C', stroke: C.cream, 'stroke-width': .6 })) : null;
+  return {
+    g, L, W,
+    at(x, y, rot = 0) { set(g, { transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})` }); },
+    brake(b) { set(glow, { opacity: f1(clamp(b, 0, 1) * .75) }); bl.forEach(r => set(r, { fill: b > .05 ? '#ff4a3d' : '#5a1a1a' })); },
+    signal(on) { if (sig) set(sig, { opacity: on ? 1 : 0 }); },
+    steer(a) { if (wheels) wheels.forEach((w, i) => set(w, { transform: `translate(${L / 2 - 4} ${(i ? 1 : -1) * (W / 2)}) rotate(${f1(a)})` })); },
+  };
+}
+function road(svg, y0, y1, lanes, o = {}) {
+  el(svg, 'rect', { x: 0, y: y0, width: 360, height: y1 - y0, fill: C.road });
+  el(svg, 'line', { x1: 0, y1: y0, x2: 360, y2: y0, stroke: '#55555a', 'stroke-width': 1.5 });
+  el(svg, 'line', { x1: 0, y1: y1, x2: 360, y2: y1, stroke: '#55555a', 'stroke-width': 1.5 });
+  const dashes = [];
+  for (let i = 1; i < lanes; i++) { const y = y0 + (y1 - y0) * i / lanes; dashes.push(el(svg, 'line', { x1: 0, y1: y, x2: o.dashEnd || 360, y2: y, stroke: C.line, 'stroke-width': 1.5, 'stroke-dasharray': '10 10' })); }
+  return px => dashes.forEach(d => set(d, { 'stroke-dashoffset': f1(px % 20) }));
+}
+function chart(svg, x, y, w, h, o) {
+  el(svg, 'rect', { x, y, width: w, height: h, rx: 4, fill: '#111113', stroke: '#2a2a2d' });
+  if (o.label) el(svg, 'text', { x, y: y - 6, class: 'k' }, o.label);
+  const X = v => x + (v - o.x0) / (o.x1 - o.x0) * w, Y = v => y + h - 4 - (v - o.y0) / (o.y1 - o.y0) * (h - 8);
+  for (const gv of o.grid || []) { el(svg, 'line', { x1: x, x2: x + w, y1: f1(Y(gv)), y2: f1(Y(gv)), stroke: '#232326' }); el(svg, 'text', { x: x + 3, y: f1(Y(gv) - 2), class: 'k', 'font-size': 8 }, gv + (o.yUnit || '')); }
+  const line = (f, color, wdt = 2, dash) => { let d = ''; for (let i = 0; i <= 120; i++) { const xv = o.x0 + (o.x1 - o.x0) * i / 120, yv = f(xv); if (yv == null) continue; d += (d ? 'L' : 'M') + f1(X(xv)) + ' ' + f1(Y(clamp(yv, o.y0, o.y1))); } return el(svg, 'path', { d, fill: 'none', stroke: color, 'stroke-width': wdt, 'stroke-linejoin': 'round', 'stroke-dasharray': dash || 'none' }); };
+  const cur = el(svg, 'line', { y1: y, y2: y + h, stroke: C.cream, 'stroke-width': 1, opacity: .5 });
+  const dot = (color) => el(svg, 'circle', { r: 3, fill: color });
+  return { X, Y, line, dot, cursor: xv => set(cur, { x1: f1(X(xv)), x2: f1(X(xv)) }) };
+}
+
+// ---------- panel controller ----------
+const panels = [], RATES = [1, .5, .25];
+function panel(id, dur, keyT, draw) {
+  const root = document.getElementById(id), [btn, spd] = root.querySelectorAll('.scrub button'), sl = root.querySelector('.scrub input');
+  const p = { dur, t: RM ? keyT : 0, playing: !RM, vis: true, draw, sl, rate: 1 };
+  const sync = () => { btn.textContent = p.playing ? 'Pause' : 'Play'; spd.textContent = (p.rate === 1 ? '1' : p.rate === .5 ? '½' : '¼') + '×'; };
+  btn.onclick = () => { p.playing = !p.playing; sync(); };
+  spd.onclick = () => { p.rate = RATES[(RATES.indexOf(p.rate) + 1) % RATES.length]; sync(); };
+  spd.setAttribute('aria-label', 'Animation speed');
+  sl.oninput = () => { p.playing = false; sync(); p.t = sl.value / 1000 * dur; draw(p.t); };
+  new IntersectionObserver(es => { p.vis = es[0].isIntersecting; }).observe(root);
+  sync(); draw(p.t); sl.value = Math.round(p.t / dur * 1000);
+  panels.push(p);
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  for (const p of panels) if (p.playing && p.vis) { p.t = (p.t + dt * p.rate) % p.dur; p.draw(p.t); p.sl.value = Math.round(p.t / p.dur * 1000); }
+  requestAnimationFrame(loop);
+}
+
+// ---------- 1 · look 12–15 s ahead (the road drawn in seconds) ----------
+{
+  const s = $('#s1'), D = 12, PX = 20, X0 = 30, XS = sec => X0 + sec * PX;
+  const spd = ro(s, 14, 18, 'YOUR SPEED'), gapM = ro(s, 128, 18, '3 s GAP =', C.good), eyeM = ro(s, 236, 18, '12–15 s AHEAD =', C.gold);
+  const scroll = road(s, 82, 118, 1);
+  el(s, 'rect', { x: XS(0), y: 84, width: 3 * PX, height: 32, fill: C.good, opacity: .14 });
+  el(s, 'rect', { x: XS(12), y: 84, width: 3 * PX, height: 32, fill: C.gold, opacity: .18 });
+  text(s, XS(1.5), 114, '3 s GAP', C.good, 'k', 'middle');
+  text(s, XS(13.5), 77, 'EYES HERE', C.gold, 'k', 'middle');
+  const sight = el(s, 'path', { d: `M${XS(-.3)} 92 Q${XS(7)} 42 ${XS(13.5)} 90`, fill: 'none', stroke: C.gold, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
+  const where = text(s, XS(7), 56, '', C.gold, 'co', 'middle');
+  const you = car(s, C.tang), lead = car(s, '#6d6c69'), c2 = car(s, '#6d6c69'), c3 = car(s, '#6d6c69'), far = car(s, '#6d6c69');
+  // ruler: seconds above, metres below
+  el(s, 'line', { x1: XS(0), x2: XS(15), y1: 130, y2: 130, stroke: C.muted });
+  const mT = [];
+  for (let k = 0; k <= 15; k += 3) {
+    el(s, 'line', { x1: XS(k), x2: XS(k), y1: 126, y2: 134, stroke: C.muted });
+    text(s, XS(k), 146, k + ' s', C.cream, 'k', 'middle');
+    mT.push(text(s, XS(k), 160, '', C.dim, 'k', 'middle'));
+  }
+  text(s, 16, 160, 'm', C.muted, 'k', 'end');
+  // warning time: eyes on the bumper vs eyes far
+  el(s, 'text', { x: 14, y: 186, class: 'k' }, 'IF A CAR 13 s AHEAD BRAKES, YOU KNOW…');
+  const wb = [['…1 s before you get there: eyes on the bumper', 1, C.danger], ['…13 s before: eyes 12–15 s ahead', 13.5, C.good]].map(([lab, sec, col], i) => {
+    const y = 196 + i * 26;
+    el(s, 'rect', { x: 14, y, width: 15 * PX, height: 10, rx: 3, fill: '#111113', stroke: '#2a2a2d' });
+    el(s, 'rect', { x: 14, y, width: sec * PX, height: 10, rx: 3, fill: col });
+    text(s, 14, y + 22, lab, C.dim, 'co');
+    return text(s, 346, y + 22, '', col, 'co', 'end');
+  });
+  panel('p1', D, 9.5, t => {
+    const mph = seg(t, [[0, 25], [3, 25], [4.2, 45], [7, 45], [8.2, 65], [11.2, 65], [12, 25]]), v = mph / MPH;
+    spd(Math.round(mph) + ' mph'); gapM(Math.round(v * 3) + ' m'); eyeM(Math.round(v * 12) + '–' + Math.round(v * 15) + ' m');
+    mT.forEach((e, i) => { e.textContent = Math.round(v * i * 3); });
+    where.textContent = v * 13.5 < 200 ? '≈ a city block' : v * 13.5 < 330 ? '≈ two blocks' : '≈ a quarter mile';
+    scroll(-t * PX);
+    you.at(XS(0) - 10, 100); lead.at(XS(3) + 10, 100); c2.at(XS(6.6) + 10, 100); c3.at(XS(9.6) + 10, 100); far.at(XS(13.4) + 10, 100);
+    const fb = (t % 6) > 3.6 && (t % 6) < 5.4; far.brake(fb ? 1 : 0);
+    wb[0].textContent = '1 s · ' + Math.round(v) + ' m'; wb[1].textContent = '13 s · ' + Math.round(v * 13.5) + ' m';
+  });
+}
+
+// ---------- 2 · read each car ----------
+{
+  const s = $('#s2'), D = 12, S = 2.2, XC = 40, CAM = 19.5;
+  const LY = [56, 86, 116];
+  const scroll = road(s, 41, 131, 3);
+  // you: lift at 1.5 s, coast to 5.5 s, hold, resume at 8 s
+  const accY = t => t < 1.5 ? 0 : t < 5.5 ? -0.7 : t < 8 ? 0 : t < 12.6 ? 0.5 : 0;
+  const Y = series(D, .02, (st, t, dt) => ({ x: st.x + st.v * dt, v: st.v + accY(t) * dt }), { x: 0, v: 20 });
+  const gh = t => 20 * t;                                // didn't read it: holds 20 m/s
+  const A = t => 30 + CAM * t, Ay = t => LY[0] + (LY[1] - LY[0]) * ease((t - 3.2) / 2.8);
+  const B = t => 75 + CAM * t, Cc = t => 95.1 + CAM * t, Dd = t => 18 + CAM * t;
+  const px = wx => XC + (wx - CAM * cur) * S;
+  let cur = 0;
+  const cA = car(s, '#7d8f9e', { wheels: true }), cB = car(s, '#6d6c69'), cC = car(s, '#6d6c69'), cD = car(s, '#8a7c6d');
+  const ghost = car(s, C.danger, { ghost: true }), you = car(s, C.tang);
+  const badge = (n) => { const g = el(s, 'g'); el(g, 'circle', { r: 6.5, fill: '#0B0B0C', stroke: C.gold, 'stroke-width': 1.2 }); el(g, 'text', { y: 3.2, class: 'ph', fill: C.gold, 'text-anchor': 'middle' }, n); return g; };
+  const b1 = badge('1'), b2 = badge('2'), b3 = badge('3');
+  const youT = text(s, 0, 0, 'YOU', C.tang, 'k', 'middle'), ghT = text(s, 0, 0, 'DIDN’T READ IT', C.danger, 'k', 'middle');
+  const bGap = text(s, 0, 0, '', C.gold, 'k', 'middle'), liftT = text(s, 0, 0, 'EASING OFF', C.good, 'k', 'middle');
+  const tells = [['1', 'Wheels turn in, drifts to the line: it’s coming over'], ['2', 'Follows at 0.8 s: it will brake hard'], ['3', 'Taps the brakes for nothing: give it room']].map(([n, str], i) => {
+    const y = 150 + i * 20, g = el(s, 'g');
+    el(g, 'circle', { cx: 20, cy: y - 3.5, r: 6.5, fill: 'none', stroke: C.gold, 'stroke-width': 1.2 });
+    el(g, 'text', { x: 20, y: y - .3, class: 'ph', fill: C.gold, 'text-anchor': 'middle' }, n);
+    text(g, 33, y, str, C.cream);
+    return g;
+  });
+  const gapY = ro(s, 14, 222, 'YOUR GAP', C.tang), gapG = ro(s, 128, 222, 'DIDN’T READ IT', C.danger), spdY = ro(s, 250, 222, 'YOUR SPEED');
+  panel('p2', D, 7.5, t => {
+    cur = t; scroll(-(CAM * t * S));
+    const y = Y(t), lifting = t >= 1.5 && t < 5.5;
+    const mergedIn = Ay(t) > (LY[0] + LY[1]) / 2;
+    const aheadOf = x => mergedIn ? A(t) : B(t);
+    you.at(px(y.x), LY[1]); ghost.at(px(gh(t)), LY[1]);
+    const yaw = t > 3 && t < 6.2 ? 9 * Math.sin(Math.PI * clamp((t - 3.2) / 2.8, 0, 1)) : 0;
+    cA.at(px(A(t)), Ay(t), yaw); cA.steer(t > 1 && t < 5 ? 18 : 0);
+    cB.at(px(B(t)), LY[1]); cC.at(px(Cc(t)), LY[1]); cD.at(px(Dd(t)), LY[2]);
+    cC.brake(t > 9 && t < 10.6 ? .5 : 0); cB.brake(t > 9.5 && t < 11 ? 1 : 0);
+    cD.brake([[2, 2.6], [6, 6.5], [9.4, 10]].some(([a, b]) => t > a && t < b) ? 1 : 0);
+    set(b1, { transform: `translate(${f1(px(A(t)))} ${f1(Ay(t) - 13)})` });
+    set(b2, { transform: `translate(${f1(px(B(t)))} ${LY[1] - 13})` });
+    set(b3, { transform: `translate(${f1(px(Dd(t)))} ${LY[2] - 13})` });
+    set(bGap, { x: f1((px(B(t)) + px(Cc(t))) / 2), y: LY[1] - 9 }); bGap.textContent = '0.8 s';
+    set(youT, { x: f1(px(y.x)), y: LY[1] + 17 }); set(liftT, { x: f1(px(y.x)), y: LY[1] - 9, opacity: lifting ? 1 : 0 }); set(ghT, { x: f1(px(gh(t)) + 14), y: LY[1] + 17, opacity: px(gh(t)) - px(y.x) > 24 ? 1 : 0 });
+    const act = [t > 1 && t < 7, t > 7 && t < 11.5, (t > 1.6 && t < 3.2) || (t > 9.2 && t < 10.6)];
+    tells.forEach((g, i) => set(g, { opacity: act[i] ? 1 : .35 }));
+    const gy = (aheadOf() - y.x - 4.5) / y.v, gg = (aheadOf() - gh(t) - 4.5) / 20;
+    gapY(gy.toFixed(1) + ' s'); gapG(gg.toFixed(1) + ' s');
+    spdY(Math.round(y.v * MPH) + ' mph');
+  });
+}
+
+// ---------- 3 · the jumpy van ----------
+{
+  const s = $('#s3'), D = 18, S = 2.4, VX = 330;
+  const vanMph = [[0, 30], [2, 30], [3.2, 22], [5, 20], [6, 20], [8, 44], [9, 46], [10.6, 26], [12, 28], [13.5, 34], [16, 35], [18, 30]];
+  const van = t => seg(t, vanMph) / MPH;
+  const van2 = series(D + 1, .02, (st, t, dt) => ({ x: st.x + van(t) * dt }), { x: 0 });
+  // you: follow a slow-moving average of the van, gas ≤ 0.1 g, decel only by lifting (≤ 0.07 g)
+  const avg = t => { let a = 0; for (let k = 0; k < 16; k++) a += van(clamp(t - 6 + k * .5, 0, D)); return a / 16; };
+  const YOU = series(D, .02, (st, t, dt) => { const a = clamp((avg(t) - st.v) / 2.5, -0.68, 0.98); return { x: st.x + st.v * dt, v: st.v + a * dt, a }; }, { x: -4 * 30 / MPH - 4.5, v: 30 / MPH, a: 0 });
+  const GH = series(D, .02, (st, t, dt) => { const v2 = van(Math.max(0, t + dt - .8)); return { x: st.x + (st.v + v2) / 2 * dt, v: v2, a: (v2 - st.v) / dt }; }, { x: -1.5 * 30 / MPH - 4.5, v: 30 / MPH, a: 0 });
+  const strips = [['COPIES THE VAN · 1.5 s BACK', C.danger, 34, GH], ['YOU · 4 s BACK, NEVER BRAKE', C.tang, 140, YOU]].map(([lab, col, y0, F]) => {
+    text(s, 14, y0 - 8, lab, col, 'ph');
+    road(s, y0, y0 + 28, 1);
+    const v = car(s, '#e6e4de', { L: 24, W: 11 }), me = car(s, col);
+    const gl = el(s, 'line', { y1: y0 + 14, y2: y0 + 14, stroke: col, 'stroke-width': 1, 'stroke-dasharray': '2 3' });
+    const r = [ro(s, 14, y0 + 46, 'VAN'), ro(s, 96, y0 + 46, F === GH ? 'COPIER' : 'YOU', col), ro(s, 182, y0 + 46, 'BRAKE', col), ro(s, 262, y0 + 46, 'GAP', col)];
+    const gapT = { textContent: '' };
+    return { v, me, gapT, gl, r, F, y0, col };
+  });
+  const ch = chart(s, 14, 248, 332, 60, { x0: 0, x1: D, y0: 15, y1: 50, grid: [20, 40], yUnit: ' mph', label: 'SPEED' });
+  ch.line(t => van(t) * MPH, '#e6e4de', 1.5);
+  ch.line(t => GH(t).v * MPH, C.danger, 1.5, '4 3');
+  ch.line(t => YOU(t).v * MPH, C.tang, 2.5);
+  text(s, 250, 242, 'van', '#e6e4de', 'k', 'end'); text(s, 296, 242, '- - copier', C.danger, 'k', 'end'); text(s, 346, 242, '— you', C.tang, 'k', 'end');
+  panel('p3', D, 10.2, t => {
+    const vx = van2(t).x, vv = van(t), vb = Math.max(0, -(van(t + .05) - van(t - .05)) / .1) / (.6 * G);
+    for (const st of strips) {
+      const f = st.F(t), gapM = vx - f.x - 4.5, mx = VX - (vx - f.x) * S;
+      st.v.at(VX, st.y0 + 14); st.v.brake(vb > .05 ? clamp(vb * 1.5, .3, 1) : 0);
+      st.me.at(mx, st.y0 + 14);
+      const brk = st.F === GH ? clamp(-f.a / (.6 * G), 0, 1) : 0; st.me.brake(brk);
+      set(st.gl, { x1: f1(mx + 11), x2: f1(VX - 13) });
+      st.r[3]((gapM / Math.max(f.v, .1)).toFixed(1) + ' s');
+      st.r[0](Math.round(vv * MPH) + ' mph'); st.r[1](Math.round(f.v * MPH) + ' mph'); st.r[2](Math.round(brk * 100) + '%');
+    }
+    ch.cursor(t);
+  });
+}
+
+// ---------- 4 · the ripple ----------
+{
+  const s = $('#s4'), D = 28, N = 7, V0 = 20, dt = .05;
+  const lead = t => t < 2 ? V0 : t < 4.5 ? V0 - (V0 - 7) * (t - 2) / 2.5 : t < 7 ? 7 : t < 13 ? 7 + (V0 - 7) * (t - 7) / 6 : V0;
+  function sim(smooth) {
+    const T = [...Array(N)].map((_, i) => i === smooth ? 3 : 1), x = [], v = [], hist = [], frames = [];
+    let p = 0; for (let i = 0; i < N; i++) { if (i) p -= 6.5 + V0 * T[i]; x.push(p); v.push(V0); }
+    for (let k = 0; k * dt <= D + 1e-9; k++) {
+      const t = k * dt; hist.push({ x: [...x], v: [...v] });
+      const fr = { x: [...x], v: [...v], a: [] };
+      const nx = [...x], nv = [...v];
+      nv[0] = lead(t + dt); nx[0] = x[0] + (v[0] + nv[0]) / 2 * dt; fr.a[0] = (nv[0] - v[0]) / dt;
+      for (let i = 1; i < N; i++) {
+        const sm = i === smooth, tau = sm ? .3 : .7, a = sm ? 1 : 2, b = sm ? 1 : 3;
+        const H = hist[Math.max(0, hist.length - 1 - Math.round(tau / dt))];
+        const idm = (L, extra, Tx) => { const gap = H.x[L] - H.x[i] - 4.5 - extra, dv = H.v[i] - H.v[L]; const ss = 2 + H.v[i] * Tx + H.v[i] * dv / (2 * Math.sqrt(a * b)); return a * (1 - (H.v[i] / V0) ** 4 - (Math.max(ss, 0) / Math.max(gap, .5)) ** 2); };
+        let acc = idm(i - 1, 0, T[i]);
+        if (sm) acc = Math.min(acc, idm(Math.max(0, i - 2), 6.5, T[i] + 1.2));
+        acc = clamp(acc, -8, a); fr.a[i] = acc;
+        nv[i] = Math.max(0, v[i] + acc * dt); nx[i] = x[i] + (v[i] + nv[i]) / 2 * dt;
+      }
+      frames.push(fr);
+      for (let i = 0; i < N; i++) { x[i] = nx[i]; v[i] = nv[i]; }
+    }
+    // running minimum speed and hardest brake, per car
+    const mins = [], hard = []; let m = Array(N).fill(99), h = Array(N).fill(0);
+    for (const f of frames) { m = m.map((q, i) => Math.min(q, f.v[i])); h = h.map((q, i) => Math.max(q, -f.a[i])); mins.push(m); hard.push(h); }
+    return { frames, mins, hard };
+  }
+  const blocks = [[sim(-1), 'EVERYONE 1 s BACK, EYES ON THE BUMPER', C.danger, 0], [sim(2), 'CAR 3 KEEPS 3 s AND LOOKS THROUGH', C.tang, 150]].map(([R, lab, col, oy]) => {
+    text(s, 14, oy + 14, lab, col, 'ph');
+    road(s, oy + 22, oy + 40, 1);
+    const S = 1.4, LX = 338;
+    const cars = [...Array(N)].map((_, i) => car(s, i === 2 && col === C.tang ? C.tang : i === 0 ? '#e6e4de' : '#6d6c69', { L: 9, W: 6 }));
+    const nums = [...Array(N)].map((_, i) => i === 2 && col === C.tang ? text(s, 0, oy + 52, 'YOU', C.tang, 'k', 'middle') : i === 0 ? text(s, 0, oy + 52, 'LEAD', C.cream, 'k', 'middle') : null);
+    const BX = i => LX - i * 46, BY = oy + 112, BH = 44;
+    const bars = [...Array(N)].map((_, i) => {
+      el(s, 'rect', { x: BX(i) - 9, y: BY - BH, width: 18, height: BH, fill: '#111113', stroke: '#232326' });
+      return { b: el(s, 'rect', { x: BX(i) - 9, width: 18, fill: C.dim }), lo: el(s, 'line', { x1: BX(i) - 12, x2: BX(i) + 12, stroke: C.gold, 'stroke-width': 1.5 }), v: text(s, BX(i), 0, '', C.cream, 'k', 'middle'), c: text(s, BX(i), BY + 11, 'car ' + (i + 1), i === 2 && col === C.tang ? C.tang : C.muted, 'k', 'middle') };
+    });
+    const sum = text(s, 14, BY + 26, '', col, 'k');
+    return (t) => {
+      const k = clamp(Math.round(t / dt), 0, R.frames.length - 1), f = R.frames[k], mn = R.mins[k], hd = R.hard[k];
+      cars.forEach((c, i) => { const x = LX + (f.x[i] - f.x[0]) * S; c.at(x, oy + 31); c.brake(-f.a[i] > .8 ? clamp(-f.a[i] / 5, .35, 1) : 0); if (nums[i]) set(nums[i], { x: f1(x) }); });
+      bars.forEach((b, i) => {
+        const mph = f.v[i] * MPH, hgt = mph / 45 * BH;
+        set(b.b, { y: f1(BY - hgt), height: f1(hgt), fill: -f.a[i] > 2 ? C.danger : -f.a[i] > .5 ? C.gold : C.dim });
+        const ly = BY - mn[i] * MPH / 45 * BH; set(b.lo, { y1: f1(ly), y2: f1(ly) });
+        set(b.v, { y: f1(BY - hgt - 4) }); b.v.textContent = Math.round(mph);
+      });
+      sum.textContent = 'cars 4–7: lowest ' + Math.round(Math.min(...mn.slice(3)) * MPH) + ' mph · hardest brake ' + (Math.max(...hd.slice(3)) / G).toFixed(2) + ' g';
+    };
+  });
+  text(s, 14, -4, 'Lead slows 45 → 15 mph. Bar = speed · gold tick = lowest · red = hard brake', C.dim, 'k');
+  panel('p4', D, 9, t => blocks.forEach(b => b(t)));
+}
+
+// ---------- 5 · ease off early, roll the green ----------
+{
+  const s = $('#s5'), D = 26, V = 40 / MPH, GREEN = 16, S = 332 / 275, X = d => 14 + (d + 215) * S;
+  const R = series(D, .02, (st, t, dt) => { const a = t < GREEN ? (st.v > 0 ? -0.6 : 0) : (st.v < V ? 1.2 : 0); return { d: st.d + st.v * dt, v: clamp(st.v + a * dt, 0, V), a, brk: 0 }; }, { d: -215, v: V, a: 0, brk: 0 });
+  const W = series(D, .02, (st, t, dt) => {
+    let a = 0; if (st.mode === 0 && st.d >= -2 - V * V / (2 * 3.43)) st.mode = 1;
+    if (st.mode === 1) { a = -3.43; if (st.v <= 0) st.mode = 2; }
+    if (st.mode === 2 && t > GREEN + 1) st.mode = 3;
+    if (st.mode === 3) a = st.v < V ? 2 : 0;
+    const v = clamp(st.v + a * dt, 0, V); return { d: st.d + (st.v + v) / 2 * dt, v, a, mode: st.mode, brk: st.mode === 1 ? .35 : st.mode === 2 ? .05 : 0 };
+  }, { d: -215, v: V, a: 0, mode: 0, brk: 0 });
+  const LX = X(0);
+  const lanes = [['LIFTS AT 215 m (12 s OUT), COASTS', C.good, 38, R], ['HOLDS 40, THEN BRAKES', C.danger, 140, W]].map(([lab, col, y0, F]) => {
+    text(s, 14, y0 - 8, lab, col, 'ph');
+    road(s, y0, y0 + 26, 1);
+    el(s, 'line', { x1: LX, x2: LX, y1: y0, y2: y0 + 26, stroke: C.cream, 'stroke-width': 2.5 });
+    el(s, 'rect', { x: LX + 4, y: y0 - 19, width: 9, height: 17, rx: 2, fill: '#0B0B0C', stroke: '#444' });
+    const red = el(s, 'circle', { cx: LX + 8.5, cy: y0 - 14.5, r: 3 }), grn = el(s, 'circle', { cx: LX + 8.5, cy: y0 - 6.5, r: 3 });
+    const c = car(s, col === C.good ? C.tang : '#9a9995');
+    const r = [ro(s, 14, y0 + 42, 'SPEED', col), ro(s, 98, y0 + 42, 'TO THE LINE'), ro(s, 200, y0 + 42, 'BRAKE', col), ro(s, 270, y0 + 42, 'TIME STOPPED', col)];
+    return { F, c, r, red, grn, y0, stopT: 0 };
+  });
+  const ch = chart(s, 14, 246, 332, 56, { x0: -215, x1: 60, y0: 0, y1: 45, grid: [20, 40], yUnit: ' mph', label: 'SPEED BY DISTANCE TO THE LIGHT' });
+  const trail = (F, d) => { for (let k = 0; k <= D / .02; k++) { const f = F(k * .02); if (f.d >= d) return f.v * MPH; } return null; };
+  ch.line(d => trail(R, d), C.good, 2.5); ch.line(d => trail(W, d), C.danger, 1.8, '4 3');
+  el(s, 'line', { x1: ch.X(0), x2: ch.X(0), y1: 246, y2: 302, stroke: C.cream, 'stroke-width': 1.5 });
+  for (const d of [-200, -100, 0]) text(s, ch.X(d), 314, d ? d + ' m' : 'light', C.dim, 'k', d === -200 ? 'start' : 'middle');
+  const dR = ch.dot(C.good), dW = ch.dot(C.danger);
+  const ahead = text(s, 346, 240, '', C.good, 'k', 'end');
+  panel('p5', D, 16.6, t => {
+    const g = t >= GREEN;
+    for (const L of lanes) {
+      const f = L.F(t);
+      set(L.red, { fill: g ? '#3a1414' : C.danger }); set(L.grn, { fill: g ? C.good : '#123a20' });
+      L.c.at(X(f.d) - 10, L.y0 + 13); L.c.brake(f.brk > .1 ? 1 : f.brk > 0 ? .3 : 0);
+      L.r[0](Math.round(f.v * MPH) + ' mph'); L.r[1](f.d < 0 ? Math.round(-f.d) + ' m' : 'past');
+      L.r[2](Math.round(f.brk * 100) + '%');
+      let st = 0; for (let k = 0; k <= t / .02; k++) if (L.F(k * .02).v < .05) st += .02; L.r[3](st.toFixed(1) + ' s');
+    }
+    const fr = R(t), fw = W(t);
+    set(dR, { cx: f1(ch.X(clamp(fr.d, -215, 60))), cy: f1(ch.Y(fr.v * MPH)) }); set(dW, { cx: f1(ch.X(clamp(fw.d, -215, 60))), cy: f1(ch.Y(fw.v * MPH)) });
+    ahead.textContent = t > GREEN + 2 ? 'early lifter ahead by ' + Math.round(fr.d - fw.d) + ' m' : '';
+  });
+}
+
+// ---------- 6 · zipper merge ----------
+{
+  const s = $('#s6'), V = 15 / MPH, SP = 24, S = 2.4, D = SP * 4 / V, MX = 262, TOP = 40, MID = 68, BOT = 96;
+  const L1 = (TOP + MID) / 2, L2 = (MID + BOT) / 2;
+  el(s, 'rect', { x: 0, y: TOP, width: 360, height: MID - TOP, fill: C.road });
+  el(s, 'path', { d: `M0 ${MID} H${MX - 40} L${MX + 14} ${MID} V${MID} L${MX - 40} ${BOT} H0Z`, fill: C.road });
+  el(s, 'path', { d: `M0 ${BOT} H${MX - 40} L${MX + 14} ${MID}`, fill: 'none', stroke: '#55555a', 'stroke-width': 1.5 });
+  el(s, 'path', { d: `M0 ${TOP} H360 M${MX + 14} ${MID} H360`, fill: 'none', stroke: '#55555a', 'stroke-width': 1.5 });
+  const dash = el(s, 'line', { x1: 0, x2: MX - 40, y1: MID, y2: MID, stroke: C.line, 'stroke-width': 1.5, 'stroke-dasharray': '10 10' });
+  el(s, 'line', { x1: MX, x2: MX, y1: TOP - 4, y2: BOT + 4, stroke: C.gold, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+  text(s, MX, TOP - 8, 'MERGE POINT', C.gold, 'k', 'middle');
+  text(s, 14, TOP - 8, 'LANE ENDS AHEAD', C.dim, 'ph');
+  const xOf = m => 30 + m * S;                             // metres → px, merge point at m = (MX-30)/S
+  const MM = (MX - 30) / S;
+  const open = [], end = [];
+  for (let k = -2; k < 8; k++) { open.push(car(s, '#6d6c69')); end.push(car(s, '#6d6c69')); }
+  const you = car(s, C.tang, { signal: true });
+  // you: start 15.75 m behind your slot at 25 mph, ease to 15 mph by t = 7
+  const md = (a, b) => ((a % b) + b) % b;
+  const slot0 = Math.round((MM - V * 9.2 - SP / 2) / SP) * SP + SP / 2;   // your slot in the zipper reaches the merge point ≈ 9 s in
+  const youPos = t => slot0 + V * t - (t < 7 ? 4.47 * (1 - t / 7) ** 2 * 7 / 2 : 0);
+  const youV = t => V + (t < 7 ? 4.47 * (1 - t / 7) : 0);
+  const lat = m => clamp((m - (MM - 14)) / 14, 0, 1);         // slide over across the last 14 m
+  const r = [ro(s, 14, 118, 'YOUR SPEED', C.tang), ro(s, 106, 118, 'OPEN LANE'), ro(s, 196, 118, 'DO THIS', C.gold)];
+  // queue length comparison (static): same 20 cars
+  text(s, 14, 176, 'QUEUE LENGTH · SAME 20 CARS', C.dim, 'ph');
+  const QS = 2, qx = m => 346 - m * QS;
+  [['MERGE EARLY · one lane used', 196, 1, C.danger], ['ZIPPER · both lanes to the point', 246, 2, C.good]].forEach(([lab, y, n, col]) => {
+    el(s, 'rect', { x: 14, y, width: 332, height: 22, fill: C.road });
+    el(s, 'line', { x1: 14, x2: 346, y1: y + 11, y2: y + 11, stroke: C.line, 'stroke-dasharray': '6 6' });
+    const per = 20 / n;
+    for (let l = 0; l < n; l++) for (let i = 0; i < per; i++) el(s, 'rect', { x: f1(qx(i * 7.5 + 7)), y: y + (n === 1 ? 13.5 : l ? 13.5 : 2.5), width: 9, height: 6, rx: 1.5, fill: '#6d6c69' });
+    el(s, 'line', { x1: qx(per * 7.5), x2: 346, y1: y + 28, y2: y + 28, stroke: col, 'stroke-width': 4 });
+    text(s, 14, y - 4, lab, C.cream, 'co');
+    text(s, qx(per * 7.5) - 4, y + 32, Math.round(per * 7.5) + ' m', col, 'k', 'end');
+  });
+  el(s, 'line', { x1: 346, x2: 346, y1: 190, y2: 272, stroke: C.gold, 'stroke-dasharray': '3 3' }); text(s, 346, 186, 'MERGE', C.gold, 'k', 'end');
+  panel('p6', D, 8.4, t => {
+    set(dash, { 'stroke-dashoffset': f1(-(V * t * S) % 20) });
+    open.forEach((c, i) => { const m = md(i * SP + V * t, SP * 10) - SP * 3; c.at(xOf(m), L1); });
+    end.forEach((c, i) => {
+      const m = md(i * SP + SP / 2 + V * t, SP * 10) - SP * 3;
+      set(c.g, { opacity: m < slot0 + V * t + SP / 2 ? 0 : 1 });
+      const l = lat(m); c.at(xOf(m), L2 + (L1 - L2) * ease(l), -18 * Math.sin(Math.PI * l));
+    });
+    const ym = youPos(t), yl = lat(ym), v = youV(t);
+    you.at(xOf(ym), L2 + (L1 - L2) * ease(yl), -18 * Math.sin(Math.PI * yl));
+    you.signal(t > 5 && t < 9.6 && (t * 2.5) % 1 < .55);
+    r[0](Math.round(v * MPH) + ' mph'); r[1](Math.round(V * MPH) + ' mph');
+    const dv = Math.round((v - V) * MPH); r[2](dv > 0 ? 'ease off ' + dv : t < 9.6 ? 'signal, slide' : 'merged');
+  });
+}
+
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
