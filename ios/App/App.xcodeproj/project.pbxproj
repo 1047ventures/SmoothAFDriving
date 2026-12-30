@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D41C0A7E5B3F4E2C9A6B1F02 /* DriveCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41C0A7E5B3F4E2C9A6B1F01 /* DriveCard.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		36C33FB09051CE7C86560EB3 /* SmoothAFWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CCD09D26CBD2EA0AD342CC24 /* SmoothAFWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -53,6 +54,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D41C0A7E5B3F4E2C9A6B1F01 /* DriveCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DriveCard.swift; sourceTree = "<group>"; };
 		12019643E5EE5F9B3805DDCB /* SmoothAFWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmoothAFWidgetBundle.swift; sourceTree = "<group>"; };
 		1745927234C1594D0D6FDAD0 /* SmoothAFWidget-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "SmoothAFWidget-Info.plist"; sourceTree = "<group>"; };
 		23E7D12CEA79AD52CDC89033 /* SmoothMotionPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmoothMotionPlugin.swift; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 			isa = PBXGroup;
 			children = (
 				7D06446BF30F21B57C1F0BBC /* SmoothAFWidgetLiveActivity.swift */,
+				D41C0A7E5B3F4E2C9A6B1F01 /* DriveCard.swift */,
 				12019643E5EE5F9B3805DDCB /* SmoothAFWidgetBundle.swift */,
 				AABA3BA5141736B06FE1F58B /* DriveActivityAttributes.swift */,
 				1745927234C1594D0D6FDAD0 /* SmoothAFWidget-Info.plist */,
@@ -289,6 +292,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6ACB49421A5D70A3189E232F /* SmoothAFWidgetLiveActivity.swift in Sources */,
+				D41C0A7E5B3F4E2C9A6B1F02 /* DriveCard.swift in Sources */,
 				B9113C180A7A48B9C9313442 /* SmoothAFWidgetBundle.swift in Sources */,
 				647757FD443ABA0FC4B3A62E /* DriveActivityAttributes.swift in Sources */,
 			);

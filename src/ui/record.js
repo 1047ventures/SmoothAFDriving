@@ -26,6 +26,7 @@ import { hudStart, hudStop, hudTick } from './hud.js';
 
 const PACE_STRIP_ON = false;
 import { musicStart, musicStop } from './music.js';
+import { liveCue, CUE_REFRESH_MS } from '../services/liveCue.js';
 import { startDriveActivity, updateDriveActivity, endDriveActivity } from '../services/liveActivity.js';
 import { isConnected as isObdConnected, getLatest as getObdLatest } from '../services/obd.js';
 import { showCarPromptIfNeeded } from './modals.js';
@@ -287,7 +288,12 @@ export function updateLiveUI(){
     if (!state._lastLiveScoreT || nowMs - state._lastLiveScoreT > 2500){
       state._lastLiveScoreT = nowMs;
       if (state.samples.length >= 3){
-        const a = analyzeDrive(buildDriveFromState());
+        const drive = buildDriveFromState();
+        const a = analyzeDrive(drive);
+        if (nowMs - (state._lastCueT || 0) > CUE_REFRESH_MS){
+          state._lastCueT = nowMs;
+          state.liveCue = liveCue(drive);
+        }
         // Eased in from the lifetime score, so the early swings don't show.
         // The saved score at the end is this drive's own, unblended.
         const w = state.simulated ? 1 : Math.min(1, movingSecondsSoFar(state.samples) / LIVE_SCORE_BLEND_SEC);
@@ -301,9 +307,9 @@ export function updateLiveUI(){
     if (scoreEl) scoreEl.textContent = state.liveScore;
   }
 
-  // Push the live score + speed to the Lock Screen / Dynamic Island (throttled
+  // Push to the Lock Screen / Dynamic Island / CarPlay / Apple Watch (throttled
   // inside the service; no-op off native iOS).
-  updateDriveActivity({ score: state.liveScore, speedMph: Math.round(mpsToMph(speedMps)) });
+  updateDriveActivity({ score: state.liveScore, speedMph: Math.round(mpsToMph(speedMps)), cue: state.liveCue });
 
   // Arc gauge: fill dashoffset from score, color + glow from driving state
   const arcProgress = document.getElementById('arc-progress');
@@ -450,6 +456,7 @@ export function startRecording(){
   state.tickInterval = setInterval(updateLiveUI, 200);
   startAutoEndWatch();
   state.liveStops = 0; state.liveStopMarkers = [];
+  state.liveCue = ''; state._lastCueT = 0;
   hudStart();
   musicStart();
   startDriveActivity({ score: 0, speedMph: 0 }); // Lock Screen / Dynamic Island (iOS 16.1+ native only)

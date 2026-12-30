@@ -20,23 +20,21 @@ struct SmoothAFWidgetLiveActivity: Widget {
 
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: DriveActivityAttributes.self) { context in
-            // ── Lock Screen ──────────────────────────────────────────────
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(context.state.speedMph)").font(.system(size: 34, weight: .bold, design: .serif)).italic().foregroundStyle(cream)
-                    Text("MPH").font(.system(size: 10, weight: .semibold)).kerning(1.5).foregroundStyle(.secondary)
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("SMOOTH AF").font(.system(size: 10, weight: .bold)).kerning(2).foregroundStyle(.secondary)
-                    Text(context.state.score > 0 ? "\(context.state.score)" : "--")
-                        .font(.system(size: 42, weight: .bold, design: .serif)).italic()
-                        .foregroundStyle(scoreColor(context.state.status))
-                }
+            if #available(iOS 18.0, *) {
+                // CarPlay and Apple Watch ask for the small family; the Lock Screen
+                // keeps its own card.
+                ByFamily(
+                    small: DriveCard(score: context.state.score, status: context.state.status,
+                                     cue: context.state.cue, isStale: context.isStale),
+                    regular: lockScreen(context.state)
+                )
+                .activityBackgroundTint(ground.opacity(0.92))
+                .activitySystemActionForegroundColor(cream)
+            } else {
+                lockScreen(context.state)
+                    .activityBackgroundTint(ground.opacity(0.92))
+                    .activitySystemActionForegroundColor(cream)
             }
-            .padding(.horizontal, 18).padding(.vertical, 14)
-            .activityBackgroundTint(ground.opacity(0.92))
-            .activitySystemActionForegroundColor(cream)
 
         } dynamicIsland: { context in
             DynamicIsland {
@@ -63,5 +61,45 @@ struct SmoothAFWidgetLiveActivity: Widget {
             .widgetURL(URL(string: "smoothaf://drive"))
             .keylineTint(scoreColor(context.state.status))
         }
+        .withSmallFamily()
+    }
+
+    private func lockScreen(_ state: DriveActivityAttributes.ContentState) -> some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(state.speedMph)").font(.system(size: 34, weight: .bold, design: .serif)).italic().foregroundStyle(cream)
+                Text("MPH").font(.system(size: 10, weight: .semibold)).kerning(1.5).foregroundStyle(.secondary)
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("SMOOTH AF").font(.system(size: 10, weight: .bold)).kerning(2).foregroundStyle(.secondary)
+                Text(state.score > 0 ? "\(state.score)" : "--")
+                    .font(.system(size: 42, weight: .bold, design: .serif)).italic()
+                    .foregroundStyle(scoreColor(state.status))
+            }
+        }
+        .padding(.horizontal, 18).padding(.vertical, 14)
+    }
+}
+
+@available(iOS 18.0, *)
+private struct ByFamily<Small: View, Regular: View>: View {
+    @Environment(\.activityFamily) private var family
+    let small: Small
+    let regular: Regular
+
+    var body: some View {
+        if family == .small { small } else { regular }
+    }
+}
+
+private extension WidgetConfiguration {
+    /// Without this, CarPlay and Apple Watch squash the Dynamic Island's two
+    /// numbers into a card instead of showing DriveCard.
+    func withSmallFamily() -> some WidgetConfiguration {
+        if #available(iOS 18.0, *) {
+            return supplementalActivityFamilies([.small])
+        }
+        return self
     }
 }
