@@ -48,13 +48,21 @@ public class SmoothLiveActivityPlugin: CAPPlugin, CAPBridgedPlugin {
               let activity = self.activityRef as? Activity<DriveActivityAttributes> else {
             call.resolve(); return
         }
+        let cue = call.getString("cue") ?? ""
         let state = DriveActivityAttributes.ContentState(
             score: call.getInt("score") ?? 0,
             speedMph: call.getInt("speedMph") ?? 0,
-            status: call.getString("status") ?? "smooth"
+            status: call.getString("status") ?? "smooth",
+            cue: cue.isEmpty ? nil : cue
         )
         Task {
-            await activity.update(using: state)
+            if #available(iOS 16.2, *) {
+                // If the app dies mid-drive the card stays up. Past this date it
+                // blanks its score instead of showing an old one as live.
+                await activity.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(60)))
+            } else {
+                await activity.update(using: state)
+            }
             call.resolve()
         }
     }

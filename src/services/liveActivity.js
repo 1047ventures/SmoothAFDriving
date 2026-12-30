@@ -1,5 +1,6 @@
 // Live Activity — the drive's score + speed on the Lock Screen and in the
 // Dynamic Island, so they stay visible when you hand off to Maps or switch apps.
+// On iOS 26 CarPlay (and Apple Watch) it shows score + one short cue instead.
 //
 // This is the web/JS half: a thin wrapper over the native `SmoothLiveActivity`
 // Capacitor plugin (ios/LiveActivity/). Every call is guarded so the web PWA,
@@ -39,6 +40,7 @@ export async function updateDriveActivity(data = {}){
       score:    Math.round(data.score ?? 0),
       speedMph: Math.round(data.speedMph ?? 0),
       status:   data.status ?? statusFor(data.score),
+      cue:      data.cue || '',
     });
   } catch { /* ignore — a dropped update is harmless */ }
 }

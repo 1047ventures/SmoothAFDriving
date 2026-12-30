@@ -1,0 +1,50 @@
+name: iOS check
+
+# Pull requests that touch the iPhone code: compile it and draw the CarPlay card.
+# No signing, no secrets, no upload, so nothing here can reach TestFlight.
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -qi iphoneos || xcodebuild -downloadPlatform iOS
+      - name: Draw the CarPlay card
+        run: |
+          swiftc ios/App/SmoothAFWidget/DriveCard.swift ios/preview/main.swift -o "$RUNNER_TEMP/card"
+          "$RUNNER_TEMP/card" "$RUNNER_TEMP/drive-card.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drive-card
+          path: ${{ runner.temp }}/drive-card.png
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Compile the app and its widget
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee "$RUNNER_TEMP/build.log" | xcpretty || { grep -E 'error:' "$RUNNER_TEMP/build.log"; exit 1; }

@@ -9,6 +9,7 @@ struct DriveActivityAttributes: ActivityAttributes {
         var score: Int        // live Smooth AF score 0–100
         var speedMph: Int
         var status: String    // "smooth" | "ok" | "rough" — drives the colour
+        var cue: String?      // short coaching cue for CarPlay / Apple Watch, nil when there is none
     }
 
     var startedAt: Date
