@@ -12,6 +12,11 @@ struct DriveCard: View {
     let cue: String?
     let isStale: Bool    // the app stopped reporting, so the score isn't live
 
+    // Sized so the longest word of any cue still fits the narrowest watch;
+    // ios/preview measures it.
+    static let inset: CGFloat = 10, gap: CGFloat = 10
+    static let scoreSize: CGFloat = 48, lineSize: CGFloat = 20, minScale: CGFloat = 0.8
+
     // Night Circuit, from src/styles/variables.css
     private let ink = Color(red: 0.949, green: 0.945, blue: 0.933)   // --cream
     private let dim = Color(red: 0.647, green: 0.643, blue: 0.627)   // --cream-dim
@@ -33,22 +38,22 @@ struct DriveCard: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Self.gap) {
             Text(hasScore ? "\(score)" : "--")
-                .font(.system(size: 52, weight: .bold))
+                .font(.system(size: Self.scoreSize, weight: .bold))
                 .fontWidth(.condensed)
                 .monospacedDigit()
                 .foregroundStyle(scoreColor)
                 .lineLimit(1)
                 .fixedSize()
             Text(line)
-                .font(.system(size: 20, weight: .semibold))
+                .font(.system(size: Self.lineSize, weight: .semibold))
                 .foregroundStyle(cue != nil && !isStale ? ink : dim)
                 .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(Self.minScale)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, Self.inset)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(hasScore ? "Smooth score \(score). \(cue ?? "")" : line)
