@@ -2,7 +2,7 @@
 // Network-first for app shell so updates land immediately when online.
 // Cache-first fallback for offline + opportunistic CDN caching.
 
-const CACHE = 'smoothaf-v178';
+const CACHE = 'smoothaf-v179';
 const SHELL = [
   './',
   './index.html',
@@ -53,7 +53,7 @@ self.addEventListener('fetch', ev => {
       if (hit) return hit;
       return fetch(req).then(res => {
         try {
-          if (url.hostname.endsWith('cartocdn.com') || url.hostname.endsWith('unpkg.com')){
+          if (url.hostname === 'tile.openstreetmap.org' || url.hostname.endsWith('unpkg.com')){
             const copy = res.clone();
             caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
           }

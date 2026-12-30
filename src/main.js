@@ -255,7 +255,13 @@ function boot(){
   // brand-new driver gets the value + a permission prime before their first
   // drive. No-op for anyone who's seen it. Last so nothing it overlays is still
   // mid-wire.
-  safeInit('intro', showIntroIfNeeded);
+  // "See a demo drive" on the install page lands here with ?demo=1: straight into the drive, no intro in the way.
+  if (new URLSearchParams(location.search).get('demo') === '1' && document.getElementById('btn-demo-drive')){
+    history.replaceState(null, '', location.pathname);   // a reload shows Home, not the demo again
+    safeInit('demoLink', () => document.getElementById('btn-demo-drive').click());
+  } else {
+    safeInit('intro', showIntroIfNeeded);
+  }
 
   // Register service worker — web only. Inside a Capacitor WebView the shell is
   // served from the app bundle, and a network-first SW just causes stale-asset
