@@ -52,6 +52,16 @@ from a phone, and expects you to carry the detail.
   below. When something failed, report it with the evidence; don't smooth it
   over.
 
+## Before a push to `main` (it ships)
+
+- What to build and how it should feel: `docs/PRODUCT.md`, `docs/DESIGN.md`. What to protect: `docs/SECURITY.md`.
+- Run the `verify` skill. It opens every screen at phone size and plays a demo drive to the recap.
+- Then run `/code-review` on the change and fix what it finds. It reads `REVIEW.md`. This covers the adversarial
+  reviewer asked for below; CSS-only and docs-only changes can skip it.
+- **In a cloud session,** everything except the phone, the car and the iOS build can be checked. Claude Projects don't run
+  the wake hook, so start with `git fetch origin && git log --oneline HEAD..origin/main`.
+- A weekly upkeep run, or anything you weren't asked to ship, goes on a branch with a pull request, never to `main`.
+
 ## ⚠️ Working alongside another session (operating rule)
 
 The owner runs **two sessions at once** — desktop here plus a phone / remote /
